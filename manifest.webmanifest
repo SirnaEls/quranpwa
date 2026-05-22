@@ -1,0 +1,22 @@
+{
+  "name": "Quran — Écoute",
+  "short_name": "Quran",
+  "description": "Écoute du Saint Coran avec plusieurs récitateurs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1612",
+  "theme_color": "#0a1612",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["lifestyle", "education", "music"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
