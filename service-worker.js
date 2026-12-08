@@ -1,4 +1,4 @@
-const VERSION = 'quranpwa-v10';
+const VERSION = 'quranpwa-v11';
 const STATIC_CACHE = `${VERSION}-static`;
 const AUDIO_CACHE = `${VERSION}-audio`;
 const API_CACHE = `${VERSION}-api`;
