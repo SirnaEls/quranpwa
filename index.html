@@ -20,40 +20,85 @@
 <body>
   <div class="ornament" aria-hidden="true"></div>
 
-  <header class="header">
-    <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 2 L19 12 L29 12 L21 18 L24 28 L16 22 L8 28 L11 18 L3 12 L13 12 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-        <circle cx="16" cy="16" r="3" fill="currentColor" opacity="0.4"/>
-      </svg>
-      <div class="brand-text">
-        <h1>Quran</h1>
-        <p class="brand-sub">Écoute · récitation</p>
-      </div>
-    </div>
+  <div id="screens">
+    <!-- Accueil : grille de récitateurs -->
+    <section id="screen-home" class="screen screen--active">
+      <header class="header">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2 L19 12 L29 12 L21 18 L24 28 L16 22 L8 28 L11 18 L3 12 L13 12 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="16" cy="16" r="3" fill="currentColor" opacity="0.4"/>
+          </svg>
+          <div class="brand-text">
+            <h1>Quran</h1>
+            <p class="brand-sub">Écoute · récitation</p>
+          </div>
+        </div>
+      </header>
+      <main class="main">
+        <div id="reciter-grid" class="reciter-grid" aria-label="Choisir un récitateur"></div>
+      </main>
+    </section>
 
-    <div class="reciter-wrap">
-      <label for="reciter" class="visually-hidden">Récitateur</label>
-      <select id="reciter" class="reciter-select" aria-label="Choisir le récitateur"></select>
-    </div>
-  </header>
+    <!-- Écran récitateur : bandeau + liste des sourates -->
+    <section id="screen-reciter" class="screen">
+      <header class="header reciter-header">
+        <button class="icon-btn" id="btn-reciter-back" aria-label="Retour à l'accueil">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+      <main class="main">
+        <div class="reciter-banner">
+          <img id="reciter-banner-photo" class="reciter-banner-photo" alt="" />
+          <div class="reciter-banner-text">
+            <p class="reciter-banner-label">Playlist</p>
+            <h2 id="reciter-banner-name">—</h2>
+            <p id="reciter-banner-count" class="reciter-banner-count">—</p>
+          </div>
+        </div>
+        <div class="reciter-actions">
+          <button class="icon-btn" id="btn-shuffle" aria-label="Lecture aléatoire">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 H7 L17 18 H21 M17 6 H21 V10 M21 6 L14 13 M3 18 H7 L10 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-share-reciter" aria-label="Partager">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.8 L15.8 6.2 M8.2 13.2 L15.8 17.8" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite">Chargement…</div>
+        <ul id="surah-list" class="surah-list" aria-label="Liste des sourates"></ul>
+      </main>
+    </section>
 
-  <main class="main">
-    <div class="search-wrap">
-      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <input id="search" type="search" placeholder="Rechercher une sourate…" autocomplete="off" />
-    </div>
+    <!-- Recherche -->
+    <section id="screen-search" class="screen">
+      <header class="header"><h1>Recherche</h1></header>
+      <main class="main">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="search" type="search" placeholder="Rechercher une sourate…" autocomplete="off" />
+        </div>
+        <ul id="search-results" class="surah-list" aria-label="Résultats de recherche"></ul>
+      </main>
+    </section>
 
-    <div id="status" class="status" role="status" aria-live="polite">Chargement…</div>
-
-    <ul id="surah-list" class="surah-list" aria-label="Liste des sourates"></ul>
-  </main>
+    <!-- Favoris -->
+    <section id="screen-favoris" class="screen">
+      <header class="header"><h1>Favoris</h1></header>
+      <main class="main">
+        <p id="favoris-empty" class="status" hidden>Aucun favori pour l'instant</p>
+        <ul id="favoris-list" class="surah-list" aria-label="Sourates favorites"></ul>
+      </main>
+    </section>
+  </div>
 
   <footer class="player" id="player" hidden>
     <div class="player-top">
+      <button class="icon-btn" id="player-expand-toggle" aria-label="Agrandir le lecteur">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 L3 3 L3 8 M16 3 L21 3 L21 8 M8 21 L3 21 L3 16 M16 21 L21 21 L21 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <div class="player-info">
         <div class="player-number" id="player-number">—</div>
         <div class="player-meta">
@@ -104,6 +149,25 @@
       </button>
     </div>
   </footer>
+
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Navigation principale">
+    <button class="nav-btn" data-screen="home" aria-label="Accueil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Accueil</span>
+    </button>
+    <button class="nav-btn" data-screen="search" aria-label="Recherche">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Recherche</span>
+    </button>
+    <button class="nav-btn" data-screen="favoris" aria-label="Favoris">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C12 20 4 15 4 9.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 20 9.5 C20 15 12 20 12 20 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Favoris</span>
+    </button>
+    <button class="nav-btn" data-screen="player" aria-label="Lecture en cours">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg>
+      <span>Lecture</span>
+    </button>
+  </nav>
 
   <audio id="audio" preload="metadata"></audio>
 
