@@ -408,6 +408,34 @@ body {
   color: #e3c989;
 }
 
+.fav-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  color: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.fav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.fav-btn svg path {
+  fill: none;
+  stroke: var(--muted);
+}
+
+.fav-btn.active svg path {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
 /* Player */
 .player {
   position: fixed;
@@ -436,6 +464,20 @@ body {
   border-top: none;
   background: var(--bg-grad);
   animation: none;
+}
+
+.player.empty .progress,
+.player.empty .time-row,
+.player.empty .controls,
+.player.empty .extras,
+.player.empty #btn-close,
+.player.empty .player-info {
+  display: none;
+}
+
+.player.empty #player-empty {
+  display: block;
+  text-align: center;
 }
 
 .player.expanded .player-number {
@@ -737,30 +779,6 @@ body {
   to   { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-/* Larger screens */
-@media (min-width: 720px) {
-  .player:not(.expanded) {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    width: 720px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-strong);
-  }
-  .bottom-nav {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    width: 720px;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    border: 1px solid var(--border-strong);
-    border-bottom: none;
-  }
-  body {
-    padding-bottom: calc(220px + 64px + var(--safe-bottom));
-  }
-}
-
 /* Bottom navigation */
 .bottom-nav {
   position: fixed;
@@ -799,6 +817,30 @@ body {
 
 .nav-btn.active {
   color: var(--accent);
+}
+
+/* Larger screens */
+@media (min-width: 720px) {
+  .player:not(.expanded) {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 720px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-strong);
+  }
+  .bottom-nav {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 720px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border: 1px solid var(--border-strong);
+    border-bottom: none;
+  }
+  body {
+    padding-bottom: calc(220px + 64px + var(--safe-bottom));
+  }
 }
 
 /* Small screen tweaks */

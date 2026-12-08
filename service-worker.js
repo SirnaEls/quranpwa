@@ -1,4 +1,4 @@
-const VERSION = 'quranpwa-v7';
+const VERSION = 'quranpwa-v9';
 const STATIC_CACHE = `${VERSION}-static`;
 const AUDIO_CACHE = `${VERSION}-audio`;
 const API_CACHE = `${VERSION}-api`;
@@ -15,7 +15,12 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(STATIC_CACHE)
-      .then((cache) => cache.addAll(STATIC_ASSETS))
+      .then((cache) => Promise.all(
+        // cache.addAll() lets the browser's HTTP cache serve stale assets
+        // on install; {cache:'reload'} forces a real network fetch so a
+        // version bump always picks up the latest files.
+        STATIC_ASSETS.map((url) => fetch(url, { cache: 'reload' }).then((res) => cache.put(url, res)))
+      ))
       .then(() => self.skipWaiting())
   );
 });

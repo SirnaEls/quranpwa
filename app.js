@@ -11,16 +11,16 @@
     { id: 'ajamy',    name: 'Ahmed Al Ajamy',            base: 'https://server10.mp3quran.net/ajm',   photo: 'assets/reciters/ajamy.jpg' },
     { id: 'yasser',   name: 'Yasser Al-Dossari',         base: 'https://server11.mp3quran.net/yasser',photo: 'assets/reciters/yasser.jpg' },
   ];
+  const DEFAULT_RECITER = RECITERS[0].id;
 
   const SURAH_API = 'https://api.alquran.cloud/v1/surah';
   const STORE_KEY = 'quranpwa:state:v1';
   const CACHE_SURAHS = 'quranpwa:surahs:v1';
+  const FAVORITES_KEY = 'quranpwa:favorites:v1';
 
   const $ = (id) => document.getElementById(id);
   const audio = $('audio');
-  const list = $('surah-list');
   const statusEl = $('status');
-  const reciterSel = $('reciter');
   const searchInput = $('search');
   const player = $('player');
   const playerNumber = $('player-number');
@@ -40,17 +40,37 @@
   const btnRepeat = $('btn-repeat');
   const repeatBadge = $('repeat-badge');
 
+  const reciterGrid = $('reciter-grid');
+  const btnReciterBack = $('btn-reciter-back');
+  const reciterBannerPhoto = $('reciter-banner-photo');
+  const reciterBannerName = $('reciter-banner-name');
+  const reciterBannerCount = $('reciter-banner-count');
+  const btnShuffle = $('btn-shuffle');
+  const btnShareReciter = $('btn-share-reciter');
+  const surahList = $('surah-list');
+  const searchResults = $('search-results');
+  const searchEmpty = $('search-empty');
+  const favorisList = $('favoris-list');
+  const favorisEmpty = $('favoris-empty');
+  const bottomNav = $('bottom-nav');
+  const playerExpandToggle = $('player-expand-toggle');
+
   const REPEAT_CYCLE = [null, 'inf', 2, 3, 5, 7, 10];
 
   const state = {
     surahs: [],
-    filtered: [],
     current: null,
-    reciter: 'alafasy',
+    reciter: DEFAULT_RECITER,
+    screen: 'home',
+    favorites: new Set(),
     loading: false,
     repeatMode: null,   // null | 'inf' | number
     playCount: 0,       // how many times current surah has finished
   };
+
+  function getReciter(id) {
+    return RECITERS.find(r => r.id === id) || RECITERS[0];
+  }
 
   // ---------- persistence ----------
   function loadState() {
@@ -76,6 +96,20 @@
         currentTime: audio.currentTime || 0,
         repeatMode: state.repeatMode,
       }));
+    } catch {}
+  }
+
+  function loadFavorites() {
+    try {
+      const raw = localStorage.getItem(FAVORITES_KEY);
+      if (raw) return new Set(JSON.parse(raw));
+    } catch {}
+    return new Set();
+  }
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify([...state.favorites]));
     } catch {}
   }
 
@@ -114,49 +148,121 @@
     statusEl.classList.toggle('error', !!isError);
   }
 
-  function renderReciters() {
-    reciterSel.innerHTML = RECITERS.map(r =>
-      `<option value="${r.id}"${r.id === state.reciter ? ' selected' : ''}>${r.name}</option>`
-    ).join('');
+  function renderReciterGrid() {
+    reciterGrid.innerHTML = RECITERS.map(r => `
+      <button class="reciter-card" data-reciter="${r.id}" aria-label="${r.name}">
+        <img src="${r.photo}" alt="" loading="lazy" />
+        <span class="reciter-card-name">${r.name}</span>
+      </button>
+    `).join('');
   }
 
-  function renderList(items) {
+  function renderTrackList(container, items, opts = {}) {
     if (!items.length) {
-      list.innerHTML = '';
-      setStatus('Aucune sourate trouvée');
+      container.innerHTML = '';
+      if (opts.emptyEl) opts.emptyEl.hidden = false;
       return;
     }
-    setStatus(null);
-    list.innerHTML = items.map(s => `
+    if (opts.emptyEl) opts.emptyEl.hidden = true;
+    else setStatus(null);
+    const thumb = getReciter(state.reciter).photo;
+    container.innerHTML = items.map(s => `
       <li class="surah-item${state.current?.number === s.number ? ' active' : ''}" data-num="${s.number}" role="button" tabindex="0" aria-label="Sourate ${s.number} : ${s.name}, ${s.translation}, ${s.ayahs} versets">
         <div class="surah-num" aria-hidden="true"><span>${s.number}</span></div>
+        <img class="track-thumb" src="${thumb}" alt="" loading="lazy" />
         <div class="surah-meta">
           <p class="surah-name">${s.name}</p>
           <div class="surah-info">${s.translation} · ${s.ayahs} versets · ${s.type === 'Meccan' ? 'Mecquoise' : 'Médinoise'}</div>
         </div>
         <div class="surah-name-ar" lang="ar" dir="rtl">${s.nameAr}</div>
+        <button class="fav-btn${state.favorites.has(s.number) ? ' active' : ''}" data-fav="${s.number}" aria-label="Favori">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C12 20 4 15 4 9.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 20 9.5 C20 15 12 20 12 20 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
       </li>
     `).join('');
   }
 
-  function applyFilter() {
-    const q = searchInput.value.trim().toLowerCase();
-    if (!q) {
-      state.filtered = state.surahs;
-    } else {
-      state.filtered = state.surahs.filter(s =>
-        s.name.toLowerCase().includes(q) ||
-        s.translation.toLowerCase().includes(q) ||
-        s.nameAr.includes(q) ||
-        String(s.number) === q
-      );
+  function activeListContainer() {
+    if (state.screen === 'reciter') return surahList;
+    if (state.screen === 'search') return searchResults;
+    if (state.screen === 'favoris') return favorisList;
+    return null;
+  }
+
+  function reRenderActiveList() {
+    if (state.screen === 'reciter') {
+      renderTrackList(surahList, state.surahs);
+    } else if (state.screen === 'search') {
+      applySearch();
+    } else if (state.screen === 'favoris') {
+      renderFavorites();
     }
-    renderList(state.filtered);
+  }
+
+  function applySearch() {
+    const q = searchInput.value.trim().toLowerCase();
+    const items = !q ? state.surahs : state.surahs.filter(s =>
+      s.name.toLowerCase().includes(q) ||
+      s.translation.toLowerCase().includes(q) ||
+      s.nameAr.includes(q) ||
+      String(s.number) === q
+    );
+    renderTrackList(searchResults, items, { emptyEl: searchEmpty });
+  }
+
+  function renderFavorites() {
+    const items = state.surahs.filter(s => state.favorites.has(s.number));
+    renderTrackList(favorisList, items, { emptyEl: favorisEmpty });
+  }
+
+  function toggleFavorite(number) {
+    if (state.favorites.has(number)) state.favorites.delete(number);
+    else state.favorites.add(number);
+    saveFavorites();
+    reRenderActiveList();
+  }
+
+  // ---------- screens ----------
+  // Expanding the player is a visual overlay only: it never changes which
+  // underlying screen (home/reciter/search/favoris) is active, so collapsing
+  // it needs no screen restoration — the screen below was never touched.
+  function setScreen(name) {
+    if (name === 'player') {
+      expandPlayer();
+      bottomNav.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.screen === 'player');
+      });
+      return;
+    }
+    state.screen = name;
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('screen--active'));
+    $(`screen-${name}`).classList.add('screen--active');
+    syncNavActive();
+    if (name === 'search') applySearch();
+    if (name === 'favoris') renderFavorites();
+  }
+
+  function syncNavActive() {
+    bottomNav.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.screen === state.screen);
+    });
+  }
+
+  function openReciter(reciterId) {
+    state.reciter = reciterId;
+    const r = getReciter(reciterId);
+    reciterBannerPhoto.src = r.photo;
+    reciterBannerPhoto.alt = r.name;
+    reciterBannerName.textContent = r.name;
+    reciterBannerCount.textContent = `${state.surahs.length} sourates`;
+    renderTrackList(surahList, state.surahs);
+    setScreen('reciter');
+    saveState();
   }
 
   // ---------- playback ----------
   function audioUrl(surahNumber) {
-    const reciter = RECITERS.find(r => r.id === state.reciter) || RECITERS[0];
+    const reciter = getReciter(state.reciter);
     const padded = String(surahNumber).padStart(3, '0');
     return `${reciter.base}/${padded}.mp3`;
   }
@@ -196,7 +302,7 @@
     if (!('mediaSession' in navigator) || !state.current) return;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: `${state.current.number}. ${state.current.name}`,
-      artist: RECITERS.find(r => r.id === state.reciter)?.name || '',
+      artist: getReciter(state.reciter).name,
       album: 'Le Saint Coran',
     });
     navigator.mediaSession.setActionHandler('play', () => audio.play());
@@ -217,7 +323,7 @@
     playerNumber.textContent = surah.number;
     playerName.textContent = surah.name;
     playerNameAr.textContent = surah.nameAr;
-    renderList(state.filtered);
+    reRenderActiveList();
 
     setPlayingIcon('loading');
     audio.src = audioUrl(surah.number);
@@ -235,7 +341,7 @@
 
   function togglePlay() {
     if (!state.current) {
-      if (state.filtered[0]) playSurah(state.filtered[0]);
+      if (state.surahs[0]) playSurah(state.surahs[0]);
       return;
     }
     if (audio.paused) audio.play();
@@ -252,6 +358,57 @@
     if (!state.current) return;
     const idx = state.surahs.findIndex(s => s.number === state.current.number);
     if (idx >= 0 && idx < state.surahs.length - 1) playSurah(state.surahs[idx + 1]);
+  }
+
+  function shuffleReciter() {
+    if (!state.surahs.length) return;
+    let idx = Math.floor(Math.random() * state.surahs.length);
+    if (state.surahs.length > 1 && state.current) {
+      while (state.surahs[idx].number === state.current.number) {
+        idx = Math.floor(Math.random() * state.surahs.length);
+      }
+    }
+    playSurah(state.surahs[idx]);
+  }
+
+  async function shareReciter() {
+    const r = getReciter(state.reciter);
+    const shareData = {
+      title: r.name,
+      text: `Écoute le Coran récité par ${r.name}`,
+      url: location.href,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch {
+      // user cancelled or share failed — fall through to clipboard
+    }
+    try {
+      await navigator.clipboard.writeText(location.href);
+      setStatus('Lien copié');
+      setTimeout(() => setStatus(null), 2000);
+    } catch {
+      // clipboard unavailable — nothing more we can do silently
+    }
+  }
+
+  function expandPlayer() {
+    if (!state.current) {
+      player.hidden = false;
+      player.classList.add('expanded', 'empty');
+      return;
+    }
+    if (!player.hidden) player.classList.add('expanded');
+  }
+
+  function collapsePlayer() {
+    const wasEmpty = player.classList.contains('empty');
+    player.classList.remove('expanded', 'empty');
+    if (wasEmpty) player.hidden = true;
+    syncNavActive();
   }
 
   function seekRelative(delta) {
@@ -332,18 +489,45 @@
 
   // ---------- UI bindings ----------
   function activateSurahFromEvent(e) {
+    const favBtn = e.target.closest('[data-fav]');
+    if (favBtn) {
+      e.stopPropagation();
+      toggleFavorite(parseInt(favBtn.dataset.fav, 10));
+      return;
+    }
     const item = e.target.closest('.surah-item');
     if (!item) return;
     const num = parseInt(item.dataset.num, 10);
     const surah = state.surahs.find(s => s.number === num);
     if (surah) playSurah(surah);
   }
-  list.addEventListener('click', activateSurahFromEvent);
-  list.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.surah-item')) {
-      e.preventDefault();
-      activateSurahFromEvent(e);
-    }
+  [surahList, searchResults, favorisList].forEach(container => {
+    container.addEventListener('click', activateSurahFromEvent);
+    container.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.surah-item')) {
+        e.preventDefault();
+        activateSurahFromEvent(e);
+      }
+    });
+  });
+
+  reciterGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('.reciter-card');
+    if (card) openReciter(card.dataset.reciter);
+  });
+
+  btnReciterBack.addEventListener('click', () => setScreen('home'));
+  btnShuffle.addEventListener('click', shuffleReciter);
+  btnShareReciter.addEventListener('click', shareReciter);
+
+  bottomNav.addEventListener('click', (e) => {
+    const btn = e.target.closest('.nav-btn');
+    if (btn) setScreen(btn.dataset.screen);
+  });
+
+  playerExpandToggle.addEventListener('click', () => {
+    if (player.classList.contains('expanded')) collapsePlayer();
+    else expandPlayer();
   });
 
   btnPlay.addEventListener('click', togglePlay);
@@ -359,23 +543,13 @@
     audio.removeAttribute('src');
     audio.load();
     player.hidden = true;
+    player.classList.remove('expanded');
     updateRepeatUI();
-    renderList(state.filtered);
+    reRenderActiveList();
     saveState();
   });
 
-  reciterSel.addEventListener('change', () => {
-    state.reciter = reciterSel.value;
-    saveState();
-    if (state.current) {
-      const t = audio.currentTime;
-      const wasPlaying = !audio.paused;
-      playSurah(state.current, { startTime: t });
-      if (!wasPlaying) audio.pause();
-    }
-  });
-
-  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('input', applySearch);
 
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
@@ -386,19 +560,19 @@
     else if (e.code === 'KeyN') playNext();
     else if (e.code === 'KeyP') playPrev();
     else if (e.code === 'KeyR') cycleRepeat();
+    else if (e.code === 'Escape' && player.classList.contains('expanded')) collapsePlayer();
   });
 
   // ---------- init ----------
   async function init() {
     const saved = loadState();
-    renderReciters();
+    state.favorites = loadFavorites();
+    renderReciterGrid();
     updateRepeatUI();
 
     try {
       setStatus('Chargement des sourates…');
       state.surahs = await fetchSurahs();
-      state.filtered = state.surahs;
-      renderList(state.surahs);
 
       // restore last played (paused, ready to resume)
       if (saved?.currentNumber) {
@@ -412,10 +586,13 @@
           audio.src = audioUrl(s.number);
           audio.currentTime = saved.currentTime || 0;
           setPlayingIcon('play');
-          renderList(state.filtered);
+          openReciter(state.reciter);
+          return;
         }
       }
+      setScreen('home');
     } catch (err) {
+      setScreen('home');
       setStatus('Impossible de charger les sourates. Vérifie ta connexion.', true);
     }
   }
