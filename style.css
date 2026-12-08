@@ -95,6 +95,18 @@
   --radius: 8px;
   --radius-lg: 12px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -161,8 +173,23 @@ body {
 }
 
 /* Screens */
-.screen { display: none; }
-.screen--active { display: block; }
+.screen {
+  display: none;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.screen--active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), display 220ms allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
 
 .visually-hidden {
   position: absolute;
@@ -297,15 +324,17 @@ body {
   padding: 10px;
   cursor: pointer;
   text-align: left;
-  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  transition: transform 120ms var(--ease-out), border-color 150ms, background 150ms;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.reciter-card:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .reciter-card:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
 }
 
 .reciter-card:active {
@@ -398,17 +427,19 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
-  transition: transform 0.15s, border-color 0.15s, background 0.15s;
+  transition: transform 120ms var(--ease-out), border-color 150ms, background 150ms;
   user-select: none;
 }
 
-.surah-item:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .surah-item:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
 }
 
 .surah-item:active {
-  transform: scale(0.99);
+  transform: scale(0.98);
 }
 
 .surah-item.active {
@@ -482,6 +513,11 @@ body {
   color: transparent;
   cursor: pointer;
   padding: 0;
+  transition: transform 120ms var(--ease-out);
+}
+
+.fav-btn:active {
+  transform: scale(0.88);
 }
 
 .fav-btn svg {
@@ -492,6 +528,7 @@ body {
 .fav-btn svg path {
   fill: none;
   stroke: var(--muted);
+  transition: fill 150ms, stroke 150ms;
 }
 
 .fav-btn.active svg path {
@@ -512,6 +549,9 @@ body {
   box-shadow: var(--shadow);
   animation: slideUp 0.3s ease;
   cursor: pointer;
+  transition: top 320ms var(--ease-drawer), bottom 320ms var(--ease-drawer),
+    padding 320ms var(--ease-drawer), gap 320ms var(--ease-drawer),
+    background 320ms var(--ease-drawer), border-color 320ms var(--ease-drawer);
 }
 
 .player.expanded {
@@ -523,28 +563,51 @@ body {
   justify-content: center;
   gap: 24px;
   padding: calc(24px + var(--safe-top, 0px)) 24px calc(32px + var(--safe-bottom));
-  border-top: none;
+  border-color: transparent;
   background: var(--bg);
   animation: none;
   cursor: default;
 }
 
 /* Mini bar: title + a single play/pause button, nothing else — tap
-   the bar itself to open the full player, like a real music app. */
+   the bar itself to open the full player, like a real music app. Rows
+   and buttons collapse via opacity/size instead of display:none so the
+   mini ↔ full switch reads as one continuous motion, not a hard cut. */
+.progress,
+.time-row,
+.extras {
+  overflow: hidden;
+  transition: opacity 220ms var(--ease-out), max-height 320ms var(--ease-drawer),
+    margin 320ms var(--ease-drawer);
+}
+
 .player:not(.expanded) .progress,
 .player:not(.expanded) .time-row,
-.player:not(.expanded) .extras,
-.player:not(.expanded) #player-expand-toggle {
-  display: none;
+.player:not(.expanded) .extras {
+  opacity: 0;
+  max-height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.player:not(.expanded) #player-expand-toggle,
+.player:not(.expanded) .controls .icon-btn {
+  opacity: 0;
+  width: 0;
+  margin: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .player:not(.expanded) .controls {
   margin-top: 0;
-  justify-content: flex-end;
 }
 
-.player:not(.expanded) .controls .icon-btn {
-  display: none;
+.player-number,
+.player-name,
+.player-name-ar {
+  transition: width 320ms var(--ease-drawer), height 320ms var(--ease-drawer),
+    font-size 320ms var(--ease-drawer);
 }
 
 .player:not(.expanded) .play-btn {
@@ -558,7 +621,8 @@ body {
 }
 
 .player.expanded #btn-close {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .player.expanded .player-number {
@@ -767,6 +831,7 @@ body {
   justify-content: center;
   gap: 4px;
   margin-top: 4px;
+  transition: margin-top 320ms var(--ease-drawer);
 }
 
 .icon-btn {
@@ -779,21 +844,26 @@ body {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  transition: background 0.15s, transform 0.1s;
+  overflow: hidden;
+  transition: background 150ms, transform 120ms var(--ease-out),
+    opacity 220ms var(--ease-out), width 320ms var(--ease-drawer), margin 320ms var(--ease-drawer);
   padding: 0;
 }
 
-.icon-btn:hover {
-  background: rgba(255,255,255,0.06);
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover {
+    background: rgba(255,255,255,0.06);
+  }
 }
 
 .icon-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.97);
 }
 
 .icon-btn svg {
   width: 20px;
   height: 20px;
+  transition: width 320ms var(--ease-drawer), height 320ms var(--ease-drawer);
 }
 
 .icon-btn.back svg {
@@ -812,16 +882,19 @@ body {
   cursor: pointer;
   margin: 0 4px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-  transition: transform 0.1s, box-shadow 0.2s;
+  transition: transform 120ms var(--ease-out), box-shadow 150ms,
+    width 320ms var(--ease-drawer), height 320ms var(--ease-drawer);
   padding: 0;
 }
 
-.play-btn:hover {
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+@media (hover: hover) and (pointer: fine) {
+  .play-btn:hover {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  }
 }
 
 .play-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .play-btn svg {
@@ -833,7 +906,7 @@ body {
   transform: translate(-50%, -50%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.12s;
+  transition: opacity 0.12s, width 320ms var(--ease-drawer), height 320ms var(--ease-drawer);
 }
 
 .play-btn[data-state="play"] .icon-play,
@@ -880,7 +953,7 @@ body {
   font-size: 11px;
   font-family: inherit;
   padding: 6px 0;
-  transition: color 0.15s;
+  transition: color 150ms, transform 120ms var(--ease-out);
 }
 
 .nav-btn svg {
@@ -892,12 +965,18 @@ body {
   color: var(--accent);
 }
 
-.nav-btn:hover {
-  color: var(--text);
+.nav-btn:active {
+  transform: scale(0.94);
 }
 
-.nav-btn.active:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .nav-btn:hover {
+    color: var(--text);
+  }
+
+  .nav-btn.active:hover {
+    color: var(--accent);
+  }
 }
 
 /* Larger screens */
