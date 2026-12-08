@@ -2,14 +2,14 @@
   'use strict';
 
   const RECITERS = [
-    { id: 'alafasy',  name: 'Mishary Alafasy',           base: 'https://server8.mp3quran.net/afs' },
-    { id: 'sudais',   name: 'Abdur-Rahmaan As-Sudais',   base: 'https://server11.mp3quran.net/sds' },
-    { id: 'husary',   name: 'Mahmoud Khalil Al-Husary',  base: 'https://server13.mp3quran.net/husr' },
-    { id: 'minshawi', name: 'Mohamed Siddiq al-Minshawi',base: 'https://server10.mp3quran.net/minsh' },
-    { id: 'maher',    name: 'Maher Al Muaiqly',          base: 'https://server12.mp3quran.net/maher' },
-    { id: 'basit',    name: 'Abdul Basit (Murattal)',    base: 'https://server7.mp3quran.net/basit' },
-    { id: 'ajamy',    name: 'Ahmed Al Ajamy',            base: 'https://server10.mp3quran.net/ajm' },
-    { id: 'yasser',   name: 'Yasser Al-Dossari',         base: 'https://server11.mp3quran.net/yasser' },
+    { id: 'alafasy',  name: 'Mishary Alafasy',           base: 'https://server8.mp3quran.net/afs',    photo: 'assets/reciters/alafasy.jpg' },
+    { id: 'sudais',   name: 'Abdur-Rahmaan As-Sudais',   base: 'https://server11.mp3quran.net/sds',   photo: 'assets/reciters/sudais.jpg' },
+    { id: 'husary',   name: 'Mahmoud Khalil Al-Husary',  base: 'https://server13.mp3quran.net/husr',  photo: 'assets/reciters/husary.jpg' },
+    { id: 'minshawi', name: 'Mohamed Siddiq al-Minshawi',base: 'https://server10.mp3quran.net/minsh', photo: 'assets/reciters/minshawi.jpg' },
+    { id: 'maher',    name: 'Maher Al Muaiqly',          base: 'https://server12.mp3quran.net/maher', photo: 'assets/reciters/maher.jpg' },
+    { id: 'basit',    name: 'Abdul Basit (Murattal)',    base: 'https://server7.mp3quran.net/basit',  photo: 'assets/reciters/basit.jpg' },
+    { id: 'ajamy',    name: 'Ahmed Al Ajamy',            base: 'https://server10.mp3quran.net/ajm',   photo: 'assets/reciters/ajamy.jpg' },
+    { id: 'yasser',   name: 'Yasser Al-Dossari',         base: 'https://server11.mp3quran.net/yasser',photo: 'assets/reciters/yasser.jpg' },
   ];
 
   const SURAH_API = 'https://api.alquran.cloud/v1/surah';
