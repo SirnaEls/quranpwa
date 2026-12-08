@@ -1,9 +1,13 @@
 # Crédits photos des récitateurs
 
-Toutes les photos proviennent de Wikimedia Commons. Chaque fichier a été
-redimensionné (max 640px sur le plus grand côté) et réencodé en JPEG pour
-rester léger ; aucun recadrage de contenu n'a été fait au-delà de celui déjà
-présent sur Commons.
+Toutes les photos proviennent de Wikimedia Commons. Les sources d'origine
+allaient d'un portrait studio des années 1950 à des photos couleur
+récentes — pour que les 8 récitateurs forment un ensemble cohérent plutôt
+qu'un patchwork de styles, chaque photo a été recadrée sur le visage,
+ramenée à un carré 480×480 puis convertie en noir et blanc avec un
+contraste normalisé (`assets/reciters/CREDITS.md` ne documente que les
+crédits ; le traitement n'est pas réversible, les fichiers couleur
+originaux ne sont pas conservés dans le dépôt).
 
 | Fichier | Récitateur | Source | Licence |
 |---|---|---|---|

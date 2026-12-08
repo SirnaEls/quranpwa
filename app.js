@@ -228,6 +228,7 @@
   // it needs no screen restoration — the screen below was never touched.
   function setScreen(name) {
     if (name === 'player') {
+      if (!state.current) return; // nothing to show full-screen
       expandPlayer();
       bottomNav.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.screen === 'player');
@@ -396,18 +397,11 @@
   }
 
   function expandPlayer() {
-    if (!state.current) {
-      player.hidden = false;
-      player.classList.add('expanded', 'empty');
-      return;
-    }
     if (!player.hidden) player.classList.add('expanded');
   }
 
   function collapsePlayer() {
-    const wasEmpty = player.classList.contains('empty');
-    player.classList.remove('expanded', 'empty');
-    if (wasEmpty) player.hidden = true;
+    player.classList.remove('expanded');
     syncNavActive();
   }
 
@@ -499,7 +493,10 @@
     if (!item) return;
     const num = parseInt(item.dataset.num, 10);
     const surah = state.surahs.find(s => s.number === num);
-    if (surah) playSurah(surah);
+    if (surah) {
+      playSurah(surah);
+      setScreen('player'); // selecting a track opens the full player, like a real app
+    }
   }
   [surahList, searchResults, favorisList].forEach(container => {
     container.addEventListener('click', activateSurahFromEvent);
@@ -525,9 +522,16 @@
     if (btn) setScreen(btn.dataset.screen);
   });
 
-  playerExpandToggle.addEventListener('click', () => {
-    if (player.classList.contains('expanded')) collapsePlayer();
-    else expandPlayer();
+  // One unambiguous action per state: tapping the mini-bar opens the full
+  // player; the chevron inside the full player only ever collapses it back.
+  playerExpandToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    collapsePlayer();
+  });
+  player.addEventListener('click', (e) => {
+    if (player.classList.contains('expanded')) return;
+    if (e.target.closest('#btn-close') || e.target.closest('.play-btn')) return;
+    setScreen('player');
   });
 
   btnPlay.addEventListener('click', togglePlay);
