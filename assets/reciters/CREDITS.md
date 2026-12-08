@@ -1,13 +1,11 @@
 # Crédits photos des récitateurs
 
-Toutes les photos proviennent de Wikimedia Commons. Les sources d'origine
-allaient d'un portrait studio des années 1950 à des photos couleur
-récentes — pour que les 8 récitateurs forment un ensemble cohérent plutôt
-qu'un patchwork de styles, chaque photo a été recadrée sur le visage,
-ramenée à un carré 480×480 puis convertie en noir et blanc avec un
-contraste normalisé (`assets/reciters/CREDITS.md` ne documente que les
-crédits ; le traitement n'est pas réversible, les fichiers couleur
-originaux ne sont pas conservés dans le dépôt).
+Toutes les photos proviennent de Wikimedia Commons, recadrées sur le
+visage et ramenées à un carré 480×480 avec un contraste normalisé, en
+conservant leur couleur d'origine. `husary.jpg` et `basit.jpg` restent
+proches du noir et blanc : ce sont les seules photos librement
+réutilisables trouvées pour ces deux récitateurs décédés (1980 et 1988),
+et les scans d'époque n'existent que comme ça.
 
 | Fichier | Récitateur | Source | Licence |
 |---|---|---|---|
