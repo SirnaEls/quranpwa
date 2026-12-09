@@ -1,0 +1,17 @@
+{
+  "name": "Mon app",
+  "fonts": [
+    { "family": "Amiri", "source": "google", "weights": [400, 700] }
+  ],
+  "models": {
+    "claude": "claude-opus-5-5",
+    "gpt": "gpt-6.2-astra",
+    "gemini": "gemini-4-neon",
+    "judge": "claude"
+  },
+  "generation": {
+    "effort": "high",
+    "maxTokens": { "claude": 64000, "gpt": 64000, "gemini": 65536 },
+    "timeoutMinutes": 15
+  }
+}

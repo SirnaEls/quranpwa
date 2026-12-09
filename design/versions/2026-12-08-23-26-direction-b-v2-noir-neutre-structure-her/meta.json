@@ -1,0 +1,17 @@
+{
+  "task": "Direction B v2 — Noir neutre, structure Hero + liste (PAS une grille d'avatars). Écran d'accueil d'une PWA d'écoute du Coran, pratiquant régulier qui veut lancer vite une sourate. Mobile 390px. STRUCTURE IMPOSÉE, inspirée de Linear/Raycast (un seul message dominant par écran, retenue radicale) : un unique bloc héros en haut qui occupe environ 40% de l'écran avec 'Reprendre' et la dernière écoute (Mishary Alafasy, Sourate Al-Kahf, 12:40/24:18, une seule icône play) ; EN DESSOUS, la liste des 8 récitateurs (Mishary Alafasy, Abdur-Rahmaan As-Sudais, Mahmoud Khalil Al-Husary, Mohamed Siddiq al-Minshawi, Maher Al Muaiqly, Abdul Basit, Ahmed Al Ajamy, Yasser Al-Dossari) en simples lignes de texte empilées (pas de cartes, pas de grille 2 colonnes, pas de grandes photos — un nom par ligne, séparateur fin, éventuellement une toute petite puce ou aucune image), comme une liste de réglages ou de commandes. Nav basse 3 onglets (Accueil, Recherche, Favoris). PALETTE STRICTE : fond #090a0b, surface #141417, surface-2 #1c1c20, texte #eaebeb, texte secondaire #9a979a, accent ambre désaturé #d9b36c (un seul usage, jamais en fond plein), danger #e2675f non utilisé ici. Typo : une seule famille sans-serif précise type Geist pour titres et corps, Amiri pour l'arabe. Rayons serrés 8-14px, aucune ombre décorative. INTERDICTION ABSOLUE : aucun portrait ou avatar stylisé dessiné en SVG avec barbe, turban, keffieh ou tout autre marqueur ethnique/religieux — si une image de récitateur est nécessaire, utiliser un simple carré/rond gris neutre avec initiales, jamais un dessin de visage stylisé.",
+  "createdAt": "2026-12-08T23:26:22.551Z",
+  "models": {
+    "gpt": "gpt-6.2-astra",
+    "gemini": "gemini-4-neon"
+  },
+  "status": {
+    "gpt": "done",
+    "gemini": "done"
+  },
+  "images": 6,
+  "notes": {
+    "gemini": "- **Structure radicale Hero + liste** : le bloc `Reprendre` occupe ~40 % de la hauteur mobile sur surface `#141417` sans ombre portée, laissant un vide calme façon Linear/Raycast avant la liste des 8 récitateurs en lignes empilées sans cartes ni portraits.\n- **Discipline chromatique stricte** : toute l'interface vit dans les neutres (`#090a0b`, `#141417`, `#1c1c20`, `#eaebeb`, `#9a979a`) ; l'accent ambre `#d9b36c` a un unique usage — le glyphe du bouton Play sur surface neutre, jamais en fond plein.\n- **Typographie & précision** : Geist Medium serré pour le titre principal, Amiri (`dir=\"rtl\"`) pour la graphie arabe `الكهف`, et Geist Mono en chiffres tabulaires pour `12:40 / 24:18` et les numéros de sourate.\n- **Interaction directe** : le bouton Play bascule lecture/pause avec avancement réel du minutage et de la fine barre sans curseur ; chaque ligne de récitateur reste cliquable avec zone tactile ≥ 52 px et états focus/hover/actif accessibles.",
+    "gpt": "Le héros concentre la reprise en un geste ; l’ambre indique uniquement la portion déjà écoutée.  \nUn relief monochrome en traits fins accompagne Al-Kahf sans portrait ni motif religieux décoratif.  \nLes huit voix restent en liste simple. La recherche accepte le nom arabe, la translittération ou le numéro ; les favoris et la position d’écoute sont conservés localement."
+  }
+}

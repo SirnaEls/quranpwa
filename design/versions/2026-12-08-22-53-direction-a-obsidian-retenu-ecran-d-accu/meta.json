@@ -1,0 +1,27 @@
+{
+  "task": "Direction A — Obsidian retenu. Écran d'accueil (grille de récitateurs) d'une PWA d'écoute du Coran, pour un pratiquant régulier qui ouvre l'app pour lancer vite une sourate. Mobile, 390px de large. Contenu réel : en-tête avec le nom de l'app 'Quran' et le sous-titre 'Écoute · récitation', une grille de 8 récitateurs avec photo et nom (Mishary Alafasy, Abdur-Rahmaan As-Sudais, Mahmoud Khalil Al-Husary, Mohamed Siddiq al-Minshawi, Maher Al Muaiqly, Abdul Basit, Ahmed Al Ajamy, Yasser Al-Dossari), navigation basse à 3 onglets (Accueil, Recherche, Favoris). DIRECTION DE DESIGN À APPLIQUER STRICTEMENT : fond #0d0b11 (noir chaud teinté violet, jamais froid ni vert), surface #1b1722, surface-2 #26212e, texte #f5f3f7, texte secondaire #a89db0, accent teal #2dd4bf utilisé une seule fois et avec parcimonie (jamais en fond plein, pas de halo/glow coloré autour), rouge d'alerte #fb7185 non utilisé ici. Typographie : titres en serif Literata, corps en sans-serif Manrope, noms de récitateurs qui pourraient inclure l'arabe en police Amiri. Rayons de 14 à 24px, aucune ombre décorative ni glassmorphism, une seule action principale par écran, pas de dégradés, pas d'icônes dans des badges colorés.",
+  "createdAt": "2026-12-08T22:53:58.626Z",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "gpt": "gpt-6.2-astra",
+    "gemini": "gemini-4-neon",
+    "fusion": "claude-opus-5-5 (juge)"
+  },
+  "status": {
+    "claude": "done",
+    "gpt": "done",
+    "gemini": "error",
+    "fusion": "done"
+  },
+  "images": 6,
+  "errors": {
+    "gemini": "Gemini : quota atteint (You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-). Vérifie : https://aistudio.google.com/usage"
+  },
+  "errorKinds": {
+    "gemini": "quota"
+  },
+  "notes": {
+    "claude": "- **Tokens** : la palette Obsidian, Literata/Manrope/Amiri, les rayons 20–24px et la largeur d'app sont déclarés dans un bloc `[data-theme=\"obsidian\"]`, à reporter dans `tokens.json`. Tout le reste du CSS ne lit que des variables.\n- **Action principale unique** : la carte « Reprendre » (Al-Kahf à 12:40) permet de relancer en un seul geste, ce qui répond au besoin du pratiquant régulier. Le teal n'apparaît qu'une fois, sur le glyphe play : jamais en fond, sans halo.\n- **Grille** : deux colonnes d'avatars circulaires sans cadre, le nom latin puis le nom arabe en Amiri (RTL). Les monogrammes en Literata servent de placeholders sobres en attendant les vraies photos.\n- **Profondeur** : elle vient uniquement des paliers bg → surface → surface-2. Le focus est visible en blanc, et l'onglet actif est signalé par la graisse et la couleur, sans accent.",
+    "gpt": "À 390 px, la grille présente deux récitateurs par rangée, avec leur nom en français et en arabe.  \nLes portraits sont des illustrations gravées en SVG, et non des photographies, pour rester intégrés au fichier.  \nLe teal est réservé à l’icône de l’onglet actif. Deux gestes suffisent pour lancer une sourate : choisir le récitateur, puis la sourate."
+  }
+}

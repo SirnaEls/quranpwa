@@ -1,0 +1,60 @@
+{
+  "assets": [
+    {
+      "id": "photo-recitateur-mishary-alafasy",
+      "file": "photo-recitateur-mishary-alafasy.jpg",
+      "role": "photo récitateur : Mishary Alafasy",
+      "credit": "Wikimedia Commons, Copyrighted free use",
+      "addedAt": "2026-12-08T23:55:11.300Z"
+    },
+    {
+      "id": "photo-recitateur-abdur-rahmaan-as-sudais",
+      "file": "photo-recitateur-abdur-rahmaan-as-sudais.jpg",
+      "role": "photo récitateur : Abdur-Rahmaan As-Sudais",
+      "credit": "Wikimedia Commons, GODL-India",
+      "addedAt": "2026-12-08T23:55:11.343Z"
+    },
+    {
+      "id": "photo-recitateur-mahmoud-khalil-al-husar",
+      "file": "photo-recitateur-mahmoud-khalil-al-husar.jpg",
+      "role": "photo récitateur : Mahmoud Khalil Al-Husary",
+      "credit": "Wikimedia Commons, domaine public",
+      "addedAt": "2026-12-08T23:55:11.385Z"
+    },
+    {
+      "id": "photo-recitateur-mohamed-siddiq-al-minsh",
+      "file": "photo-recitateur-mohamed-siddiq-al-minsh.jpg",
+      "role": "photo récitateur : Mohamed Siddiq al-Minshawi",
+      "credit": "Wikimedia Commons, domaine public",
+      "addedAt": "2026-12-08T23:55:11.428Z"
+    },
+    {
+      "id": "photo-recitateur-maher-al-muaiqly",
+      "file": "photo-recitateur-maher-al-muaiqly.jpg",
+      "role": "photo récitateur : Maher Al Muaiqly",
+      "credit": "Wikimedia Commons, CC BY-SA 3.0",
+      "addedAt": "2026-12-08T23:55:11.470Z"
+    },
+    {
+      "id": "photo-recitateur-abdul-basit-murattal",
+      "file": "photo-recitateur-abdul-basit-murattal.jpg",
+      "role": "photo récitateur : Abdul Basit (Murattal)",
+      "credit": "Wikimedia Commons, domaine public",
+      "addedAt": "2026-12-08T23:55:11.515Z"
+    },
+    {
+      "id": "photo-recitateur-ahmed-al-ajamy",
+      "file": "photo-recitateur-ahmed-al-ajamy.jpg",
+      "role": "photo récitateur : Ahmed Al Ajamy",
+      "credit": "Wikimedia Commons, CC BY-SA 3.0",
+      "addedAt": "2026-12-08T23:55:11.556Z"
+    },
+    {
+      "id": "photo-recitateur-yasser-al-dossari",
+      "file": "photo-recitateur-yasser-al-dossari.jpg",
+      "role": "photo récitateur : Yasser Al-Dossari",
+      "credit": "Wikimedia Commons, CC BY-SA 4.0",
+      "addedAt": "2026-12-08T23:55:11.599Z"
+    }
+  ]
+}

@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Quran — Écoute · récitation</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,500&family=Manrope:wght@400;500;600&display=swap");
+
+    /* Direction C — Bleu nuit feutré : surcharge des tokens */
+    :root {
+      --color-bg: #070716;
+      --color-surface: #11112a;
+      --color-surface-2: #191937;
+      --color-fg: #f1f0f7;
+      --color-muted: #9b98ab;
+      --color-border: rgb(241 240 247 / 0.08);
+      --color-border-subtle: rgb(241 240 247 / 0.05);
+      --color-accent: #d4a24e;
+      --color-accent-fg: #070716;
+      --color-danger: #e2675f;
+      --color-focus: var(--color-accent);
+
+      --font-display: "Literata", Georgia, serif;
+      --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+      --font-arabic: "Amiri", Georgia, serif;
+
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 20px;
+
+      --shadow-sm: 0 2px 10px rgb(3 3 12 / 0.36);
+      --shadow-md: 0 10px 26px -8px rgb(3 3 12 / 0.5);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--color-bg);
+      color: var(--color-fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--color-bg);
+      color: var(--color-fg);
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Cadre mobile 390px natif */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      min-height: 100dvh;
+      background-color: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 420px) {
+      .app-shell {
+        border-inline: 1px solid var(--color-border-subtle);
+      }
+    }
+
+    /* En-tête sobre */
+    .app-header {
+      padding: var(--spacing-8) var(--spacing-4) var(--spacing-6);
+    }
+
+    .app-title {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 400;
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-tight);
+      color: var(--color-fg);
+    }
+
+    .app-subtitle {
+      margin-top: var(--spacing-1);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 400;
+      line-height: var(--leading-normal);
+      color: var(--color-muted);
+    }
+
+    /* Zone principale */
+    .app-main {
+      flex: 1;
+      padding: 0 var(--spacing-4) calc(var(--spacing-16) + var(--spacing-8));
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.is-active {
+      display: block;
+    }
+
+    /* Ligne de repère discrète */
+    .section-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-3);
+      padding-bottom: var(--spacing-2);
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .section-label {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    .section-count {
+      font-size: var(--text-xs);
+      font-weight: 400;
+      color: var(--color-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Grille de récitateurs (2 colonnes, 8 éléments) */
+    .reciter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-3);
+      list-style: none;
+    }
+
+    .reciter-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-2);
+      color: var(--color-fg);
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition:
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reciter-card:hover {
+      background-color: var(--color-surface-2);
+      border-color: var(--color-border);
+    }
+
+    .reciter-card:active {
+      transform: scale(0.985);
+    }
+
+    .reciter-card:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    .reciter-card.is-playing {
+      background-color: var(--color-surface-2);
+      border-color: var(--color-border);
+    }
+
+    /* Cadre portrait (rayon concentrique : 12px + 8px padding = 20px) */
+    .reciter-portrait {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface-2);
+      overflow: hidden;
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .reciter-portrait svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .reciter-info {
+      padding: var(--spacing-3) var(--spacing-1) var(--spacing-1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--spacing-1);
+      min-height: 4.25rem;
+    }
+
+    .reciter-name {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      line-height: var(--leading-snug);
+      color: var(--color-fg);
+      letter-spacing: -0.005em;
+    }
+
+    .reciter-arabic {
+      font-family: var(--font-arabic);
+      font-size: var(--text-sm);
+      font-weight: 400;
+      line-height: var(--leading-snug);
+      color: var(--color-muted);
+      direction: rtl;
+      text-align: left;
+    }
+
+    /* Écran Recherche (fonctionnel au clic sur l'onglet) */
+    .search-field {
+      position: relative;
+      margin-bottom: var(--spacing-4);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--spacing-3);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--color-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) calc(var(--spacing-8) + var(--spacing-2));
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-fg);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      line-height: var(--leading-normal);
+      transition: border-color var(--duration-fast) var(--ease-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--color-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-fg);
+    }
+
+    .search-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .search-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-3);
+      padding: var(--spacing-3) var(--spacing-2);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+      color: var(--color-fg);
+      font-family: var(--font-body);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-out);
+    }
+
+    .search-row:hover {
+      background-color: var(--color-surface);
+    }
+
+    .search-row:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+
+    .search-row-title {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-fg);
+    }
+
+    .search-row-ar {
+      font-family: var(--font-arabic);
+      font-size: var(--text-base);
+      color: var(--color-muted);
+    }
+
+    /* Écran Favoris — état vide sobre (inspiré Dropbox) */
+    .empty-state {
+      padding: var(--spacing-16) var(--spacing-4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--spacing-3);
+    }
+
+    .empty-icon {
+      width: 36px;
+      height: 36px;
+      color: var(--color-muted);
+      opacity: 0.7;
+    }
+
+    .empty-title {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 400;
+      color: var(--color-fg);
+    }
+
+    .empty-copy {
+      max-width: 24ch;
+      font-size: var(--text-sm);
+      line-height: var(--leading-normal);
+      color: var(--color-muted);
+    }
+
+    /* Mini-lecteur discret (apparaît uniquement après choix d'un récitateur) */
+    .mini-player {
+      position: fixed;
+      bottom: calc(64px + var(--spacing-2));
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      width: calc(100% - var(--spacing-8));
+      max-width: 358px;
+      background-color: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-3) var(--spacing-4);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-3);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity var(--duration-base) var(--ease-out),
+        transform var(--duration-base) var(--ease-out);
+      z-index: 20;
+    }
+
+    .mini-player.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .mini-player-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mini-player-surah {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-player-reciter {
+      font-size: var(--text-xs);
+      color: var(--color-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .mini-player-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-subtle);
+      background-color: var(--color-surface);
+      color: var(--color-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      background-color: var(--color-bg);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    .mini-progress {
+      position: absolute;
+      left: var(--spacing-4);
+      right: var(--spacing-4);
+      bottom: 0;
+      height: 2px;
+      background-color: var(--color-border-subtle);
+      overflow: hidden;
+      border-radius: var(--radius-full);
+    }
+
+    .mini-progress-bar {
+      width: 32%;
+      height: 100%;
+      background-color: var(--color-fg);
+      opacity: 0.7;
+    }
+
+    /* Navigation basse à 3 onglets — seul point d'usage de l'accent ambre */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      padding: var(--spacing-2) var(--spacing-4) calc(var(--spacing-2) + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 30;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-1);
+      padding: var(--spacing-1) var(--spacing-2);
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-md);
+      color: var(--color-muted);
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      cursor: pointer;
+      transition: color var(--duration-fast) var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-tab svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-tab:hover {
+      color: var(--color-fg);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    /* Usage unique et parcimonieux de l'accent #d4a24e (ni fond plein, ni halo) */
+    .nav-tab.is-active {
+      color: var(--color-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Définitions SVG partagées pour un grain mat feutré imperceptible -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="velvet-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+        <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+        <feComponentTransfer in="mono" result="soft">
+          <feFuncA type="linear" slope="0.045"/>
+        </feComponentTransfer>
+        <feBlend in="SourceGraphic" in2="soft" mode="screen"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <h1 class="app-title">Quran</h1>
+      <p class="app-subtitle">Écoute · récitation</p>
+    </header>
+
+    <main class="app-main">
+      <!-- Écran Accueil : grille des 8 récitateurs -->
+      <section id="screen-home" class="screen is-active" aria-label="Récitateurs">
+        <div class="section-meta">
+          <span class="section-label">Récitateurs</span>
+          <span class="section-count">8 voix</span>
+        </div>
+
+        <ul class="reciter-grid" id="reciter-grid">
+          <!-- 1. Mishary Alafasy (ghutra & igal — éclairage latéral gauche) -->
+          <li>
+            <button type="button" class="reciter-card" data-reciter="Mishary Alafasy" data-surah="Al-Fatiha · 01" aria-label="Écouter Mishary Alafasy">
+              <div class="reciter-portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 120" fill="none" filter="url(#velvet-grain)">
+                  <rect width="160" height="120" fill="var(--color-surface-2)"/>
+                  <path d="M0 0H92L54 120H0V0Z" fill="var(--color-fg)" fill-opacity="0.035"/>
+                  <!-- Silhouette buste & ghutra -->
+                  <path d="M22 120C28 96 47 85 80 85C113 85 132 96 138 120H22Z" fill="var(--color-bg)" fill-opacity="0.72"/>
+                  <path d="M47 120C50 88 53 60 57 44C61 29 69 22 80 22C91 22 99 29 103 44C107 60 110 88 113 120H47Z" fill="var(--color-fg)" fill-opacity="0.14"/>
+                  <path d="M62 42C62 32 70 25 80 25C90 25 98 32 98 42V55C98 66 90 74 80 74C70 74 62 66 62 55V42Z" fill="var(--color-bg)" fill-opacity="0.82"/>
+                  <path d="M62 42C62 32 70 25 80 25V74C70 74 62 66 62 55V42Z" fill="var(--color-fg)" fill-opacity="0.08"/>
+                  <rect x="57" y="29" width="46" height="5.5" rx="2.75" fill="var(--color-bg)" fill-opacity="0.92"/>
+                  <path d="M56 35C54 58 51 84 44 120H62C63 92 64 74 65 62" fill="var(--color-fg)" fill-opacity="0.09"/>
+                </svg>
+              </div>
+              <div class="reciter-info">
+                <span class="reciter-name">Mishary Alafasy</span>
+                <span class="reciter-arabic" lang="ar" dir="rtl">مشاري العفاسي</span>
+              </div>
+            </button>
+          </li>
+
+          <!-- 2. Abdur-Rahmaan As-Sudais (ghutra & igal — cadrage ample) -->
+          <li>
+            <button type="button" class="reciter-card" data-reciter="Abdur-Rahmaan As-Sudais" data-surah="Al-Baqara · 02" aria-label="Écouter Abdur-Rahmaan As-Sudais">
+              <div class="reciter-portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 120" fill="none" filter="url(#velvet-grain)">
+                  <rect width="160" height="120" fill="var(--color-surface-2)"/>
+                  <path d="M74 0H160V120H108L74 0Z" fill="var(--color-fg)" fill-opacity="0.035"/>
+                  <path d="M18 120C25 94 45 83 80 83C115 83 135 94 142 120H18Z" fill="var(--color-bg)" fill-opacity="0.74"/>
+                  <path d="M44 120C48 84 52 57 57 42C61 28 69 21 80 21C91 21 99 28 103 42C108 57 112 84 116 120H44Z" fill="var(--color-fg)" fill-opacity="0.12"/>
+                  <path d="M61 43C61 33 69 26 80 26C91 26 99 33 99 43V56C99 67 91 75 80 75C69 75 61 67 61 56V43Z" fill="var(--color-bg)" fill-opacity="0.84"/>
+                  <path d="M80 26C91 26 99 33 99 43V56C99 67 91 75 80 75V26Z" fill="var(--color-fg)" fill-opacity="0.07"/>
+                  <rect x="56" y="28" width="48" height="6" rx="3" fill="var(--color-bg)" fill-opacity="0.94"/>
+                  <path d="M98 62C100 78 103 96 108 120H117C112 91 108 66 104 44" fill="var(--color-fg)" fill-opacity="0.08"/>
+                </svg>
+              </div>
+              <div class="reciter-info">
+                <span class="reciter-name">Abdur-Rahmaan As-Sudais</span>
+                <span class="reciter-arabic" lang="ar" dir="rtl">عبد الرحمن السديس</span>
+              </div>
+            </button>
+          </li>
+
+          <!-- 3. Mahmoud Khalil Al-Husary (imamah azharie classique) -->
+          <li>
+            <button type="button" class="reciter-card" data-reciter="Mahmoud Khalil Al-Husary" data-surah="Al-Kahf · 18" aria-label="Écouter Mahmoud Khalil Al-Husary">
+              <div class="reciter-portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 120" fill="none" filter="url(#velvet-grain)">
+                  <rect width="160" height="120" fill="var(--color-surface-2)"/>
+                  <circle cx="80" cy="48" r="46" fill="var(--color-fg)" fill-opacity="0.03"/>
+                  <path d="M24 120C31 94 50 84 80 84C110 84 129 94 136 120H24Z" fill="var(--color-bg)" fill-opacity="0.78"/>
+                  <path d="M67 84L80 104L93 84" fill="var(--color-fg)" fill-opacity="0.1"/>
+                  <!-- Imamah azharie -->
+                  <rect x="57" y="19" width="46" height="19" rx="9" fill="var(--color-fg)" fill-opacity="0.18"/>
+                  <rect x="63" y="15" width="34" height="12" rx="5" fill="var(--color-fg)" fill-opacity="0.09"/>
+                  <path d="M62 39H98V56C98 67 90 76 80 76C70 76 62 67 62 56V39Z" fill="var(--color-bg)" fill-opacity="0.84"/>
+                  <path d="M62 39H80V76C70 76 62 67 62 56V39Z" fill="var(--color-fg)" fill-opacity="0.07"/>
+                </svg>
+              </div>
+              <div class="reciter-info">
+                <span class="reciter-name">Mahmoud Khalil Al-Husary</span>
+                <span class="reciter-arabic" lang="ar" dir="rtl">محمود خليل الحصري</span>
+              </div>
+            </button>
+          </li>
+
+          <!-- 4. Mohamed Siddiq al-Minshawi (imamah azharie — lumière rasante) -->
+          <li>
+            <button type="button" class="reciter-card" data-reciter="Mohamed Siddiq al-Minshawi" data-surah="Maryam · 19" aria-label="Écouter Mohamed Siddiq al-Minshawi">
+              <div class="reciter-portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 120" fill="none" filter="url(#velvet-grain)">
+                  <rect width="160" height="120" fill="var(--color-surface-2)"/>
+                  <path d="M0 0H70L98 120H0V0Z" fill="var(--color-fg)" fill-opacity="0.03"/>
+                  <path d="M26 120C32 95 50 85 80 85C110 85 128 95 134 120H26Z" fill="var(--color-bg)" fill-opacity="0.76"/>
+                  <path d="M68 85L80 106L92 85" fill="var(--color-fg)" fill-opacity="0.09"/>
+                  <rect x="59" y="21" width="42" height="18" rx="8.5" fill="var(--color-fg)" fill-opacity="0.16"/>
+                  <rect x="65" y="16" width="30" height="12" rx="4.5" fill="var(--color-fg)" fill-opacity="0.1"/>
+                  <path d="M63 40H97V57C97 68 89 76 80 76C71 76 63 68 63 57V40Z" fill="var(--color-bg)" fill-opacity="0.84"/>
+                  <path d="M80 40H97V57C97 68 89 76 80 76V40Z" fill="var(--color-fg)" fill-opacity="0.06"/>
+                </svg>
+              </div>
+              <div class="reciter-info">
+                <span class="reciter-name">Mohamed Siddiq al-Minshawi</span>
+                <span class="reciter-arabic" lang="ar" dir="rtl">محمد صديق المنشاوي</span>
+              </div>
+            </button>
+          </li>
+
+          <!-- 5. Maher Al Muaiqly (ghutra souple — profil droit) -->
+          <li>
+            <button type="button" class="reciter-card" data-reciter="Maher Al Muaiqly" data-surah="Ya-Sin · 36" aria-label="Écouter Maher Al Muaiqly">
+              <div class="reciter-portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 120" fill="none" filter="url(#velvet-grain)">
+                  <rect width="160" height="120" fill="var(--color-surface-2)"/>
+                  <path d="M96 0H160V120H64L96 0Z" fill="var(--color-fg)" fill-opacity="0.032"/>
+                  <path d="M23 120C29 96 48 86 80 86C112 86 131 96 137 120H23Z" fill="var(--color-bg)" fill-opacity="0.72"/>
+                  <path d="M49 120C52 88 56 61 60 44C63 30 70 23 80 23C90 23 97 30 100 44C104 61 108 88 111 120H49Z" fill="var(--color-fg)" fill-opacity="0.13"/>
+                  <path d="M63 43C63 33 70 26 80 26C90 26 97 33 97 43V56C97 66 90 74 80 74C70 74 63 66 63 56V43Z" fill="var(--color-bg)" fill-opacity="0.82"/>
+                  <path d="M63 43C63 33 70 26 80 26V74C70 74 63 66 63 56V43Z" fill="var(--color-fg)" fill-opacity="0.06"/>
+                  <rect x="59" y="30" width="42" height="5" rx="2.5" fill="var(--color-bg)" fill-opacity="0.92"/>
+                </svg>
+              </div>
+              <div class="reciter-info">
+                <span class="reciter-name">Maher Al Muaiqly</span>
+                <span class="reciter-arabic" lang="ar" dir="rtl">ماهر المعيقلي</span>
+              </div>
+            </button>
+          </li>
+
+          <!-- 6. Abdul Basit (imamah classique — contre-jour doux) -->
+          <li>
+            <button type="button" class="reciter-card" data-reciter="Abdul Basit" data-surah="Ar-Rahman · 55" aria-label="Écouter Abdul Basit">
+              <div class="reciter-portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 120" fill="none" filter="url(#velvet-grain)">
+                  <rect width="160" height="120" fill="var(--color-surface-2)"/>
+                  <circle cx="80" cy="54" r="42" fill="var(--color-fg)" fill-opacity="0.035"/>
+                  <path d="M22 120C29 94 49 84 80 84C111 84 131 94 138 120H22Z" fill="var(--color-bg)" fill-opacity="0.78"/>
+                  <path d="M69 84L80 102L91 84" fill="var(--color-fg)" fill-opacity="0.11"/>
+                  <rect x="58" y="20" width="44" height="18" rx="9" fill="var(--color-fg)" fill-opacity="0.17"/>
+                  <rect x="64" y="15" width="32" height="11" rx="5" fill="var(--color-fg)" fill-opacity="0.08"/>
+                  <path d="M63 39H97V55C97 66 89 75 80 75C71 75 63 66 63 55V39Z" fill="var(--color-bg)" fill-opacity="0.85"/>
+                  <path d="M63 39H80V75C71 75 63 66 63 55V39Z" fill="var(--color-fg)" fill-opacity="0.08"/>
+                </svg>
+              </div>
+              <div class="reciter-info">
+                <span class="reciter-name">Abdul Basit</span>
+                <span class="reciter-arabic" lang="ar" dir="rtl">عبد الباسط عبد الصمد</span>
+              </div>
+            </button>
+          </li>
+
+          <!-- 7. Ahmed Al Ajamy (ghutra & igal — drapé ample) -->
+          <li>
+            <button type="button" class="reciter-card" data-reciter="Ahmed Al Ajamy" data-surah="Al-Mulk · 67" aria-label="Écouter Ahmed Al Ajamy">
+              <div class="reciter-portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 120" fill="none" filter="url(#velvet-grain)">
+                  <rect width="160" height="120" fill="var(--color-surface-2)"/>
+                  <path d="M0 0H84L52 120H0V0Z" fill="var(--color-fg)" fill-opacity="0.03"/>
+                  <path d="M20 120C27 95 47 85 80 85C113 85 133 95 140 120H20Z" fill="var(--color-bg)" fill-opacity="0.74"/>
+                  <path d="M46 120C50 87 54 60 58 43C62 29 70 22 80 22C90 22 98 29 102 43C106 60 110 87 114 120H46Z" fill="var(--color-fg)" fill-opacity="0.14"/>
+                  <path d="M62 43C62 33 70 26 80 26C90 26 98 33 98 43V56C98 67 90 75 80 75C70 75 62 67 62 56V43Z" fill="var(--color-bg)" fill-opacity="0.83"/>
+                  <path d="M80 26C90 26 98 33 98 43V56C98 67 90 75 80 75V26Z" fill="var(--color-fg)" fill-opacity="0.065"/>
+                  <rect x="57" y="29" width="46" height="5.5" rx="2.75" fill="var(--color-bg)" fill-opacity="0.93"/>
+                </svg>
+              </div>
+              <div class="reciter-info">
+                <span class="reciter-name">Ahmed Al Ajamy</span>
+                <span class="reciter-arabic" lang="ar" dir="rtl">أحمد العجمي</span>
+              </div>
+            </button>
+          </li>
+
+          <!-- 8. Yasser Al-Dossari (ghutra & igal — lumière haute) -->
+          <li>
+            <button type="button" class="reciter-card" data-reciter="Yasser Al-Dossari" data-surah="Al-Waqi'a · 56" aria-label="Écouter Yasser Al-Dossari">
+              <div class="reciter-portrait" aria-hidden="true">
+                <svg viewBox="0 0 160 120" fill="none" filter="url(#velvet-grain)">
+                  <rect width="160" height="120" fill="var(--color-surface-2)"/>
+                  <rect x="0" y="0" width="160" height="58" fill="var(--color-fg)" fill-opacity="0.025"/>
+                  <path d="M24 120C30 96 49 86 80 86C111 86 130 96 136 120H24Z" fill="var(--color-bg)" fill-opacity="0.72"/>
+                  <path d="M48 120C51 87 55 60 59 44C63 29 70 22 80 22C90 22 97 29 101 44C105 60 109 87 112 120H48Z" fill="var(--color-fg)" fill-opacity="0.13"/>
+                  <path d="M62 42C62 32 70 25 80 25C90 25 98 32 98 42V55C98 66 90 74 80 74C70 74 62 66 62 55V42Z" fill="var(--color-bg)" fill-opacity="0.83"/>
+                  <path d="M62 42C62 32 70 25 80 25V74C70 74 62 66 62 55V42Z" fill="var(--color-fg)" fill-opacity="0.075"/>
+                  <rect x="58" y="29" width="44" height="5.5" rx="2.75" fill="var(--color-bg)" fill-opacity="0.93"/>
+                </svg>
+              </div>
+              <div class="reciter-info">
+                <span class="reciter-name">Yasser Al-Dossari</span>
+                <span class="reciter-arabic" lang="ar" dir="rtl">ياسر الدوسري</span>
+              </div>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Écran Recherche (accessible via la barre basse) -->
+      <section id="screen-search" class="screen" aria-label="Recherche">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.5 16.5"/>
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Sourate ou récitateur…" autocomplete="off" aria-label="Rechercher une sourate ou un récitateur">
+        </div>
+        <ul class="search-list" id="search-results"></ul>
+      </section>
+
+      <!-- Écran Favoris (état vide sobre) -->
+      <section id="screen-favoris" class="screen" aria-label="Favoris">
+        <div class="empty-state">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 4.75C6 3.78 6.78 3 7.75 3H16.25C17.22 3 18 3.78 18 4.75V20.5L12 16.5L6 20.5V4.75Z"/>
+          </svg>
+          <h2 class="empty-title">Aucun favori</h2>
+          <p class="empty-copy">Les sourates enregistrées pour une écoute rapide apparaîtront ici.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mini-lecteur discret, affiché après sélection d'un récitateur -->
+    <aside class="mini-player" id="mini-player" aria-live="polite" aria-label="Lecture en cours">
+      <div class="mini-player-meta">
+        <div class="mini-player-surah" id="mini-surah">Al-Fatiha · 01</div>
+        <div class="mini-player-reciter" id="mini-reciter">Mishary Alafasy</div>
+      </div>
+      <div class="mini-player-actions">
+        <button type="button" class="icon-btn" id="mini-toggle" aria-label="Mettre en pause">
+          <svg id="mini-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M9 6V18M15 6V18"/>
+          </svg>
+          <svg id="mini-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="8 6 19 12 8 18 8 6"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="mini-close" aria-label="Fermer le lecteur">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M6 6L18 18M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mini-progress" aria-hidden="true">
+        <div class="mini-progress-bar"></div>
+      </div>
+    </aside>
+
+    <!-- Navigation basse à 3 onglets -->
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button type="button" class="nav-tab is-active" data-target="screen-home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 10.5L12 4L20 10.5V19.25C20 19.66 19.66 20 19.25 20H14.5V14.5H9.5V20H4.75C4.34 20 4 19.66 4 19.25V10.5Z"/>
+        </svg>
+        <span>Accueil</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-target="screen-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.75"/>
+          <path d="M19.5 19.5L16 16"/>
+        </svg>
+        <span>Recherche</span>
+      </button>
+
+      <button type="button" class="nav-tab" data-target="screen-favoris">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 4.75C6.5 3.92 7.17 3.25 8 3.25H16C16.83 3.25 17.5 3.92 17.5 4.75V20L12 16.25L6.5 20V4.75Z"/>
+        </svg>
+        <span>Favoris</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll(".nav-tab");
+      const screens = document.querySelectorAll(".screen");
+      const cards = document.querySelectorAll(".reciter-card");
+      const miniPlayer = document.getElementById("mini-player");
+      const miniSurah = document.getElementById("mini-surah");
+      const miniReciter = document.getElementById("mini-reciter");
+      const miniToggle = document.getElementById("mini-toggle");
+      const miniClose = document.getElementById("mini-close");
+      const iconPause = document.getElementById("mini-icon-pause");
+      const iconPlay = document.getElementById("mini-icon-play");
+      const searchInput = document.getElementById("search-input");
+      const searchResults = document.getElementById("search-results");
+
+      let isPaused = false;
+
+      const surahs = [
+        { num: "01", name: "Al-Fatiha", ar: "الفاتحة", reciter: "Mishary Alafasy" },
+        { num: "02", name: "Al-Baqara", ar: "البقرة", reciter: "Abdur-Rahmaan As-Sudais" },
+        { num: "18", name: "Al-Kahf", ar: "الكهف", reciter: "Mahmoud Khalil Al-Husary" },
+        { num: "19", name: "Maryam", ar: "مريم", reciter: "Mohamed Siddiq al-Minshawi" },
+        { num: "36", name: "Ya-Sin", ar: "يس", reciter: "Maher Al Muaiqly" },
+        { num: "55", name: "Ar-Rahman", ar: "الرحمن", reciter: "Abdul Basit" },
+        { num: "56", name: "Al-Waqi'a", ar: "الواقعة", reciter: "Yasser Al-Dossari" },
+        { num: "67", name: "Al-Mulk", ar: "الملك", reciter: "Ahmed Al Ajamy" }
+      ];
+
+      function openPlayer(reciter, surah) {
+        miniReciter.textContent = reciter;
+        miniSurah.textContent = surah;
+        isPaused = false;
+        iconPause.style.display = "block";
+        iconPlay.style.display = "none";
+        miniToggle.setAttribute("aria-label", "Mettre en pause");
+        miniPlayer.classList.add("is-visible");
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          cards.forEach((c) => c.classList.remove("is-playing"));
+          card.classList.add("is-playing");
+          openPlayer(card.dataset.reciter, card.dataset.surah);
+        });
+      });
+
+      miniToggle.addEventListener("click", () => {
+        isPaused = !isPaused;
+        iconPause.style.display = isPaused ? "none" : "block";
+        iconPlay.style.display = isPaused ? "block" : "none";
+        miniToggle.setAttribute("aria-label", isPaused ? "Reprendre la lecture" : "Mettre en pause");
+      });
+
+      miniClose.addEventListener("click", () => {
+        miniPlayer.classList.remove("is-visible");
+        cards.forEach((c) => c.classList.remove("is-playing"));
+      });
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetId = tab.dataset.target;
+          tabs.forEach((t) => {
+            t.classList.remove("is-active");
+            t.removeAttribute("aria-current");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-current", "page");
+
+          screens.forEach((s) => s.classList.toggle("is-active", s.id === targetId));
+          if (targetId === "screen-search") {
+            renderSearch(searchInput.value);
+            searchInput.focus();
+          }
+        });
+      });
+
+      function renderSearch(query) {
+        const q = query.trim().toLowerCase();
+        const filtered = surahs.filter(
+          (item) =>
+            item.name.toLowerCase().includes(q) ||
+            item.num.includes(q) ||
+            item.reciter.toLowerCase().includes(q)
+        );
+        searchResults.innerHTML = "";
+        filtered.forEach((item) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "search-row";
+          btn.innerHTML = `
+            <span class="search-row-title">${item.num} · ${item.name}</span>
+            <span class="search-row-ar" lang="ar" dir="rtl">${item.ar}</span>
+          `;
+          btn.addEventListener("click", () => openPlayer(item.reciter, `${item.name} · ${item.num}`));
+          li.appendChild(btn);
+          searchResults.appendChild(li);
+        });
+      }
+
+      searchInput.addEventListener("input", (e) => renderSearch(e.target.value));
+    })();
+  </script>
+</body>
+</html>

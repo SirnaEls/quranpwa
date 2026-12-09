@@ -1,0 +1,1249 @@
+{
+  "$help": "Références du moodboard. Ajoute-les depuis le Studio (glisser-déposer, liens) ou demande à Claude (/design-moodboard). keep = ce qu'on garde, avoid = ce qu'on évite.",
+  "refs": [
+    {
+      "id": "mxfdadwy2cig",
+      "title": "Amiri - Google Fonts",
+      "url": "https://fonts.google.com/specimen/Amiri",
+      "source": "fonts.google.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Amiri is a classical Arabic typeface in Naskh style for typesetting books and other running text. Its design is a revival of the beautiful typeface pioneered in",
+      "image": "images/mxfdadwy2cig.png",
+      "colors": [
+        {
+          "hex": "#141415",
+          "share": 88.6
+        },
+        {
+          "hex": "#232528",
+          "share": 5.9
+        },
+        {
+          "hex": "#E3E3E3",
+          "share": 2.2
+        },
+        {
+          "hex": "#A8C7FA",
+          "share": 1.1
+        },
+        {
+          "hex": "#004A77",
+          "share": 0.4,
+          "accent": true
+        }
+      ],
+      "siteName": "Google Fonts",
+      "via": "capture",
+      "kind": "type",
+      "product": "Google Fonts — Amiri (déjà utilisée dans l'app)",
+      "verdict": "keep",
+      "addedAt": "2026-12-09T00:05:43.244Z",
+      "patterns": [
+        "Amiri est un revival de la typographie coranique classique (style Naskh old-style), pas une police générique UI → légitime le choix déjà fait dans l'app, à condition de ne charger que 400/700 (déjà le cas dans index.html) → garder Amiri réservé aux noms de sourates et citations arabes, jamais pour de l'UI générale (labels, boutons)."
+      ]
+    },
+    {
+      "id": "mxfd9jetwxp0",
+      "title": "dribbble.com",
+      "url": "https://dribbble.com/shots/6598381-Play-to-Pause-Button-fluidic-animation",
+      "source": "dribbble",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "image": "images/mxfd9jetwxp0.png",
+      "colors": [
+        {
+          "hex": "#FCFBFC",
+          "share": 91.9
+        },
+        {
+          "hex": "#FB2373",
+          "share": 4.9
+        }
+      ],
+      "via": "capture",
+      "kind": "motion",
+      "product": "Richie Roberts (concept Dribbble)",
+      "verdict": "keep",
+      "addedAt": "2026-12-09T00:05:07.151Z",
+      "patterns": [
+        "Déclencheur : tap sur le bouton lecture → Effet : le triangle play se morphe en deux barres pause par interpolation de tracé (pas de crossfade ni de rotation) → Durée/courbe : animation courte avec un léger rebond (fluidic = ease-out avec overshoot) → transposer à btn-play de l'app : remplacer le switch instantané actuel (classList 'playing') par une interpolation de path SVG entre les deux icônes, 180-220ms, ease-out avec un petit overshoot."
+      ]
+    },
+    {
+      "id": "mxfd8wqamby0",
+      "title": "Pocket Casts: Podcast Player App - App Store",
+      "url": "https://apps.apple.com/us/app/pocket-casts-podcast-player/id414834813",
+      "source": "apps.apple.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Download Pocket Casts: Podcast Player by Automattic on the App Store. See screenshots, ratings and reviews, user tips, and more apps like Pocket Casts: Podcast…",
+      "image": "images/mxfd8wqamby0.png",
+      "colors": [
+        {
+          "hex": "#181819",
+          "share": 35
+        },
+        {
+          "hex": "#FBFAF9",
+          "share": 22.7
+        },
+        {
+          "hex": "#98201B",
+          "share": 4.6
+        },
+        {
+          "hex": "#F5413A",
+          "share": 4.4
+        },
+        {
+          "hex": "#EDE6E7",
+          "share": 3.8
+        },
+        {
+          "hex": "#EC726D",
+          "share": 3.2
+        }
+      ],
+      "siteName": "App Store",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Pocket Casts",
+      "verdict": "keep",
+      "addedAt": "2026-12-09T00:04:35.047Z",
+      "screen": "Écran récitateur",
+      "patterns": [
+        "Page de playlist/podcast : pochette carrée 72px + titre + méta factuelle '79 episodes · 48h 15m' + bouton plein 'Play all' + bouton secondaire 'Smart rules', puis liste d'épisodes (pochette 44px + titre + date + durée + bouton lecture rond) → bandeau compact (image+titre+méta+1 CTA) puis liste dense juste en dessous, sans section intermédiaire → notre écran récitateur : bandeau photo+nom+'X sourates · Yh total' + bouton 'Tout écouter', puis liste des sourates direction."
+      ]
+    },
+    {
+      "id": "mxfd7xpiok2l",
+      "title": "Sourate Al-Fatiha — Sourate complète, lire, écouter et étudier - Quran.com",
+      "url": "https://quran.com/fr/al-fatihah",
+      "source": "quran.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Lisez et écoutez la sourate Al-Fatiha, numéro 1 du Coran contenant 7 versets. Explorez la traduction, le tafsir et la signification mot à mot.",
+      "image": "images/mxfd7xpiok2l.png",
+      "colors": [
+        {
+          "hex": "#1E2024",
+          "share": 74
+        },
+        {
+          "hex": "#343A40",
+          "share": 21.6
+        },
+        {
+          "hex": "#E2AF56",
+          "share": 1.1
+        }
+      ],
+      "siteName": "Quran.com",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Quran.com (Quran Foundation)",
+      "addedAt": "2026-12-09T00:03:50.682Z",
+      "screen": "Écran récitateur",
+      "verdict": "keep",
+      "patterns": [
+        "Bandeau sourate : nom arabe calligraphié + titre + traduction + résumé d'une phrase + 3 boutons (Écouter / Info / Traducteur), puis liste verset par verset avec icône lecture 16px + favori + numéro à gauche, texte à droite → chaque verset est individuellement jouable, pas seulement la sourate entière → envisager un bouton lecture discret par sourate dans la liste (déjà fait), et garder le sélecteur de récitateur dans ce même bandeau plutôt que sur un écran séparé. À éviter : pop-in d'inscription e-mail qui recouvre le contenu pendant la lecture."
+      ]
+    },
+    {
+      "id": "mxfd7gfzwves",
+      "title": "Quran.com: Lisez, écoutez et étudiez le Noble Coran. Français",
+      "url": "https://quran.com/",
+      "source": "quran.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Lisez le Coran en arabe avec des traductions, des tafsir, une étude mot à mot, des récitations, une fonction de recherche et des outils de lecture gra...",
+      "image": "images/mxfd7gfzwves.png",
+      "colors": [
+        {
+          "hex": "#1A1A1F",
+          "share": 84.8
+        },
+        {
+          "hex": "#343A40",
+          "share": 7.1
+        },
+        {
+          "hex": "#44331C",
+          "share": 1.3
+        },
+        {
+          "hex": "#E1AE56",
+          "share": 0.7,
+          "accent": true
+        }
+      ],
+      "siteName": "Quran.com",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Quran.com (Quran Foundation)",
+      "addedAt": "2026-12-09T00:03:29.075Z",
+      "screen": "Accueil",
+      "verdict": "keep",
+      "patterns": [
+        "Barre de recherche centrale immense sous un titre calligraphié discret (gris sur noir, pas doré ni ornementé), carte 'Commencer la lecture' avec miniature de la sourate + nom arabe + nom traduit + bouton d'action à droite, un seul accent doré réservé aux liens et CTA → la recherche et la reprise priment visuellement sur tout le reste → notre Accueil : recherche et Reprendre doivent dominer visuellement avant la grille de récitateurs."
+      ]
+    },
+    {
+      "id": "mxfd71pq30y0",
+      "title": "Quran Companion-Memorize Quran App - App Store",
+      "url": "https://apps.apple.com/ae/app/quran-companion-memorize-quran/id1111843462",
+      "source": "apps.apple.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Download Quran Companion-Memorize Quran by Bilal Memon on the App Store. See screenshots, ratings and reviews, user tips and more games like Quran Companion-…",
+      "image": "images/mxfd71pq30y0.png",
+      "colors": [
+        {
+          "hex": "#191919",
+          "share": 43.2
+        },
+        {
+          "hex": "#FEFEFE",
+          "share": 21.9
+        },
+        {
+          "hex": "#0590E3",
+          "share": 9.3
+        },
+        {
+          "hex": "#005183",
+          "share": 5.1
+        },
+        {
+          "hex": "#0378BE",
+          "share": 4.9
+        },
+        {
+          "hex": "#02649F",
+          "share": 4.1
+        }
+      ],
+      "siteName": "App Store",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Quran Companion",
+      "addedAt": "2026-12-09T00:03:08.076Z",
+      "screen": "Accueil",
+      "verdict": "avoid",
+      "patterns": [
+        "Chrome iOS daté (skeuomorphisme, bordures dures, icônes épinglées), liste de membres avec barres de progression individuelles façon classement → un concurrent direct mais visuellement dépassé → confirme qu'être 'complet' fonctionnellement ne suffit pas, la sobriété reste un avantage concurrentiel réel dans ce secteur."
+      ]
+    },
+    {
+      "id": "mxfd6dfzrac1",
+      "title": "Apple Podcasts - App Screenshots & Icon",
+      "url": "https://godly.design/app/apple-podcasts/",
+      "source": "godly",
+      "note": "Vrais écrans d'app, à ne pas confondre avec la page marketing (mxfaav0pu14r, déjà en avoid).",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Audio and video podcasts",
+      "image": "images/mxfd6dfzrac1.png",
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 67.8
+        },
+        {
+          "hex": "#F7F7F7",
+          "share": 13.3
+        },
+        {
+          "hex": "#1B1B1D",
+          "share": 2.9
+        },
+        {
+          "hex": "#253243",
+          "share": 2.7
+        },
+        {
+          "hex": "#D6D6D4",
+          "share": 1.8
+        },
+        {
+          "hex": "#782201",
+          "share": 1.1
+        }
+      ],
+      "siteName": "Apple Podcasts - App Screenshots & Icon",
+      "via": "capture",
+      "kind": "screen",
+      "screen": "Accueil",
+      "product": "Apple Podcasts",
+      "verdict": "keep",
+      "addedAt": "2026-12-09T00:02:36.517Z",
+      "patterns": [
+        "Écran Home : rangée 'Up Next' (reprise) tout en haut, puis 'You Might Like' en rangée horizontale de pochettes 90px avec titre+sous-titre dessous → la reprise d'écoute passe avant toute découverte, jamais l'inverse → notre Accueil : bloc Reprendre en premier, grille de récitateurs en dessous, jamais l'inverse. Aussi vu : écran Library avec liste Shows/Categories/Saved/Downloaded (Favoris = une ligne de cette liste, pas un onglet séparé), et un écran de lecture avec transcription synchronisée du discours (pertinent pour afficher le verset arabe en cours pendant la récitation)."
+      ]
+    },
+    {
+      "id": "mxfd36d4n3z0",
+      "title": "Overcast - App Screenshots & Icon",
+      "url": "https://godly.design/app/overcast/",
+      "source": "godly",
+      "note": "Vrais écrans d'app (remplace la page marketing déjà en moodboard).",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "The best podcast player app",
+      "image": "images/mxfd36d4n3z0.png",
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 67.8
+        },
+        {
+          "hex": "#FDFDFC",
+          "share": 16.4
+        },
+        {
+          "hex": "#CACACA",
+          "share": 3.4
+        },
+        {
+          "hex": "#1B1A1C",
+          "share": 2.6
+        },
+        {
+          "hex": "#4C5359",
+          "share": 2.3
+        },
+        {
+          "hex": "#EDEDEC",
+          "share": 1.6
+        }
+      ],
+      "siteName": "Overcast - App Screenshots & Icon",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Overcast",
+      "verdict": "keep",
+      "addedAt": "2026-12-09T00:00:06.598Z",
+      "screen": "Recherche",
+      "patterns": [
+        "Écran recherche : barre de recherche seule en haut, onglets Podcasts/My Episodes, puis bandeaux horizontaux 'Podcasts You May Like' et 'Most Started' avec pochettes carrées 64px → la recherche vide n'est jamais un écran blanc, elle propose déjà du contenu pertinent → notre recherche vide peut montrer les sourates les plus écoutées ou les favoris récents au lieu d'un champ seul. Aussi vu sur ce même produit : liste d'épisodes avec icône 36px + titre + date + durée tabulaire (écran récitateur), lecteur plein écran avec gros cercle et étoile pour marquer favori (lecteur), réglages audio en toggles simples (vitesse, réduction des silences)."
+      ]
+    },
+    {
+      "id": "mxfd33bdagsc",
+      "title": "Castro - App Screenshots & Icon",
+      "url": "https://godly.design/app/castro/",
+      "source": "godly",
+      "note": "Lecteur de podcasts à file d'attente (triage) — pertinent pour Favoris.",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Queue & listen to pod episodes",
+      "image": "images/mxfd33bdagsc.png",
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 69
+        },
+        {
+          "hex": "#151617",
+          "share": 5
+        },
+        {
+          "hex": "#A8D0FC",
+          "share": 2.5
+        },
+        {
+          "hex": "#E5E9C8",
+          "share": 2.3
+        },
+        {
+          "hex": "#D0F1E5",
+          "share": 1.6
+        },
+        {
+          "hex": "#F586C5",
+          "share": 1,
+          "accent": true
+        }
+      ],
+      "siteName": "Castro - App Screenshots & Icon",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Castro",
+      "verdict": "keep",
+      "addedAt": "2026-12-09T00:00:03.022Z",
+      "screen": "Favoris",
+      "patterns": [
+        "Onglets Queue/Episodes/Shows/Categories en en-tête, liste de la file avec icône de show colorée 40px + titre + nom du podcast + durée → la file d'attente est juste un onglet parmi d'autres, pas un écran isolé → envisager un seul onglet « Favoris » dans la nav plutôt qu'un écran dédié si la liste reste courte."
+      ]
+    },
+    {
+      "id": "mxfd1vmmjzwn",
+      "title": "Muslim Pro: Quran & Athan App - App Store",
+      "url": "https://apps.apple.com/us/app/muslim-pro-quran-prayer-times/id388389451",
+      "source": "apps.apple.com",
+      "note": "Contre-exemple de densité : app Coran très utilisée mais UI chargée/publicitaire.",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Download Muslim Pro: Quran & Athan by Bitsmedia Pte Ltd on the App Store. See screenshots, ratings and reviews, user tips, and more apps like Muslim Pro: Quran…",
+      "image": "images/mxfd1vmmjzwn.png",
+      "colors": [
+        {
+          "hex": "#171919",
+          "share": 35.6
+        },
+        {
+          "hex": "#56A88C",
+          "share": 9.8
+        },
+        {
+          "hex": "#063531",
+          "share": 8.4
+        },
+        {
+          "hex": "#2B8064",
+          "share": 8.3
+        },
+        {
+          "hex": "#FAFCF9",
+          "share": 5.1
+        },
+        {
+          "hex": "#007AFF",
+          "share": 0.5,
+          "accent": true
+        }
+      ],
+      "siteName": "App Store",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Muslim Pro",
+      "verdict": "avoid",
+      "addedAt": "2026-12-08T23:59:06.858Z",
+      "screen": "Écran récitateur",
+      "patterns": [
+        "Rangée horizontale d'avatars circulaires de récitateurs (Abdur-Rahman As-Sudais, Alafasy, Al-Ghamdi) au-dessus d'un mini-lecteur docké, puis une liste « Sura List » en dessous → structurellement très proche de notre besoin (choix récitateur + liste de sourates sur le même écran) → à reprendre : la rangée horizontale de récitateurs + mini-lecteur docké. À ne PAS reprendre : écran global très chargé (icônes wifi/casque/progression toutes visibles en même temps, hiérarchie plate, nombreuses actions concurrentes)."
+      ]
+    },
+    {
+      "id": "mxfd1rc5gcc0",
+      "title": "Tarteel al-Quran App - App Store",
+      "url": "https://apps.apple.com/us/app/tarteel-al-quran/id1062759901",
+      "source": "apps.apple.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Download Tarteel al-Quran by Mahad al Zahra on the App Store. See screenshots, ratings and reviews, user tips, and more apps like Tarteel al-Quran.",
+      "image": "images/mxfd1rc5gcc0.png",
+      "colors": [
+        {
+          "hex": "#171717",
+          "share": 54.7
+        },
+        {
+          "hex": "#F7EAD6",
+          "share": 10.2
+        },
+        {
+          "hex": "#AEA38D",
+          "share": 7.5
+        },
+        {
+          "hex": "#FEFEFD",
+          "share": 6.1
+        },
+        {
+          "hex": "#625C4F",
+          "share": 6
+        },
+        {
+          "hex": "#007AFF",
+          "share": 0.5,
+          "accent": true
+        }
+      ],
+      "siteName": "App Store",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Tarteel al-Quran",
+      "verdict": "keep",
+      "addedAt": "2026-12-08T23:59:02.451Z",
+      "screen": "Lecteur",
+      "patterns": [
+        "Page de sourate : cadre ornemental fin doré/bordeaux autour du titre arabe de la sourate uniquement (pas sur tout l'écran), versets numérotés dans un médaillon circulaire discret → l'ornementation calligraphique est digne quand elle reste localisée à un seul élément (le cartouche du titre), à l'opposé du kitsch 'Quran Mazid' qui décore tout le fond → si on veut un clin d'œil ornemental, le réserver au cartouche du nom de sourate, jamais au fond d'écran."
+      ]
+    },
+    {
+      "id": "mxfd1ke3lfkj",
+      "title": "dribbble.com",
+      "url": "https://dribbble.com/shots/4864923-Oak-Meditation-App-Sleep-Dark-Mode",
+      "source": "dribbble",
+      "note": "Redesign réel livré pour l'app Oak (sprint avec AJ&Smart / Kevin Rose), pas un concept spéculatif.",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "image": "images/mxfd1ke3lfkj.png",
+      "colors": [
+        {
+          "hex": "#FDFCFC",
+          "share": 86.4
+        },
+        {
+          "hex": "#799DB9",
+          "share": 2
+        },
+        {
+          "hex": "#6383A5",
+          "share": 1.7
+        },
+        {
+          "hex": "#E5E8E9",
+          "share": 1.5
+        },
+        {
+          "hex": "#BED5DF",
+          "share": 1.4
+        },
+        {
+          "hex": "#EA4C89",
+          "share": 0.6,
+          "accent": true
+        }
+      ],
+      "via": "capture",
+      "kind": "screen",
+      "product": "Oak (redesign shipé, Fedor Shkliarau)",
+      "verdict": "keep",
+      "addedAt": "2026-12-08T23:58:56.889Z",
+      "screen": "Écran récitateur",
+      "patterns": [
+        "Grille 3 colonnes de tuiles carrées 110px avec illustration aquarelle douce + titre en bas à gauche sur un dégradé sombre léger, regroupées sous un en-tête de catégorie (« Sleep ») → la tuile illustrée remplace la photo quand il n'y a pas de portrait → pour la page récitateur, utiliser ce format de tuile pour les sourates qui n'ont pas de pochette dédiée (fond uni + nom), pas pour remplacer les photos de récitateurs qui existent déjà."
+      ]
+    },
+    {
+      "id": "mxfcz5pb2vrg",
+      "title": "Libby, the library - App Screenshots & Icon",
+      "url": "https://godly.design/app/libby-the-library/",
+      "source": "godly",
+      "note": "Galerie de vrais écrans d'app.",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Library audiobooks and ebooks",
+      "image": "images/mxfcz5pb2vrg.png",
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 70
+        },
+        {
+          "hex": "#FCFCFD",
+          "share": 8.9
+        },
+        {
+          "hex": "#771B3B",
+          "share": 4.1
+        },
+        {
+          "hex": "#13ACA4",
+          "share": 2.7
+        },
+        {
+          "hex": "#3C3E4A",
+          "share": 2.5
+        },
+        {
+          "hex": "#181819",
+          "share": 1.9
+        }
+      ],
+      "siteName": "Libby, the library - App Screenshots & Icon",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Libby",
+      "verdict": "keep",
+      "addedAt": "2026-12-08T23:56:58.676Z",
+      "screen": "Recherche",
+      "patterns": [
+        "Écran recherche : barre de recherche seule en haut avec placeholder 'Search...', puis en dessous des puces de filtre (Books/Magazines/Audiobooks/Available now) et une liste 'Recent Searches' quand le champ est vide → les filtres par type de contenu + l'historique de recherche réduisent la friction avant même de taper → pour nous : puces de filtre par récitateur déjà écouté + historique des dernières sourates cherchées."
+      ]
+    },
+    {
+      "id": "mxfcz3jhnaae",
+      "title": "Endel - App Screenshots & Icon",
+      "url": "https://godly.design/app/endel/",
+      "source": "godly",
+      "note": "Galerie de vrais écrans d'app.",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "ADHD Productivity Timer",
+      "image": "images/mxfcz3jhnaae.png",
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 79.9
+        },
+        {
+          "hex": "#1A1A1B",
+          "share": 6.6
+        },
+        {
+          "hex": "#333334",
+          "share": 4.1
+        },
+        {
+          "hex": "#4B4B4B",
+          "share": 3.4
+        },
+        {
+          "hex": "#626263",
+          "share": 2.1
+        }
+      ],
+      "siteName": "Endel - App Screenshots & Icon",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Endel",
+      "verdict": "keep",
+      "addedAt": "2026-12-08T23:56:55.539Z",
+      "screen": "Lecteur",
+      "patterns": [
+        "Avant/après illustré en silhouette line-art abstraite (ondes, pas de visage net) pour vendre l'effet du son plutôt que montrer des contrôles → l'ambiance peut se suggérer sans décor figuratif → à utiliser avec retenue : un seul visuel en fond du lecteur au repos, jamais sur l'écran actif avec les contrôles."
+      ]
+    },
+    {
+      "id": "mxfcz1h5gcg6",
+      "title": "Calm - App Screenshots & Icon",
+      "url": "https://godly.design/app/calm/",
+      "source": "godly",
+      "note": "Galerie de vrais écrans d'app.",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Sleep, Meditation, Relaxation",
+      "image": "images/mxfcz1h5gcg6.png",
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 68.5
+        },
+        {
+          "hex": "#61A9E6",
+          "share": 7.4
+        },
+        {
+          "hex": "#244686",
+          "share": 3.6
+        },
+        {
+          "hex": "#1A1A1D",
+          "share": 2.6
+        },
+        {
+          "hex": "#638CE4",
+          "share": 2.3
+        },
+        {
+          "hex": "#6376E2",
+          "share": 1.9
+        }
+      ],
+      "siteName": "Calm - App Screenshots & Icon",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Calm",
+      "verdict": "keep",
+      "addedAt": "2026-12-08T23:56:52.740Z",
+      "screen": "Recherche",
+      "patterns": [
+        "Onglets de filtre horizontaux (All/Sleep/Anxiety/Beginners) sous le titre de catégorie, résultat du dessus en grande carte 'Featured', le reste en rangées 'See all' → le filtre par étiquette remplace une recherche texte quand le catalogue est petit → pour notre recherche, ajouter des filtres rapides (par récitateur favori, par longueur) au-dessus du champ texte."
+      ]
+    },
+    {
+      "id": "mxfcyywythwb",
+      "title": "Audible - App Screenshots & Icon",
+      "url": "https://godly.design/app/audible/",
+      "source": "godly",
+      "note": "Galerie de vrais écrans d'app.",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "1M+ Popular Books & Stories",
+      "image": "images/mxfcyywythwb.png",
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 69
+        },
+        {
+          "hex": "#0E141C",
+          "share": 6.3
+        },
+        {
+          "hex": "#5A1B2D",
+          "share": 5.7
+        },
+        {
+          "hex": "#3D1224",
+          "share": 4
+        },
+        {
+          "hex": "#162331",
+          "share": 3.3
+        },
+        {
+          "hex": "#14BE55",
+          "share": 0.5,
+          "accent": true
+        }
+      ],
+      "siteName": "Audible - App Screenshots & Icon",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Audible",
+      "verdict": "keep",
+      "addedAt": "2026-12-08T23:56:50.060Z",
+      "screen": "Accueil",
+      "patterns": [
+        "Carte « Continue » pleine largeur avec pochette + titre + barre de progression fine, rangée horizontale de pochettes pour « Découvrir » en dessous → la reprise d'écoute est mise en avant par la taille, pas par la couleur → notre bloc « Reprendre » doit être la plus grande carte de l'écran, la grille de récitateurs vient après."
+      ]
+    },
+    {
+      "id": "mxfcyw4a89ua",
+      "title": "Pocket Casts - App Screenshots & Icon",
+      "url": "https://godly.design/app/pocket-casts/",
+      "source": "godly",
+      "note": "Galerie de vrais écrans d'app (pas une homepage marketing).",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "description": "Podcasts App for iPhone",
+      "image": "images/mxfcyw4a89ua.png",
+      "colors": [
+        {
+          "hex": "#010101",
+          "share": 74.3
+        },
+        {
+          "hex": "#111315",
+          "share": 10.6
+        },
+        {
+          "hex": "#FCFCFD",
+          "share": 6.8
+        },
+        {
+          "hex": "#20252B",
+          "share": 1.7
+        },
+        {
+          "hex": "#F33E37",
+          "share": 0.3,
+          "accent": true
+        }
+      ],
+      "siteName": "Pocket Casts - App Screenshots & Icon",
+      "via": "capture",
+      "kind": "screen",
+      "product": "Pocket Casts",
+      "verdict": "keep",
+      "addedAt": "2026-12-08T23:56:46.743Z",
+      "screen": "Favoris",
+      "patterns": [
+        "Écran « Up Next » : file d'attente avec icônes de podcast carrées 44px + titre + durée restante, bouton Clear/Select en en-tête → une liste d'attente est une liste normale avec juste un en-tête d'action, pas un design spécial → transposer à Favoris : même composant de ligne que la liste de sourates, avec un bouton « Tout lire » optionnel en en-tête."
+      ]
+    },
+    {
+      "id": "mxfaav0pu14r",
+      "title": "Apple Podcasts",
+      "url": "https://www.apple.com/apple-podcasts/",
+      "source": "apple.com",
+      "note": "Présentation d'Apple Podcasts — contenu audio parlé, pas musique, pertinent pour le ton.",
+      "keep": "",
+      "avoid": "Dégradé violet/magenta en fond pleine page avec effet de lueur (glow) — exactement le 'dégradé générique + blob flou' listé en anti-slop dans rules.md, y compris sur un produit Apple. À ne surtout pas reproduire malgré la source.",
+      "tags": [
+        "podcast"
+      ],
+      "description": "Podcasts you can listen to, watch, or read — all in one place. Enjoy personalized recommendations, premium content, and playback controls.",
+      "image": "images/mxfaav0pu14r.png",
+      "colors": [
+        {
+          "hex": "#670EB2",
+          "share": 54.6
+        },
+        {
+          "hex": "#851CC8",
+          "share": 12.7
+        },
+        {
+          "hex": "#A631D8",
+          "share": 7.4
+        },
+        {
+          "hex": "#282829",
+          "share": 6.4
+        },
+        {
+          "hex": "#5A04A2",
+          "share": 6
+        },
+        {
+          "hex": "#BF4EE1",
+          "share": 3.9
+        }
+      ],
+      "siteName": "Apple",
+      "via": "capture",
+      "addedAt": "2026-12-08T22:42:04.579Z",
+      "kind": "marketing",
+      "product": "Apple Podcasts",
+      "verdict": "avoid"
+    },
+    {
+      "id": "mxfaaspdtscg",
+      "title": "Overcast",
+      "url": "https://overcast.fm/",
+      "source": "overcast.fm",
+      "note": "Lecteur de podcasts minimaliste réel — très proche de notre cas d'usage (audio parlé, pas musique).",
+      "keep": "Un seul accent de couleur (orange) utilisé uniquement sur le logo, tout le reste en noir sur blanc. Une phrase d'accroche factuelle et courte ('Free, simple, award-winning podcast player'), aucune promesse grandiloquente. Rappel utile : notre contenu est de l'audio parlé, pas de la musique — ce produit est la référence la plus proche fonctionnellement.",
+      "avoid": "",
+      "tags": [
+        "player",
+        "podcast",
+        "keep"
+      ],
+      "description": "Podcast player app for iPhone, iPad, and Apple Watch.",
+      "image": "images/mxfaaspdtscg.png",
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "share": 95.2
+        },
+        {
+          "hex": "#FC7E0F",
+          "share": 2.1
+        }
+      ],
+      "via": "capture",
+      "addedAt": "2026-12-08T22:42:02.721Z",
+      "kind": "marketing",
+      "product": "Overcast",
+      "patterns": [
+        "Page de marque : un seul accent (orange) uniquement sur le logo, copy factuelle courte sans superlatif → cohérent avec les vrais écrans Overcast importés séparément (mxfd36d4n3z0) qui confirment ce même parti pris de retenue jusque dans l'UI."
+      ],
+      "verdict": "keep"
+    },
+    {
+      "id": "mxfaa7oh6co3",
+      "title": "dribbble.com",
+      "url": "https://dribbble.com/shots/24959149-Dropbox-Dark-Mode-UI-Empty-State",
+      "source": "dribbble",
+      "note": "État vide sombre d'un vrai produit — pour l'écran favoris vide.",
+      "keep": "État vide exemplaire : titre simple ('Files'), une seule icône discrète (fichier + signe plus, pas de couleur, pas d'illustration), une phrase factuelle en deux lignes ('Vous n'avez pas encore de X / Vos X apparaîtront ici'). Directement transposable à l'écran favoris vide.",
+      "avoid": "",
+      "tags": [
+        "empty-state"
+      ],
+      "image": "images/mxfaa7oh6co3.png",
+      "colors": [
+        {
+          "hex": "#FAFAFA",
+          "share": 86.3
+        },
+        {
+          "hex": "#141318",
+          "share": 9
+        },
+        {
+          "hex": "#EAEAEA",
+          "share": 1.2
+        },
+        {
+          "hex": "#EA4C89",
+          "share": 0.6,
+          "accent": true
+        }
+      ],
+      "via": "capture",
+      "addedAt": "2026-12-08T22:41:36.840Z",
+      "kind": "screen",
+      "screen": "Navigation basse → onglet Favoris",
+      "product": "Dropbox",
+      "verdict": "keep",
+      "patterns": [
+        "Titre court (Files), une icône plate 48px sans couleur (fichier+signe plus), une phrase factuelle sur 2 lignes expliquant ce qui apparaîtra → aucune culpabilisation, juste de l'information → transposer tel quel à l'écran Favoris vide : icône cœur fine, « Aucun favori pour l'instant / Appuie sur ♡ à côté d'une sourate »."
+      ]
+    },
+    {
+      "id": "mxfaa3v10ohj",
+      "title": "dribbble.com",
+      "url": "https://dribbble.com/shots/25887295-GrooveStream-Dark-Mode-Music-Player-UI",
+      "source": "dribbble",
+      "note": "À vérifier : visuels d'artistes et contraste 'vibrant' pourraient être trop proches du streaming grand public.",
+      "keep": "Rangée d'avatars circulaires \"Top Artist\" avec nom en dessous — structure de grille à retenir pour les récitateurs.",
+      "avoid": "Cadre vert néon saturé autour d'un visuel, photos humaines stylisées façon pochette d'album, grille 'Popular Songs' avec vignettes carrées colorées — trop vibrant/trop 'découverte musicale grand public' pour notre direction sobre.",
+      "tags": [
+        "player",
+        "a-verifier"
+      ],
+      "image": "images/mxfaa3v10ohj.png",
+      "colors": [
+        {
+          "hex": "#FEFDFE",
+          "share": 59.4
+        },
+        {
+          "hex": "#363636",
+          "share": 20.8
+        },
+        {
+          "hex": "#0F1014",
+          "share": 10.6
+        },
+        {
+          "hex": "#A7C958",
+          "share": 2.3
+        }
+      ],
+      "via": "capture",
+      "addedAt": "2026-12-08T22:41:32.471Z",
+      "kind": "screen",
+      "screen": "Accueil",
+      "product": "GrooveStream (concept Dribbble)",
+      "verdict": "avoid",
+      "patterns": [
+        "Cadre vert néon saturé + photos humaines stylisées pochette + grille « Popular Songs » très colorée → trop vibrant, lecture comme découverte algorithmique grand public → à l'opposé de notre ton recueilli, ne pas reprendre le traitement visuel même si la rangée d'avatars circulaires reste une structure valable."
+      ]
+    },
+    {
+      "id": "mxfa9zzx3m3q",
+      "title": "dribbble.com",
+      "url": "https://dribbble.com/shots/14054770-Music-player-app-Dark-mode",
+      "source": "dribbble",
+      "note": "Lecteur sombre, cherché pour comparaison de densité/disposition des contrôles.",
+      "keep": "Fond bleu nuit très sombre (#05031C) plutôt que noir pur, liste de pistes avec la piste en cours simplement soulignée par une barre de progression fine sous son titre (pas de carte ni de fond coloré), rangée de contrôles bas identique à l'existant de l'app (lecture/pause, précédent, suivant, aléatoire, répétition).",
+      "avoid": "",
+      "tags": [
+        "player"
+      ],
+      "image": "images/mxfa9zzx3m3q.png",
+      "colors": [
+        {
+          "hex": "#FCFCFC",
+          "share": 74.8
+        },
+        {
+          "hex": "#05031C",
+          "share": 10.4
+        },
+        {
+          "hex": "#2225BE",
+          "share": 3.8
+        },
+        {
+          "hex": "#3C394D",
+          "share": 3.5
+        },
+        {
+          "hex": "#19182B",
+          "share": 1.3
+        }
+      ],
+      "via": "capture",
+      "addedAt": "2026-12-08T22:41:27.521Z",
+      "kind": "screen",
+      "screen": "Lecteur",
+      "product": "Music player app dark mode (concept Dribbble, Samuel Allotey)",
+      "verdict": "keep",
+      "patterns": [
+        "Fond bleu nuit #05031C, piste en cours distinguée uniquement par une fine barre de progression sous son titre (pas de carte, pas de fond coloré) → l'œil repère la lecture en cours sans décor → reprendre pour surah-list : la sourate en lecture garde le même fond que les autres, seule une barre de progression de 2px apparaît sous son titre."
+      ]
+    },
+    {
+      "id": "mxfa9tn3ri2y",
+      "title": "dribbble.com",
+      "url": "https://dribbble.com/shots/15380793-Minimal-Music-Player-Dark-Mode",
+      "source": "dribbble",
+      "note": "Lecteur minimal sombre, cherché pour l'écran plein écran du lecteur.",
+      "keep": "Écran plein écran : grande photo circulaire centrée, titre de piste en gras, barre de progression fine sans thumb visible, rangée d'icônes simples en bas (précédent/lecture/suivant/favori/aléatoire). Écran liste : avatars circulaires + nom en dessous, grille sobre sans cadre — bon patron pour la grille de récitateurs.",
+      "avoid": "",
+      "tags": [
+        "player",
+        "fullscreen"
+      ],
+      "image": "images/mxfa9tn3ri2y.png",
+      "colors": [
+        {
+          "hex": "#FEFDFE",
+          "share": 62.5
+        },
+        {
+          "hex": "#010101",
+          "share": 13.5
+        },
+        {
+          "hex": "#434358",
+          "share": 6.4
+        },
+        {
+          "hex": "#8084A0",
+          "share": 5.3
+        },
+        {
+          "hex": "#313140",
+          "share": 2.9
+        },
+        {
+          "hex": "#EA4C89",
+          "share": 0.6,
+          "accent": true
+        }
+      ],
+      "via": "capture",
+      "addedAt": "2026-12-08T22:41:22.514Z",
+      "kind": "screen",
+      "screen": "Lecteur",
+      "product": "Minimal Music Player (concept Dribbble, Daniel)",
+      "verdict": "keep",
+      "patterns": [
+        "Écran plein écran : photo circulaire ~260px centrée, titre en gras au-dessus, barre de progression fine sans poignée visible, une rangée de 5 icônes simples en bas → la photo et le titre dominent, les contrôles s'effacent → transposer au lecteur : portrait du récitateur 240px, nom de sourate arabe 28px au-dessus du nom translittéré, scrubber 2px sans poignée au repos."
+      ]
+    },
+    {
+      "id": "mxfa6ejv15ih",
+      "title": "dribbble.com",
+      "url": "https://dribbble.com/shots/15853800-Quran-Mazid-App-Design-Dark-Theme",
+      "source": "dribbble",
+      "note": "Vert mosquée + motifs arabesques décoratifs + ornements dorés — exactement le kitsch à éviter.",
+      "keep": "",
+      "avoid": "Fond vert émeraude saturé en dégradé, mockups de téléphone inclinés flottants, petits points lumineux décoratifs façon \"étoiles\", icône livre ouvert dans un badge arrondi par carte, titre de sourate en très gros sur fond coloré plein — tout l'inventaire du cliché \"appli religieuse\" à bannir.",
+      "tags": [
+        "avoid",
+        "kitsch",
+        "vert-mosquee"
+      ],
+      "image": "images/mxfa6ejv15ih.png",
+      "colors": [
+        {
+          "hex": "#FEFDFE",
+          "share": 59.7
+        },
+        {
+          "hex": "#023F2F",
+          "share": 20.4
+        },
+        {
+          "hex": "#042318",
+          "share": 11.6
+        },
+        {
+          "hex": "#1F9F70",
+          "share": 2.4
+        },
+        {
+          "hex": "#09523A",
+          "share": 1.1
+        }
+      ],
+      "via": "capture",
+      "addedAt": "2026-12-08T22:38:40.555Z",
+      "kind": "screen",
+      "screen": "Accueil",
+      "product": "Quran Mazid (concept Dribbble)",
+      "verdict": "avoid",
+      "patterns": [
+        "Fond vert émeraude saturé en dégradé, mockups de téléphone inclinés flottants, points lumineux décoratifs, icône livre ouvert dans un badge arrondi par carte → inventaire exact du kitsch religieux à bannir → ne jamais utiliser de vert saturé ni de badge-icône coloré sur les cartes récitateur."
+      ]
+    },
+    {
+      "id": "mxfa5wa41h80",
+      "title": "Raycast - Your shortcut to everything",
+      "url": "https://www.raycast.com/",
+      "source": "raycast.com",
+      "note": "Précision, minimalisme sombre, typographie serrée — même famille que Linear/Arc.",
+      "keep": "Fond noir quasi pur (#07080A), un seul niveau de gris pour la nav, titre sans-serif géant et serré en blanc pur, sous-titre en police mono pour le contraste texture, aucune icône décorative, un seul bouton plein (blanc) comme accent.",
+      "avoid": "",
+      "tags": [
+        "minimal",
+        "sombre",
+        "precision"
+      ],
+      "description": "A collection of powerful productivity tools all within an extendable launcher.",
+      "image": "images/mxfa5wa41h80.png",
+      "colors": [
+        {
+          "hex": "#07080A",
+          "share": 96.9
+        },
+        {
+          "hex": "#FFFFFF",
+          "share": 1.1
+        }
+      ],
+      "via": "capture",
+      "addedAt": "2026-12-08T22:38:14.969Z",
+      "kind": "marketing",
+      "product": "Raycast",
+      "patterns": [
+        "Fond noir quasi pur (#07080A), titre sans-serif géant serré, sous-titre en police mono, aucune icône décorative → la hiérarchie tient sur 2 tailles de texte seulement → limiter chaque écran de l'app à 2 tailles de titre maximum (titre d'écran + nom d'item), pas plus."
+      ],
+      "verdict": "keep"
+    },
+    {
+      "id": "mxfa54kby13g",
+      "title": "Spotify – Web Player",
+      "url": "https://open.spotify.com/",
+      "source": "open.spotify.com",
+      "note": "Référence \"à éviter\" explicite : le langage visuel du streaming musical profane qu'on ne veut pas reproduire.",
+      "keep": "",
+      "avoid": "Grilles de vignettes carrées façon pochettes d'album, bannières promo colorées en haut de page, logique de \"découverte\"/algorithme, CTA \"Installer l'appli\"/\"S'inscrire\" permanents, hiérarchie orientée consommation de masse plutôt que recueillement.",
+      "tags": [
+        "avoid",
+        "streaming",
+        "spotify-clone"
+      ],
+      "image": "images/mxfa54kby13g.png",
+      "colors": [
+        {
+          "hex": "#171717",
+          "share": 45.6
+        },
+        {
+          "hex": "#EEEEEE",
+          "share": 34.4
+        },
+        {
+          "hex": "#010101",
+          "share": 6.8
+        },
+        {
+          "hex": "#FFFFFF",
+          "share": 2.8
+        },
+        {
+          "hex": "#312A2D",
+          "share": 1.3
+        },
+        {
+          "hex": "#380C0C",
+          "share": 1
+        }
+      ],
+      "siteName": "Spotify",
+      "via": "capture",
+      "addedAt": "2026-12-08T22:37:39.586Z",
+      "kind": "screen",
+      "screen": "Accueil",
+      "product": "Spotify",
+      "verdict": "avoid",
+      "patterns": [
+        "Grille de vignettes carrées façon pochettes d'album, bannière promo pleine largeur en haut, CTA « Installer l'appli / S'inscrire » permanents → logique de consommation/découverte algorithmique → notre accueil ne doit avoir ni bannière promo ni vignette carrée façon pochette."
+      ]
+    },
+    {
+      "id": "mxfa4qk1cu6u",
+      "title": "Apple Music Web Player",
+      "url": "https://music.apple.com/",
+      "source": "music.apple.com",
+      "note": "Référence principale pour le lecteur : épure, matière, hiérarchie claire.",
+      "keep": "Sidebar sombre minimale (icônes + labels, pas de décor), fond gris anthracite presque neutre plutôt que noir pur, mini-lecteur centré en bas flottant et discret, une seule couleur d'accent utilisée avec parcimonie (rouge sur un seul badge), cartes sans ombre portée — juste un fond clair qui contraste.",
+      "avoid": "",
+      "tags": [
+        "keep",
+        "player",
+        "apple"
+      ],
+      "description": "Listen to millions of songs all ad-free on Apple Music.",
+      "image": "images/mxfa4qk1cu6u.png",
+      "colors": [
+        {
+          "hex": "#202021",
+          "share": 42.7
+        },
+        {
+          "hex": "#F8F8F8",
+          "share": 18.5
+        },
+        {
+          "hex": "#444444",
+          "share": 8.1
+        },
+        {
+          "hex": "#DCDCDC",
+          "share": 3
+        },
+        {
+          "hex": "#B4B4B4",
+          "share": 2.8
+        },
+        {
+          "hex": "#891F13",
+          "share": 1.7,
+          "accent": true
+        }
+      ],
+      "siteName": "Apple Music - Web Player",
+      "via": "capture",
+      "addedAt": "2026-12-08T22:37:21.673Z",
+      "kind": "marketing",
+      "product": "Apple Music",
+      "patterns": [
+        "Sidebar sombre minimale (icônes + labels, pas de décor), mini-lecteur centré en bas flottant et discret, cartes sans ombre portée → la hiérarchie vient du contraste de fond, jamais d'un box-shadow → bannir toute ombre décorative sur les cartes récitateur/sourate, utiliser uniquement surface vs surface-2."
+      ],
+      "verdict": "keep"
+    },
+    {
+      "id": "mxfa4jfqq69f",
+      "title": "Linear – The system for product development",
+      "url": "https://linear.app/",
+      "source": "linear.app",
+      "note": "Référence pour la typographie et la retenue : un seul message, beaucoup de noir, aucune fioriture.",
+      "keep": "Fond noir profond uniforme, titre géant en deux lignes, poids de police régulier (pas de bold criard), sous-titre discret en gris moyen, aucun élément décoratif autour du texte — tout l'écran respire.",
+      "avoid": "",
+      "tags": [
+        "keep",
+        "minimal",
+        "typographie"
+      ],
+      "description": "Purpose-built for planning and building products with AI agents.",
+      "image": "images/mxfa4jfqq69f.png",
+      "colors": [
+        {
+          "hex": "#090A0B",
+          "share": 97
+        },
+        {
+          "hex": "#EAEBEB",
+          "share": 1.7
+        }
+      ],
+      "themeColor": "#08090A",
+      "via": "capture",
+      "addedAt": "2026-12-08T22:37:11.917Z",
+      "kind": "marketing",
+      "product": "Linear",
+      "patterns": [
+        "Fond noir profond uniforme, titre géant en 2 lignes, un seul message par écran, aucun élément décoratif autour du texte → la retenue radicale fonctionne pour un écran-concept marketing mais reste une référence de TON, pas de structure d'app → à ne retenir que pour la discipline typographique (2 paliers de contraste max), pas comme patron d'écran."
+      ],
+      "verdict": "keep"
+    }
+  ]
+}

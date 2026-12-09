@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Choisissez un récitateur et écoutez une sourate du Coran.">
+  <title>Quran — Les récitateurs</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Amiri&family=Literata:opsz,wght@7..72,400;7..72,500&family=Manrope:wght@400;500;600;700&display=swap");
+
+    /* Socle de secours pour l’ouverture du fichier hors de l’application. */
+    @layer socle {
+      :root {
+        --spacing-1:.25rem; --spacing-2:.5rem; --spacing-3:.75rem;
+        --spacing-4:1rem; --spacing-6:1.5rem; --spacing-8:2rem;
+        --spacing-12:3rem; --spacing-16:4rem; --spacing-24:6rem;
+        --text-xs:.75rem; --text-sm:.875rem; --text-base:1rem;
+        --text-lg:1.125rem; --text-xl:1.375rem; --text-2xl:1.75rem;
+        --text-3xl:2.25rem; --text-4xl:3rem; --text-5xl:4rem;
+        --leading-tight:1.1; --leading-snug:1.3; --leading-normal:1.55;
+        --tracking-tight:-.02em; --tracking-wide:.06em;
+        --radius-lg:14px; --radius-full:999px;
+        --duration-fast:120ms; --ease-out:cubic-bezier(.2,.8,.2,1);
+      }
+    }
+
+    /* Déclinaison des tokens pour la direction retenue : Obsidian. */
+    :root[data-theme="dark"] {
+      --color-bg:#0d0b11;
+      --color-surface:#1b1722;
+      --color-surface-2:#26212e;
+      --color-fg:#f5f3f7;
+      --color-muted:#a89db0;
+      --color-accent:#2dd4bf;
+      --color-border:var(--color-surface-2);
+      --color-focus:var(--color-fg);
+      --font-display:"Literata",Georgia,serif;
+      --font-body:"Manrope",system-ui,sans-serif;
+      --font-arabic:"Amiri",serif;
+      --hairline:calc(var(--spacing-1) / 4);
+      --page-width:calc(var(--spacing-24) * 12);
+      --nav-height:calc(var(--spacing-16) + var(--spacing-3));
+      --portrait-size:calc(var(--spacing-24) + var(--spacing-8));
+    }
+
+    * { box-sizing:border-box }
+    html { color-scheme:dark; scrollbar-gutter:stable }
+    body {
+      margin:0; background:var(--color-bg); color:var(--color-fg);
+      font:400 var(--text-base)/var(--leading-normal) var(--font-body);
+      -webkit-font-smoothing:antialiased;
+    }
+    button,input,select { font:inherit; color:inherit }
+    button,a,input,select { -webkit-tap-highlight-color:var(--color-surface-2) }
+    button,a { touch-action:manipulation }
+    button { background:none; border:0; cursor:pointer }
+    a { color:inherit; text-decoration:none }
+    button:disabled { opacity:.45; cursor:wait }
+    :focus-visible { outline:calc(2 * var(--hairline)) solid var(--color-focus); outline-offset:var(--spacing-1) }
+    h1,h2,p { margin:0 }
+    [hidden] { display:none !important }
+    svg { display:block }
+    .defs { position:absolute; width:0; height:0; overflow:hidden }
+    .icon {
+      width:var(--spacing-6); height:var(--spacing-6);
+      fill:none; stroke:currentColor; stroke-width:1.5;
+      stroke-linecap:round; stroke-linejoin:round; flex:none;
+    }
+    .wrap { width:min(calc(100% - var(--spacing-12) * 2),var(--page-width)); margin-inline:auto }
+    .masthead { border-bottom:var(--hairline) solid var(--color-border) }
+    .masthead-inner {
+      min-height:var(--spacing-24); display:flex;
+      align-items:center; justify-content:space-between; gap:var(--spacing-4);
+    }
+    .identity,.wordmark { display:flex; align-items:center }
+    .identity { gap:var(--spacing-6) }
+    .wordmark { gap:var(--spacing-3) }
+    .book { width:var(--spacing-12); height:var(--spacing-12); stroke-width:1.2 }
+    .brand {
+      font:500 var(--text-3xl)/var(--leading-tight) var(--font-display);
+      letter-spacing:var(--tracking-tight);
+    }
+    .signature {
+      padding-left:var(--spacing-6); border-left:var(--hairline) solid var(--color-border);
+      font-size:var(--text-sm); color:var(--color-muted);
+    }
+    .arabic { font-family:var(--font-arabic); font-weight:400; letter-spacing:normal }
+    .masthead-ar { font-size:var(--text-2xl); color:var(--color-muted) }
+
+    main {
+      padding-block:var(--spacing-12) calc(var(--nav-height) + var(--spacing-12) + env(safe-area-inset-bottom));
+    }
+    .section-head {
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:var(--spacing-4); margin-bottom:var(--spacing-8);
+    }
+    .eyebrow {
+      display:flex; align-items:center; gap:var(--spacing-3);
+      font-size:var(--text-xs); font-weight:600;
+      letter-spacing:var(--tracking-wide); text-transform:uppercase;
+      color:var(--color-muted); margin-bottom:var(--spacing-3);
+    }
+    .eyebrow::before {
+      content:""; width:var(--spacing-6); border-top:var(--hairline) solid currentColor;
+    }
+    h1 {
+      font:400 var(--text-4xl)/var(--leading-tight) var(--font-display);
+      letter-spacing:var(--tracking-tight); text-wrap:balance;
+    }
+    h1:focus { outline:none }
+    .description { margin-top:var(--spacing-3); color:var(--color-muted); font-size:var(--text-sm) }
+    .count {
+      display:flex; align-items:center; gap:var(--spacing-2);
+      color:var(--color-muted); font-size:var(--text-xs);
+      white-space:nowrap; font-variant-numeric:tabular-nums;
+    }
+    .count .icon { width:var(--spacing-4); height:var(--spacing-4) }
+    .gallery {
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:var(--spacing-4); list-style:none; padding:0; margin:0;
+    }
+    .gallery li { min-width:0 }
+    .reciter {
+      position:relative; display:flex; flex-direction:column; align-items:center;
+      height:100%; min-height:calc(var(--spacing-24) * 2 + var(--spacing-12));
+      padding:var(--spacing-6) var(--spacing-4) var(--spacing-4);
+      background:var(--color-surface); border-radius:var(--radius-lg);
+      text-align:center;
+      transition:background var(--duration-fast) var(--ease-out);
+    }
+    .index,.corner { position:absolute; top:var(--spacing-4); color:var(--color-muted) }
+    .index {
+      left:var(--spacing-4); font-size:var(--text-xs);
+      font-variant-numeric:tabular-nums; letter-spacing:var(--tracking-wide);
+    }
+    .corner {
+      right:var(--spacing-4); width:var(--spacing-4); height:var(--spacing-4);
+      opacity:.7; transition:transform var(--duration-fast) var(--ease-out);
+    }
+    .portrait {
+      width:var(--portrait-size); height:var(--portrait-size); flex:none;
+      border-radius:var(--radius-full); overflow:hidden;
+      background:var(--color-surface-2);
+    }
+    .name {
+      margin-top:var(--spacing-4); max-width:100%;
+      font-size:var(--text-base); line-height:var(--leading-snug);
+      font-weight:600; letter-spacing:var(--tracking-tight); text-wrap:balance;
+    }
+    .reciter .arabic { margin-top:var(--spacing-1); color:var(--color-muted); font-size:var(--text-lg) }
+    @media (hover:hover) {
+      .reciter:hover,.line:hover,.quiet:hover { background:var(--color-surface-2) }
+      .reciter:hover .corner { transform:translate(12%,-12%); color:var(--color-fg) }
+      .tab:hover,.back:hover { color:var(--color-fg) }
+    }
+    .reciter:active,.quiet:active,.line:active { background:var(--color-surface-2) }
+
+    .dock {
+      position:fixed; z-index:5; bottom:0; inset-inline:0;
+      background:var(--color-bg); border-top:var(--hairline) solid var(--color-border);
+      padding-bottom:env(safe-area-inset-bottom);
+    }
+    .tabs {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      max-width:calc(var(--spacing-24) * 6); margin:auto; height:var(--nav-height);
+    }
+    .tab {
+      display:flex; justify-content:center; align-items:center;
+      gap:var(--spacing-3); color:var(--color-muted); font-size:var(--text-sm);
+    }
+    .tab[aria-current="page"] { color:var(--color-fg); font-weight:600 }
+    .tab[aria-current="page"] .icon { color:var(--color-accent) }
+    .tab:focus-visible { outline-offset:calc(-1 * var(--spacing-2)) }
+
+    .back {
+      display:inline-flex; gap:var(--spacing-2); align-items:center;
+      color:var(--color-muted); font-size:var(--text-sm); margin-bottom:var(--spacing-6);
+    }
+    .back .icon { width:var(--spacing-4) }
+    .detail-head { display:flex; align-items:center; gap:var(--spacing-6); margin-bottom:var(--spacing-8) }
+    .detail-head .portrait { width:var(--spacing-24); height:var(--spacing-24) }
+    .detail-head h1 { font-size:var(--text-3xl) }
+    .detail-head .arabic { color:var(--color-muted); font-size:var(--text-xl) }
+    .filters {
+      display:flex; gap:var(--spacing-3); margin-bottom:var(--spacing-6);
+      align-items:stretch; flex-wrap:wrap;
+    }
+    .field {
+      display:flex; gap:var(--spacing-3); align-items:center; flex:1;
+      background:var(--color-surface); padding:0 var(--spacing-4);
+      border-radius:var(--radius-lg); color:var(--color-muted);
+    }
+    .field:focus-within { outline:var(--hairline) solid var(--color-muted) }
+    .field .icon { width:var(--spacing-4); height:var(--spacing-4) }
+    .field input {
+      width:100%; min-width:0; outline:0; border:0; background:none;
+      padding:var(--spacing-4) 0; color:var(--color-fg); font-size:var(--text-sm);
+    }
+    input::placeholder { color:var(--color-muted) }
+    select {
+      padding:var(--spacing-3); max-width:100%; border:var(--hairline) solid var(--color-border);
+      border-radius:var(--radius-lg); background:var(--color-surface); font-size:var(--text-sm);
+    }
+    .list-head {
+      margin-bottom:var(--spacing-2); color:var(--color-muted); font-size:var(--text-xs);
+      letter-spacing:var(--tracking-wide); text-transform:uppercase;
+    }
+    .line {
+      display:flex; align-items:center; border-bottom:var(--hairline) solid var(--color-border);
+    }
+    .track {
+      flex:1; min-width:0; display:flex; gap:var(--spacing-4); align-items:center;
+      text-align:left; padding:var(--spacing-4) var(--spacing-2);
+    }
+    .number { color:var(--color-muted); font-size:var(--text-xs); font-variant-numeric:tabular-nums }
+    .track-name { font-weight:600; font-size:var(--text-base) }
+    .track-caption { display:block; color:var(--color-muted); font-size:var(--text-xs); font-weight:400 }
+    .track .arabic { margin-left:auto; font-size:var(--text-xl); color:var(--color-muted) }
+    .quiet {
+      display:grid; place-items:center; width:var(--spacing-12); height:var(--spacing-12);
+      flex:none; border-radius:var(--radius-full); color:var(--color-muted);
+    }
+    .quiet .icon { width:var(--text-lg); height:var(--text-lg) }
+    .quiet[aria-pressed="true"] { color:var(--color-fg) }
+    .quiet[aria-pressed="true"] .icon { fill:currentColor }
+    .empty {
+      max-width:calc(var(--spacing-24) * 5); margin:var(--spacing-16) auto;
+      text-align:center; color:var(--color-muted);
+    }
+    .empty>.icon { margin:0 auto var(--spacing-4); width:var(--spacing-8); height:var(--spacing-8) }
+    .empty h2 { font:400 var(--text-2xl)/var(--leading-snug) var(--font-display); color:var(--color-fg) }
+    .empty p { margin-top:var(--spacing-2); font-size:var(--text-sm) }
+    .player {
+      position:fixed; inset-inline:0; bottom:calc(var(--nav-height) + env(safe-area-inset-bottom));
+      background:var(--color-surface); border-top:var(--hairline) solid var(--color-border); z-index:4;
+    }
+    .player-inner {
+      display:flex; align-items:center; gap:var(--spacing-4); flex-wrap:wrap;
+      padding-block:var(--spacing-3);
+    }
+    .playing-info { flex:1; font-size:var(--text-sm); font-weight:600 }
+    .playing-info small { display:block; color:var(--color-muted); font-size:var(--text-xs); font-weight:400 }
+    audio { width:min(50%,calc(var(--spacing-24) * 5)); height:var(--spacing-12) }
+    .notice { width:100%; color:var(--color-muted); font-size:var(--text-sm) }
+    body.has-player main { padding-bottom:calc(var(--nav-height) + var(--spacing-24) * 3) }
+    .sr {
+      position:absolute; width:var(--hairline); height:var(--hairline);
+      overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+    }
+
+    @media (min-width:1050px) and (min-height:820px) {
+      :root[data-theme="dark"] { --portrait-size:calc(var(--spacing-24) + var(--spacing-12)) }
+      .reciter { padding-block:var(--spacing-8) var(--spacing-6) }
+    }
+    @media (max-width:850px) {
+      .wrap { width:calc(100% - var(--spacing-6) * 2) }
+      .gallery { gap:var(--spacing-3) }
+      .reciter { padding-inline:var(--spacing-2) }
+      :root[data-theme="dark"] { --portrait-size:var(--spacing-24) }
+      .name { font-size:var(--text-sm) }
+      .reciter { min-height:calc(var(--spacing-24) * 2 + var(--spacing-4)) }
+    }
+    @media (max-width:650px) {
+      :root[data-theme="dark"] { --portrait-size:calc(var(--spacing-24) + var(--spacing-2)) }
+      .wrap { width:calc(100% - var(--spacing-4) - var(--spacing-6)) }
+      .masthead-inner { min-height:calc(var(--spacing-24) - var(--spacing-4)) }
+      .identity { display:grid; grid-template-columns:auto 1fr; column-gap:var(--spacing-3); row-gap:0 }
+      .wordmark { display:contents }
+      .book { grid-row:span 2; width:var(--spacing-8); height:var(--spacing-8) }
+      .brand { font-size:var(--text-2xl) }
+      .signature { border:0; padding:0; font-size:var(--text-xs) }
+      .masthead-ar { font-size:var(--text-xl) }
+      main { padding-top:var(--spacing-8) }
+      h1 { font-size:var(--text-3xl) }
+      .section-head { position:relative; margin-bottom:var(--spacing-6) }
+      .count { position:absolute; top:0; right:0 }
+      .eyebrow { margin-bottom:var(--spacing-2) }
+      .description { margin-top:var(--spacing-2); font-size:var(--text-sm); max-width:32ch }
+      .gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
+      .reciter {
+        padding:var(--spacing-6) var(--spacing-2) var(--spacing-3);
+        min-height:calc(var(--spacing-24) * 2 + var(--spacing-2));
+      }
+      .index,.corner { top:var(--spacing-3) }
+      .index { left:var(--spacing-3) }
+      .corner { right:var(--spacing-3); width:var(--spacing-3); height:var(--spacing-3) }
+      .name { margin-top:var(--spacing-3); font-size:var(--text-sm); max-width:19ch }
+      .reciter .arabic { font-size:var(--text-base); margin-top:var(--spacing-1) }
+      .tab { flex-direction:column; gap:var(--spacing-1); font-size:var(--text-xs) }
+      .detail-head { gap:var(--spacing-4); align-items:center }
+      .detail-head .portrait { width:var(--spacing-16); height:var(--spacing-16) }
+      .detail-head h1 { font-size:var(--text-2xl) }
+      .detail-head .eyebrow { font-size:var(--text-xs) }
+      .filters { flex-direction:column }
+      .track { gap:var(--spacing-3) }
+      .track-name { font-size:var(--text-sm) }
+      .player-inner { gap:var(--spacing-2) }
+      audio { order:3; width:100% }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { transition:none !important; scroll-behavior:auto !important }
+    }
+  </style>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs id="art">
+      <symbol id="i-book" viewBox="0 0 40 40">
+        <path d="M20 32V12C15 8 10 6 5 6v21c6 0 10 2 15 5Zm0 0V12c5-4 10-6 15-6v21c-6 0-10 2-15 5Z"/>
+        <path d="M9 10v14c4 .7 6 1.8 8 3.2M31 10v14c-4 .7-6 1.8-8 3.2M2 11v19c7 0 12 2 18 5 6-3 11-5 18-5V11"/>
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-5.3v-7h-4.4v7H4.5a1 1 0 0 1-1-1Z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.1"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 4.3 13C-1 7.2 6.5.4 12 7c5.5-6.6 13 .2 7.7 6Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <pattern id="engrave" patternUnits="userSpaceOnUse" width="3.4" height="3.4" patternTransform="rotate(29)">
+        <path d="M0 0v4" stroke="var(--color-bg)" stroke-width=".7" opacity=".55"/>
+      </pattern>
+      <pattern id="weave" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(16)">
+        <path d="m0 0 2.5 2.5L5 0M0 3l1 1M4 4l1-1" fill="none" stroke="var(--color-surface)" stroke-width="1" opacity=".7"/>
+      </pattern>
+      <pattern id="paper" patternUnits="userSpaceOnUse" width="7" height="9">
+        <path d="M1 2h.65M4 7h.8M6 4h.5" stroke="var(--color-bg)" stroke-width=".8" opacity=".45"/>
+        <path d="M2 5h.65M5 1h.5" stroke="var(--color-fg)" stroke-width=".6" opacity=".4"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="identity" href="#accueil" aria-label="Quran — Accueil">
+        <span class="wordmark">
+          <svg class="icon book" aria-hidden="true"><use href="#i-book"/></svg>
+          <span class="brand">Quran</span>
+        </span>
+        <span class="signature">Écoute · récitation</span>
+      </a>
+      <span class="arabic masthead-ar" lang="ar" dir="rtl">القرآن الكريم</span>
+    </div>
+  </header>
+
+  <main id="screen" class="wrap"></main>
+
+  <aside id="player" class="player" aria-label="Lecteur de récitation" hidden>
+    <div class="wrap player-inner">
+      <div class="playing-info" id="playing-info"></div>
+      <audio id="audio" controls preload="none" aria-label="Contrôles de la récitation"></audio>
+      <button class="quiet" id="close-player" aria-label="Fermer le lecteur">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <p id="audio-notice" class="notice" role="status" hidden></p>
+    </div>
+  </aside>
+
+  <nav class="dock" aria-label="Navigation principale">
+    <div class="tabs">
+      <a class="tab" href="#accueil" data-tab="accueil" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Accueil
+      </a>
+      <a class="tab" href="#recherche" data-tab="recherche">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Recherche
+      </a>
+      <a class="tab" href="#favoris" data-tab="favoris">
+        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoris
+      </a>
+    </div>
+  </nav>
+  <div id="announcement" class="sr" role="status"></div>
+
+  <script>
+    const reciters = [
+      ["Mishary Alafasy","مشاري العفاسي","https://server8.mp3quran.net/afs/"],
+      ["Abdur-Rahmaan As-Sudais","عبد الرحمن السديس","https://server11.mp3quran.net/sds/"],
+      ["Mahmoud Khalil Al-Husary","محمود خليل الحصري","https://server13.mp3quran.net/husr/"],
+      ["Mohamed Siddiq al-Minshawi","محمد صديق المنشاوي","https://server10.mp3quran.net/minsh/"],
+      ["Maher Al Muaiqly","ماهر المعيقلي","https://server12.mp3quran.net/maher/"],
+      ["Abdul Basit","عبد الباسط عبد الصمد","https://server7.mp3quran.net/basit/"],
+      ["Ahmed Al Ajamy","أحمد العجمي","https://server10.mp3quran.net/ajm/"],
+      ["Yasser Al-Dossari","ياسر الدوسري","https://server11.mp3quran.net/yasser/"]
+    ];
+
+    /* Planches de portraits gravés, entièrement embarquées. */
+    const ink="var(--color-bg)", dark="var(--color-surface-2)",
+          grey="var(--color-muted)", light="var(--color-fg)";
+    const path=(d,fill,extra="")=>`<path d="${d}" fill="${fill}" ${extra}/>`;
+    const line=(d,color,width=1,opacity=1)=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const capShape="M49 55Q49 22 76 19Q102 14 110 40L110 49Q80 40 49 55Z";
+    const egyptCap="M48 49 51 26Q71 14 102 21L110 44Q79 37 48 49Z";
+    const wrapShape="M47 47Q75 33 110 41L111 51Q79 44 48 60Z";
+    const veil="M39 60Q38 30 64 19Q87 7 107 27Q119 42 117 65L126 98Q129 113 144 132L118 141 104 111 100 73 99 42Q78 36 58 54L51 102 34 138 20 132Q33 100 39 60Z";
+    const skin="M52 55Q66 34 94 40Q106 41 107 57L106 70 109 83Q108 98 99 109Q88 120 75 114Q61 109 56 91Q47 87 46 77Q45 68 52 69Z";
+
+    function portraitArt(i) {
+      const egypt=[2,3,5].includes(i), scarf=[1,4,6,7].includes(i), checked=[1,6].includes(i);
+      const flip=[1,3,6].includes(i);
+      const tilt=[-4,2,-7,5,-2,7,-5,0][i];
+      const beard=[24,16,0,0,12,0,18,22][i];
+      const body=egypt?dark:(i===1||i===7?ink:light);
+      const faceShade=[.52,.32,.56,.43,.45,.55,.31,.44][i];
+      const backdrop=[.27,.15,.33,.22,.19,.30,.22,.17][i];
+      const headScale=[1.02,.98,1.02,.96,.99,.97,1.03,.98][i];
+      let p=`<rect width="160" height="160" fill="${dark}"/><rect width="160" height="160" fill="${grey}" opacity="${backdrop}"/>`;
+      p+=`<g transform="${flip?"translate(160 0) scale(-1 1)":""}">`;
+      p+=path("M-11 168Q-1 135 27 126L56 115 71 102 99 104 106 115Q143 125 155 141L173 170Z",body);
+      p+=path("M-9 166Q1 138 30 127L54 118 40 137 39 163ZM108 120Q139 133 143 162H111Z",grey,`opacity=".48"`);
+      p+=path("M-7 165Q6 136 39 124L58 117 42 143 42 166ZM130 131 150 145 169 166 136 164Z","url(#engrave)");
+      p+=line("m18 158 15-24m-3 29 20-38m61 37-3-30m21 32-11-29",grey,1.2,.65);
+      if(egypt) {
+        p+=path("M58 113 75 120 94 112 105 119 91 139 83 163 69 163 65 138Z",light);
+        p+=path("m49 120 10-6 18 46-26-24 4-7-11 1Zm52-5 9 5 6 9-10-1 5 7-23 26Z",grey);
+        p+=path("m73 125 8-4 9 3-6 8 2 29H75l4-29Z",dark);
+      } else {
+        p+=path("M56 116 71 126 96 112 106 118 86 136 81 163 62 161Z",light);
+        p+=line("m69 126 9 9-2 27m18-45-11 15",grey,1.4);
+        if(i===1||i===7) p+=line("M47 120q7 23 20 45m38-46q-8 24-11 47",grey,3);
+      }
+      p+=`<g transform="rotate(${tilt} 80 103) translate(${80*(1-headScale)} ${106*(1-headScale)}) scale(${headScale})">`;
+      if(scarf) p+=path(veil,light);
+      p+=path("M60 91 67 115Q68 125 78 126L98 113 96 93Z",grey);
+      p+=path("M60 92 97 94 95 109 75 122 66 115Z","url(#engrave)");
+      p+=path("M50 70Q39 39 65 32L100 35 108 55 100 75 62 93 50 82Z",ink);
+      p+=path(skin,grey);
+      p+=path("M62 54Q77 39 98 43Q107 47 104 60L101 67 104 77 100 83 104 88Q100 102 92 107L76 110 64 99 65 87 72 78 65 71Z",light,`opacity="${faceShade}"`);
+      p+=path("M54 59 68 48 64 62 58 75 60 87 69 97 79 111 70 112 57 98 53 84Z","url(#engrave)");
+      p+=path("M63 67Q72 61 84 66L81 70 70 70 64 74ZM91 64Q99 58 105 61L105 66 96 65 91 68Z",dark,`opacity=".8"`);
+      p+=line("M64 65q9-5 18-1m10-2q7-4 12-2",ink,2.1,.85);
+      p+=path("M65 71Q72 66 80 70Q74 74 65 71ZM93 68Q98 64 104 66Q100 70 93 68Z",light);
+      p+=line("M65 71q7-6 16-1m12-2q5-5 11-2",ink,1.5);
+      p+=`<ellipse cx="74" cy="70" rx="2" ry="1.8" fill="${ink}"/><ellipse cx="99" cy="66.9" rx="1.7" ry="1.6" fill="${ink}"/>`;
+      p+=line("M65 75q7 3 13-1m17-2 7-2",dark,.7,.7);
+      p+=path("M85 66 89 63 93 76 97 83 89 87 83 84 88 81Z",grey);
+      p+=line("M90 67q1 9 6 15-1 3-5 3m-8-1q2-3 4-1",dark,1.2,.8);
+      p+=path("M62 81Q71 78 79 80L72 91 66 92Z",light,`opacity=".19"`);
+      p+=line("M50 74q-5-5-3 3t8 7m-5-7 3 2",dark,1.4,.7);
+      if(beard) {
+        const b=`M54 78Q60 84 64 90L74 98 83 94Q91 98 99 91L107 80Q111 103 100 ${108+beard*.55}Q93 ${117+beard} 79 ${115+beard}Q64 ${113+beard*.6} 59 104Q53 93 54 78Z`;
+        p+=path(b,dark);
+        p+=path(`M57 89Q63 108 79 ${111+beard}L88 ${113+beard}Q69 ${123+beard*.3} 60 105Z`,ink);
+        for(let n=0;n<30;n++){
+          const x=61+(n*13)%42, y=100+(n*7)%Math.max(4,beard-2);
+          if(x<67&&y>108||x>97&&y>112)continue;
+          p+=line(`M${x} ${y}q1 4-1 6`,grey,.65,.48);
+        }
+        p+=path("M75 92Q81 85 88 88Q94 84 101 88L102 92Q96 89 89 93Q82 90 75 94Z",ink);
+        p+=line("M81 94q8 3 17-3",grey,1.6,.85);
+      } else {
+        p+=path("M75 91Q80 85 87 87Q96 82 102 86L103 90Q95 87 88 91Q81 89 74 94Z",dark);
+        p+=path("M78 95Q86 94 89 92L100 90Q94 99 85 100Z",grey);
+        p+=line("M77 95q9 0 13-2l10-3",dark,1);
+        p+=line("M80 101q9 3 16-2m-31-15q3 5 8 7m28-10 4 4",dark,.8,.5);
+        p+=path("M65 99Q77 113 92 109L100 105Q85 124 70 110Z","url(#engrave)");
+        p+=line("M65 58q12-5 21-4m-17 7q9-3 16-3",dark,.6,.5);
+      }
+      if(egypt) {
+        p+=path(egyptCap,dark);
+        p+=path("M53 27Q70 19 91 21L94 39 53 46Z",grey,`opacity=".35"`);
+        p+=path(egyptCap,"url(#engrave)");
+        p+=path(wrapShape,light);
+        p+=line("M48 50q31-13 62-7M49 54q29-13 61-7",grey,1.4);
+        p+=line("M52 28q23-12 47-7",light,.9,.55);
+      } else if(scarf) {
+        p+=path(veil,light);
+        if(checked) p+=path(veil,"url(#weave)");
+        p+=path("M39 61Q48 37 63 32L55 54 47 97 32 134 23 131Q40 88 39 61Z",grey,`opacity=".65"`);
+        p+=path("M103 34Q115 51 109 75L114 109 133 136 122 138 104 111 100 76Z",grey,`opacity=".7"`);
+        p+=line("M29 129q17-34 18-65m-8 83q13-27 13-46m61-43q-3 40 14 66m-22-89q13 12 12 26",dark,1.2,.55);
+        p+=path("M42 48Q63 17 91 23Q108 24 114 37L113 43Q101 24 79 29Q59 32 41 53Z",ink);
+        p+=line("M44 47q34-40 67-13",grey,1.1,.8);
+      } else {
+        p+=path(capShape,light);
+        p+=path("M49 54Q46 31 69 22L60 45Z",grey,`opacity=".6"`);
+        p+=path(capShape,"url(#engrave)");
+        p+=path("M48 49Q75 35 109 42L110 50Q80 43 49 57Z",light);
+        p+=line("M50 51q30-13 58-7m-56 10q30-12 57-7",grey,.9);
+      }
+      p+=`</g></g><rect width="160" height="160" fill="url(#paper)" opacity=".7"/>`;
+      return `<symbol id="portrait-${i}" viewBox="0 0 160 160">${p}</symbol>`;
+    }
+    document.getElementById("art").insertAdjacentHTML("beforeend",reciters.map((_,i)=>portraitArt(i)).join(""));
+
+    const latin=`Al-Fatiha|Al-Baqara|Al-Imran|An-Nisa|Al-Ma’ida|Al-An’am|Al-A’raf|Al-Anfal|At-Tawba|Yunus|Hud|Yusuf|Ar-Ra’d|Ibrahim|Al-Hijr|An-Nahl|Al-Isra|Al-Kahf|Maryam|Ta-Ha|Al-Anbiya|Al-Hajj|Al-Mu’minun|An-Nur|Al-Furqan|Ash-Shu’ara|An-Naml|Al-Qasas|Al-Ankabut|Ar-Rum|Luqman|As-Sajda|Al-Ahzab|Saba|Fatir|Ya-Sin|As-Saffat|Sad|Az-Zumar|Ghafir|Fussilat|Ash-Shura|Az-Zukhruf|Ad-Dukhan|Al-Jathiya|Al-Ahqaf|Muhammad|Al-Fath|Al-Hujurat|Qaf|Adh-Dhariyat|At-Tur|An-Najm|Al-Qamar|Ar-Rahman|Al-Waqi’a|Al-Hadid|Al-Mujadila|Al-Hashr|Al-Mumtahana|As-Saff|Al-Jumu’a|Al-Munafiqun|At-Taghabun|At-Talaq|At-Tahrim|Al-Mulk|Al-Qalam|Al-Haqqa|Al-Ma’arij|Nuh|Al-Jinn|Al-Muzzammil|Al-Muddaththir|Al-Qiyama|Al-Insan|Al-Mursalat|An-Naba|An-Nazi’at|Abasa|At-Takwir|Al-Infitar|Al-Mutaffifin|Al-Inshiqaq|Al-Buruj|At-Tariq|Al-A’la|Al-Ghashiya|Al-Fajr|Al-Balad|Ash-Shams|Al-Layl|Ad-Duha|Ash-Sharh|At-Tin|Al-Alaq|Al-Qadr|Al-Bayyina|Az-Zalzala|Al-Adiyat|Al-Qari’a|At-Takathur|Al-Asr|Al-Humaza|Al-Fil|Quraysh|Al-Ma’un|Al-Kawthar|Al-Kafirun|An-Nasr|Al-Masad|Al-Ikhlas|Al-Falaq|An-Nas`.split("|");
+    const arabic=`الفاتحة|البقرة|آل عمران|النساء|المائدة|الأنعام|الأعراف|الأنفال|التوبة|يونس|هود|يوسف|الرعد|إبراهيم|الحجر|النحل|الإسراء|الكهف|مريم|طه|الأنبياء|الحج|المؤمنون|النور|الفرقان|الشعراء|النمل|القصص|العنكبوت|الروم|لقمان|السجدة|الأحزاب|سبأ|فاطر|يس|الصافات|ص|الزمر|غافر|فصلت|الشورى|الزخرف|الدخان|الجاثية|الأحقاف|محمد|الفتح|الحجرات|ق|الذاريات|الطور|النجم|القمر|الرحمن|الواقعة|الحديد|المجادلة|الحشر|الممتحنة|الصف|الجمعة|المنافقون|التغابن|الطلاق|التحريم|الملك|القلم|الحاقة|المعارج|نوح|الجن|المزمل|المدثر|القيامة|الإنسان|المرسلات|النبأ|النازعات|عبس|التكوير|الانفطار|المطففين|الانشقاق|البروج|الطارق|الأعلى|الغاشية|الفجر|البلد|الشمس|الليل|الضحى|الشرح|التين|العلق|القدر|البينة|الزلزلة|العاديات|القارعة|التكاثر|العصر|الهمزة|الفيل|قريش|الماعون|الكوثر|الكافرون|النصر|المسد|الإخلاص|الفلق|الناس`.split("|");
+
+    const $=s=>document.querySelector(s);
+    const screen=$("#screen"), audio=$("#audio");
+    const icon=(id,cl="")=>`<svg class="icon ${cl}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+    const portrait=i=>`<svg class="portrait" viewBox="0 0 160 160" aria-hidden="true"><use href="#portrait-${i}"/></svg>`;
+    const pad=(n,size=2)=>String(n).padStart(size,"0");
+    const normalize=s=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/[\s’'\-]/g,"");
+    let selected=0, page="accueil", favorites=new Set(), lastPlayButton=null;
+    try {
+      const stored=JSON.parse(localStorage.getItem("quran:favoris")||"[]");
+      if(Array.isArray(stored)) favorites=new Set(stored.filter(k=>typeof k==="string"&&/^[0-7]:\d{1,3}$/.test(k)&&+k.split(":")[1]<114));
+    } catch {}
+
+    function heading(kicker,title,description,count="") {
+      return `<div class="section-head"><div><p class="eyebrow">${kicker}</p>
+        <h1 tabindex="-1">${title}</h1><p class="description">${description}</p></div>
+        ${count?`<span class="count">${icon("grid")}${count}</span>`:""}</div>`;
+    }
+    function home() {
+      screen.innerHTML=heading("Bibliothèque","Les récitateurs","Choisissez une voix pour accéder aux sourates.","08 voix")+
+        `<ol class="gallery">${reciters.map(([name,ar],i)=>`<li>
+          <a class="reciter" href="#recitateur/${i}" aria-label="Voir les sourates de ${name}">
+            <span class="index" aria-hidden="true">${pad(i+1)}</span>${icon("arrow","corner")}
+            ${portrait(i)}<span class="name">${name}</span>
+            <span class="arabic" lang="ar" dir="rtl">${ar}</span>
+          </a></li>`).join("")}</ol>`;
+    }
+    function row(r,n,caption=false) {
+      const key=`${r}:${n}`, saved=favorites.has(key);
+      return `<div class="line"><button class="track" data-play="${key}" aria-label="Écouter ${latin[n]}, par ${reciters[r][0]}">
+        <span class="number">${pad(n+1,3)}</span><span class="track-name">${latin[n]}
+        ${caption?`<span class="track-caption">${reciters[r][0]}</span>`:""}</span>
+        <span class="arabic" dir="rtl" lang="ar">${arabic[n]}</span></button>
+        <button class="quiet" data-save="${key}" aria-pressed="${saved}" aria-label="${saved?"Retirer":"Ajouter"} ${latin[n]} ${saved?"des":"aux"} favoris">${icon("heart")}</button></div>`;
+    }
+    function empty(id,title,copy) {
+      return `<div class="empty">${icon(id)}<h2>${title}</h2><p>${copy}</p></div>`;
+    }
+    function filtering(chooseReciter=false) {
+      return `<div class="filters"><label class="field">${icon("search")}
+        <span class="sr">Nom ou numéro de sourate</span>
+        <input id="query" type="search" placeholder="Nom ou numéro de sourate" autocomplete="off"></label>
+        ${chooseReciter?`<select id="voice" aria-label="Récitateur">${reciters.map(([name],i)=>
+          `<option value="${i}" ${i===selected?"selected":""}>${name}</option>`).join("")}</select>`:""}</div>
+        <p class="list-head" id="result-count" role="status"></p><div id="results"></div>`;
+    }
+    function filter() {
+      const query=normalize($("#query").value.trim().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)));
+      const rows=latin.flatMap((s,n)=>
+        (!query||(/^\d+$/.test(query)?Number(query)===n+1:normalize(s).includes(query)||normalize(arabic[n]).includes(query)))
+          ?[row(selected,n)]:[]);
+      $("#result-count").textContent=`${rows.length} sourate${rows.length>1?"s":""}`;
+      $("#results").innerHTML=rows.join("")||empty("search","Aucune sourate trouvée","Essayez un autre nom ou un numéro de 1 à 114.");
+    }
+    function showFavorites() {
+      screen.innerHTML=heading("Bibliothèque","Vos favoris","Retrouvez les récitations que vous avez gardées.")+
+        (favorites.size?Array.from(favorites,k=>row(...k.split(":").map(Number),true)).join(""):
+          empty("heart","Aucun favori pour le moment","Touchez le cœur à côté d’une sourate pour la retrouver ici avec son récitateur."));
+    }
+    function route(moveFocus=false) {
+      const hash=location.hash.slice(1)||"accueil", match=hash.match(/^recitateur\/([0-7])$/);
+      page=match?"recitateur":["recherche","favoris"].includes(hash)?hash:"accueil";
+      if(page==="accueil") home();
+      if(page==="favoris") showFavorites();
+      if(page==="recherche") {
+        screen.innerHTML=heading("Bibliothèque","Recherche","Retrouvez une sourate par son nom ou son numéro.")+filtering(true);
+        filter();
+      }
+      if(match) {
+        selected=Number(match[1]);
+        screen.innerHTML=`<a class="back" href="#accueil">${icon("back")}Les récitateurs</a>
+          <div class="detail-head">${portrait(selected)}<div><p class="eyebrow">Récitateur ${pad(selected+1)}</p>
+          <h1 tabindex="-1">${reciters[selected][0]}</h1><p class="arabic" lang="ar" dir="rtl">${reciters[selected][1]}</p></div></div>`+filtering();
+        filter();
+      }
+      document.querySelectorAll(".tab").forEach(tab=>{
+        if(tab.dataset.tab===(match?"accueil":page)) tab.setAttribute("aria-current","page");
+        else tab.removeAttribute("aria-current");
+      });
+      document.title=`${screen.querySelector("h1").textContent} — Quran`;
+      window.scrollTo(0,0);
+      if(moveFocus) screen.querySelector("h1").focus({preventScroll:true});
+    }
+
+    screen.addEventListener("input",e=>{if(e.target.id==="query") filter()});
+    screen.addEventListener("change",e=>{if(e.target.id==="voice"){selected=Number(e.target.value);filter()}});
+    screen.addEventListener("click",e=>{
+      const button=e.target.closest("button");
+      if(!button)return;
+      if(button.dataset.save) {
+        const key=button.dataset.save, n=Number(key.split(":")[1]);
+        favorites.has(key)?favorites.delete(key):favorites.add(key);
+        const saved=favorites.has(key);
+        let message=saved?"Récitation ajoutée aux favoris.":"Récitation retirée des favoris.";
+        try { localStorage.setItem("quran:favoris",JSON.stringify([...favorites])) }
+        catch { message+=" Ce changement est conservé pour cette session uniquement." }
+        $("#announcement").textContent=message;
+        if(page==="favoris"){showFavorites();(screen.querySelector("[data-save]")||screen.querySelector("h1")).focus()}
+        else {
+          button.setAttribute("aria-pressed",saved);
+          button.setAttribute("aria-label",`${saved?"Retirer":"Ajouter"} ${latin[n]} ${saved?"des":"aux"} favoris`);
+        }
+      }
+      if(button.dataset.play) {
+        const [r,n]=button.dataset.play.split(":").map(Number);
+        lastPlayButton=button;
+        $("#player").hidden=false;
+        document.body.classList.add("has-player");
+        $("#playing-info").innerHTML=`${latin[n]}<small>${reciters[r][0]}</small>`;
+        const notice=$("#audio-notice");
+        notice.textContent="Chargement de la récitation…"; notice.hidden=false;
+        audio.src=reciters[r][2]+pad(n+1,3)+".mp3";
+        audio.play().catch(error=>{
+          if(error.name==="AbortError")return;
+          notice.textContent=error.name==="NotAllowedError"?"Appuyez sur Lecture pour commencer.":"Audio indisponible. Vérifiez votre connexion, puis relancez la sourate.";
+          notice.hidden=false;
+        });
+      }
+    });
+    audio.addEventListener("playing",()=>$("#audio-notice").hidden=true);
+    audio.addEventListener("error",()=>{
+      if(!audio.hasAttribute("src"))return;
+      $("#audio-notice").textContent="La récitation n’a pas pu être chargée. Vérifiez votre connexion, puis réessayez.";
+      $("#audio-notice").hidden=false;
+    });
+    $("#close-player").addEventListener("click",()=>{
+      audio.pause(); audio.removeAttribute("src"); audio.load();
+      $("#player").hidden=true; document.body.classList.remove("has-player");
+      if(lastPlayButton?.isConnected)lastPlayButton.focus({preventScroll:true});
+      else screen.querySelector("h1").focus({preventScroll:true});
+    });
+    window.addEventListener("hashchange",()=>route(true));
+    route();
+  </script>
+</body>
+</html>

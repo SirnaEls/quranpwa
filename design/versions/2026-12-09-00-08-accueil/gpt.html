@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121415">
+  <title>Accueil — Écoute du Coran</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --color-bg: #121415;
+      --color-surface: #202325;
+      --color-surface-2: #2b2e30;
+      --color-fg: #f1f0eb;
+      --color-muted: #b0b4b5;
+      --color-border: #777d80;
+      --color-accent: #c1d3da;
+      --color-accent-fg: #182125;
+      --color-focus: #e6f1f5;
+      --color-line: #343739;
+      --color-quiet: #9a9fa1;
+      --color-danger: #efd1ca;
+      --color-backdrop: rgb(5 7 8 / .78);
+      --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: var(--font-display);
+      --font-mono: var(--font-body);
+      --font-arabic: "Amiri", "Traditional Arabic", serif;
+      --text-xs: .75rem;
+      --text-sm: .875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.375rem;
+      --text-2xl: 1.75rem;
+      --text-3xl: 2.25rem;
+      --text-arabic: 2rem;
+      --text-arabic-wide: 2.875rem;
+      --leading-tight: 1.1;
+      --leading-snug: 1.3;
+      --leading-normal: 1.55;
+      --tracking-tight: -.025em;
+      --tracking-wide: .115em;
+      --spacing-1: .25rem;
+      --spacing-2: .5rem;
+      --spacing-3: .75rem;
+      --spacing-4: 1rem;
+      --spacing-5: 1.25rem;
+      --spacing-6: 1.5rem;
+      --spacing-8: 2rem;
+      --spacing-10: 2.5rem;
+      --spacing-12: 3rem;
+      --spacing-16: 4rem;
+      --spacing-24: 6rem;
+      --radius-sm: .25rem;
+      --radius-md: .5rem;
+      --radius-lg: .75rem;
+      --radius-full: 999px;
+      --duration-fast: 120ms;
+      --duration-base: 200ms;
+      --ease-out: cubic-bezier(.2,.8,.2,1);
+      --ease-morph: cubic-bezier(.22,.93,.3,1.07);
+      --measure: 64rem;
+      --page-gutter: var(--spacing-4);
+      --nav-height: 4rem;
+      --target: 2.75rem;
+      --portrait: 3rem;
+      --portrait-hero: 4rem;
+      --play-size: 3rem;
+      --icon-size: 1.25rem;
+      --hairline: 1px;
+      --track-height: 2px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 280px; scrollbar-gutter: stable; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--color-bg);
+      color: var(--color-fg);
+      font: 400 var(--text-base)/var(--leading-normal) var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button {
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      background: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color var(--duration-fast) var(--ease-out),
+                  color var(--duration-fast) var(--ease-out);
+    }
+    button:disabled { cursor: wait; opacity: .65; }
+    :focus-visible {
+      outline: var(--track-height) solid var(--color-focus);
+      outline-offset: var(--spacing-1);
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--font-display); }
+    [hidden] { display: none !important; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      width: var(--icon-size); height: var(--icon-size);
+      display: inline-block; flex-shrink: 0; vertical-align: middle;
+      fill: none; stroke: currentColor; stroke-width: 1.6;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .shell {
+      width: min(calc(100% - var(--page-gutter) * 2), var(--measure));
+      margin-inline: auto;
+      padding-top: var(--spacing-6);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--spacing-6));
+    }
+    body.has-mini .shell { padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--spacing-24)); }
+    .mast {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacing-3); margin-bottom: var(--spacing-5);
+    }
+    h1 {
+      font-size: var(--text-2xl); font-weight: 600;
+      line-height: var(--leading-tight); letter-spacing: var(--tracking-tight);
+    }
+    .edition, .reader-link {
+      display: inline-flex; align-items: center; gap: var(--spacing-2);
+      color: var(--color-muted); font-size: var(--text-xs);
+    }
+    .edition .icon { --icon-size: 1rem; }
+    .reader-link { min-height: var(--target); font-size: var(--text-sm); }
+    .resume {
+      width: 100%; display: block; text-align: left;
+      padding: var(--spacing-4); border-radius: var(--radius-lg);
+      background-color: var(--color-surface);
+    }
+    .resume-top, .section-head, .track-times, .player-top, .result-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--spacing-3);
+    }
+    .resume-kicker, .eyebrow {
+      font-size: var(--text-xs); letter-spacing: var(--tracking-wide);
+      font-weight: 500; text-transform: uppercase; color: var(--color-muted);
+    }
+    .resume-kicker { display: inline-flex; align-items: center; gap: var(--spacing-2); color: var(--color-fg); }
+    .resume-kicker .icon { --icon-size: 1rem; }
+    .meta { font-size: var(--text-sm); color: var(--color-muted); }
+    .surah-ref { color: var(--color-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .hero-body {
+      display: flex; align-items: center; gap: var(--spacing-4);
+      margin-top: var(--spacing-3); margin-bottom: var(--spacing-5);
+    }
+    .portrait {
+      flex: none; display: inline-block; overflow: hidden;
+      width: var(--portrait); height: var(--portrait);
+      border-radius: 50%; background: var(--color-surface-2);
+    }
+    .portrait img {
+      display: block; width: 100%; height: 100%;
+      object-fit: cover; object-position: var(--crop, 50% 32%);
+    }
+    .portrait-0 { --crop: 50% 30%; }
+    .portrait-1 { --crop: 49% 28%; }
+    .portrait-2 { --crop: 50% 30%; }
+    .portrait-3 { --crop: 52% 27%; }
+    .portrait-4 { --crop: 50% 29%; }
+    .portrait-5 { --crop: 49% 30%; }
+    .portrait-6 { --crop: 51% 28%; }
+    .portrait-7 { --crop: 50% 32%; }
+    .hero-body .portrait, .reciter-band .portrait {
+      width: var(--portrait-hero); height: var(--portrait-hero);
+    }
+    .hero-titles { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .ar {
+      font-family: var(--font-arabic); font-size: var(--text-arabic);
+      font-weight: 400; line-height: 1.5; letter-spacing: 0;
+    }
+    .hero-latin {
+      font-size: var(--text-lg); line-height: var(--leading-snug);
+      font-weight: 600; letter-spacing: var(--tracking-tight);
+    }
+    .hero-voice { margin-top: var(--spacing-1); font-size: var(--text-sm); color: var(--color-muted); }
+    .play-disc {
+      display: inline-grid; place-items: center; flex: none;
+      width: var(--play-size); height: var(--play-size); border-radius: 50%;
+      background: var(--color-accent); color: var(--color-accent-fg);
+    }
+    .hero-body .play-disc { margin-left: auto; }
+    .play-shape { width: var(--spacing-6); height: var(--spacing-6); fill: currentColor; }
+    .play-shape path {
+      d: path("M 7 4 L 13 8 L 13 16 L 7 20 Z M 13 8 L 19 12 L 19 12 L 13 16 Z");
+      transition: d var(--duration-base) var(--ease-morph);
+    }
+    .is-playing .play-shape path {
+      d: path("M 5 4 L 10 4 L 10 20 L 5 20 Z M 14 4 L 19 4 L 19 20 L 14 20 Z");
+    }
+    .timeline { display: block; --progress: 52.126%; font-variant-numeric: tabular-nums; }
+    .track {
+      display: block; position: relative;
+      height: var(--track-height); background: var(--color-border);
+    }
+    .track-fill { display: block; width: var(--progress); height: 100%; background: var(--color-fg); }
+    .track-mark {
+      position: absolute; left: var(--progress); top: 50%;
+      width: var(--track-height); height: var(--spacing-3);
+      transform: translate(-50%,-50%); background: var(--color-fg);
+    }
+    .track-times {
+      position: relative; margin-top: var(--spacing-2);
+      font-size: var(--text-sm); color: var(--color-muted);
+    }
+    .elapsed {
+      position: absolute; left: var(--progress); transform: translateX(-50%);
+      color: var(--color-fg); font-weight: 500;
+    }
+    .timeline.at-edge .elapsed { left: 0; transform: none; }
+    .timeline.at-edge .zero { visibility: hidden; }
+    .search-entry, .search-field {
+      width: 100%; height: var(--spacing-12); border-radius: var(--radius-md);
+      background: var(--color-surface-2);
+      display: flex; align-items: center; gap: var(--spacing-3); padding-inline: var(--spacing-4);
+      color: var(--color-muted); text-align: left;
+    }
+    .search-entry { margin-top: var(--spacing-3); }
+    .search-entry .icon, .search-field > .icon { color: var(--color-fg); }
+    kbd {
+      font: inherit; font-size: var(--text-xs); margin-left: auto;
+      height: var(--spacing-6); min-width: var(--spacing-6);
+      border: var(--hairline) solid var(--color-border); border-radius: var(--radius-sm);
+      display: none; place-items: center; color: var(--color-muted);
+    }
+    .directory { margin-top: var(--spacing-6); }
+    .section-head { margin-bottom: var(--spacing-2); }
+    h2 { font-size: var(--text-base); font-weight: 600; letter-spacing: var(--tracking-tight); }
+    .count { font-size: var(--text-sm); color: var(--color-muted); }
+    .voice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: var(--spacing-4); }
+    .voice {
+      min-width: 0; display: flex; align-items: center; gap: var(--spacing-2);
+      text-align: left; padding-block: var(--spacing-3);
+      border-bottom: var(--hairline) solid var(--color-line);
+    }
+    .voice:nth-last-child(-n+2) { border-bottom-color: transparent; }
+    .voice-text { display: flex; flex-direction: column; min-width: 0; gap: var(--spacing-1); }
+    .voice-num { display: none; font-size: var(--text-xs); color: var(--color-quiet); letter-spacing: var(--tracking-wide); font-variant-numeric: tabular-nums; }
+    .voice-name { font-weight: 500; line-height: var(--leading-snug); overflow-wrap: break-word; }
+    .voice-arrow { display: none; margin-left: auto; margin-right: var(--spacing-1); color: var(--color-quiet); --icon-size: 1rem; }
+    .bottom {
+      position: fixed; z-index: 4; inset: auto 0 0;
+      border-top: var(--hairline) solid var(--color-line);
+      background: var(--color-surface); padding-bottom: var(--safe-bottom);
+    }
+    .nav-inner { display: flex; max-width: 45rem; margin-inline: auto; }
+    .nav-item {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: var(--spacing-1);
+      flex: 1; height: var(--nav-height); color: var(--color-muted); font-size: var(--text-xs);
+    }
+    .nav-item[aria-current="page"] { color: var(--color-fg); font-weight: 600; }
+    .nav-item[aria-current="page"]::before {
+      content: ""; position: absolute; top: calc(-1 * var(--hairline)); left: 50%;
+      width: var(--spacing-8); height: var(--track-height);
+      transform: translateX(-50%); background: var(--color-fg);
+    }
+    .nav-item[aria-current="page"] .home-icon, .nav-item[aria-current="page"] .heart-icon { fill: currentColor; }
+    .nav-item[aria-current="page"] .search-icon { stroke-width: 2.3; }
+    .nav-item:focus-visible { outline-offset: calc(-1 * var(--spacing-1)); }
+    .voice:active, .nav-item:active, .track-button:active, .icon-btn:active, .back:active { background: var(--color-surface-2); }
+    .resume:active { background: var(--color-surface-2); }
+    .back, .plain-btn, .icon-btn, .small-action {
+      min-height: var(--target); display: inline-flex; align-items: center; justify-content: center;
+      gap: var(--spacing-2); border-radius: var(--radius-sm);
+    }
+    .back { color: var(--color-muted); font-size: var(--text-sm); margin-bottom: var(--spacing-3); }
+    .icon-btn { min-width: var(--target); color: var(--color-muted); }
+    .icon-btn[aria-pressed="true"] { color: var(--color-fg); }
+    .icon-btn[aria-pressed="true"] .heart-icon { fill: currentColor; }
+    .reciter-band {
+      display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-4);
+      padding: var(--spacing-5); background: var(--color-surface); border-radius: var(--radius-lg);
+    }
+    .reciter-band .band-name { flex: 1; min-width: 9rem; }
+    .band-name h1 { font-size: var(--text-xl); margin-bottom: var(--spacing-1); }
+    .plain-btn { padding-inline: var(--spacing-4); font-weight: 500; background: var(--color-fg); color: var(--color-bg); font-size: var(--text-sm); }
+    .result-head { margin: var(--spacing-6) 0 var(--spacing-2); }
+    .track-row { display: flex; align-items: center; border-bottom: var(--hairline) solid var(--color-line); }
+    .track-button {
+      display: flex; flex: 1; align-items: center; min-width: 0; gap: var(--spacing-3);
+      text-align: left; min-height: var(--spacing-16); padding-block: var(--spacing-3);
+    }
+    .track-index { width: var(--spacing-8); color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+    .track-copy { min-width: 0; }
+    .track-name { display: block; width: fit-content; font-size: var(--text-base); font-weight: 500; }
+    .track-row.current .track-name::after {
+      content: ""; display: block; margin-top: var(--spacing-1); height: var(--track-height);
+      width: max(var(--spacing-1),var(--progress)); background: var(--color-fg);
+    }
+    .track-sub { display: block; color: var(--color-muted); font-size: var(--text-sm); }
+    .track-ar { margin-left: auto; margin-right: var(--spacing-2); font-size: var(--text-xl); color: var(--color-muted); }
+    .search-field input {
+      flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0; border: 0;
+      outline: none; background: transparent; color: var(--color-fg);
+    }
+    .search-field:focus-within { outline: var(--track-height) solid var(--color-focus); outline-offset: var(--spacing-1); }
+    .search-field input::placeholder { color: var(--color-muted); }
+    .filters { display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin-top: var(--spacing-4); }
+    .filter {
+      padding: var(--spacing-2) var(--spacing-3); min-height: var(--target); border-radius: var(--radius-md);
+      font-size: var(--text-sm); color: var(--color-muted); border: var(--hairline) solid var(--color-line);
+    }
+    .filter[aria-pressed="true"] { background: var(--color-surface-2); color: var(--color-fg); border-color: var(--color-border); }
+    .voice-select { display: flex; align-items: center; gap: var(--spacing-2); padding-top: var(--spacing-3); }
+    select {
+      max-width: 100%; min-height: var(--target); background: var(--color-surface);
+      border: 0; border-radius: var(--radius-sm); padding-inline: var(--spacing-2); font-size: var(--text-sm);
+    }
+    .empty {
+      display: flex; align-items: center; flex-direction: column; text-align: center;
+      gap: var(--spacing-2); padding: var(--spacing-24) var(--spacing-4); color: var(--color-muted);
+    }
+    .empty > .icon { --icon-size: var(--spacing-12); stroke-width: 1.1; margin-bottom: var(--spacing-4); }
+    .empty h2 { color: var(--color-fg); }
+    .empty p { max-width: 30rem; font-size: var(--text-sm); }
+    .notice {
+      margin-top: var(--spacing-3); padding: var(--spacing-3) var(--spacing-4);
+      background: var(--color-surface); color: var(--color-danger); border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+    }
+    .mini {
+      position: fixed; z-index: 3; left: 0; right: 0; bottom: calc(var(--nav-height) + var(--safe-bottom));
+      background: var(--color-surface); border-top: var(--hairline) solid var(--color-line);
+    }
+    .mini-inner {
+      max-width: var(--measure); min-height: var(--spacing-16); margin: auto; padding-inline: var(--spacing-4);
+      display: flex; align-items: center; gap: var(--spacing-3);
+    }
+    .mini-open { display: flex; align-items: center; flex: 1; min-height: var(--target); gap: var(--spacing-3); text-align: left; }
+    .mini .portrait { --portrait: 2.5rem; }
+    .mini .play-disc { --play-size: var(--target); }
+    dialog {
+      width: min(calc(100% - var(--spacing-8)), 28rem); max-height: 90svh;
+      padding: var(--spacing-6); border: var(--hairline) solid var(--color-line);
+      border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-fg);
+    }
+    dialog::backdrop { background: var(--color-backdrop); }
+    body:has(dialog[open]) { overflow: hidden; }
+    .player-content { text-align: center; }
+    .player-content > .portrait {
+      --portrait: clamp(7rem, 22vh, 15rem); margin: var(--spacing-5) auto var(--spacing-3);
+    }
+    .player-content h2 { font-size: var(--text-xl); }
+    .player-content .ar { display: block; font-size: var(--text-arabic-wide); }
+    .seek {
+      display: block; background: transparent; width: 100%; height: var(--target);
+      appearance: none; -webkit-appearance: none; cursor: pointer; margin: var(--spacing-4) 0 0;
+    }
+    .seek::-webkit-slider-runnable-track { height: var(--track-height); background: var(--color-border); }
+    .seek::-moz-range-track { height: var(--track-height); background: var(--color-border); }
+    .seek::-webkit-slider-thumb {
+      -webkit-appearance: none; height: var(--spacing-3); width: var(--spacing-3); margin-top: -.3125rem;
+      border-radius: 50%; background: var(--color-fg);
+    }
+    .seek::-moz-range-thumb { height: var(--spacing-3); width: var(--spacing-3); border: 0; border-radius: 50%; background: var(--color-fg); }
+    .player-times { display: flex; justify-content: space-between; color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+    .controls, .secondary-controls { display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); margin-top: var(--spacing-5); }
+    .secondary-controls { border-top: var(--hairline) solid var(--color-line); padding-top: var(--spacing-3); }
+    .small-action { padding-inline: var(--spacing-2); font-size: var(--text-sm); color: var(--color-muted); }
+    .small-action[aria-pressed="true"] { color: var(--color-fg); background: var(--color-surface-2); }
+    .secondary-controls .icon { --icon-size: 1rem; }
+    .skip-ten { position: relative; }
+    .skip-ten .icon { --icon-size: 1.65rem; }
+    .skip-ten span { position: absolute; top: 50%; transform: translateY(-45%); font: 600 .6rem var(--font-body); }
+    @media (hover:hover) {
+      .resume:hover, .voice:hover, .icon-btn:hover, .plain-btn:hover, .track-button:hover,
+      .small-action:hover, .nav-item:hover, .back:hover { background-color: var(--color-surface-2); }
+      .plain-btn:hover { color: var(--color-fg); }
+      .search-entry:hover { color: var(--color-fg); }
+      .voice:hover .voice-arrow, .reader-link:hover { color: var(--color-fg); }
+    }
+    @media (min-width: 640px) {
+      :root {
+        --page-gutter: var(--spacing-8); --portrait: 3.375rem;
+        --portrait-hero: 5.75rem; --play-size: 3.5rem;
+      }
+      .shell { padding-top: var(--spacing-8); }
+      .mast { margin-bottom: var(--spacing-6); }
+      h1 { font-size: var(--text-3xl); }
+      .edition { font-size: var(--text-sm); gap: var(--spacing-3); }
+      .edition .icon { --icon-size: 1.125rem; }
+      .resume { padding: var(--spacing-5) var(--spacing-6); }
+      .resume-kicker { gap: var(--spacing-3); }
+      .surah-ref { font-size: var(--text-sm); }
+      .hero-body { gap: var(--spacing-6); margin-block: var(--spacing-3) var(--spacing-6); }
+      .hero-titles .ar { font-size: var(--text-arabic-wide); line-height: 1.25; }
+      .hero-latin { font-size: var(--text-xl); }
+      .hero-voice { font-size: var(--text-base); }
+      .play-disc .play-shape { width: var(--spacing-8); height: var(--spacing-8); }
+      .search-entry { margin-top: var(--spacing-4); }
+      kbd { display: grid; }
+      .directory { margin-top: var(--spacing-8); }
+      .section-head { margin-bottom: var(--spacing-2); }
+      .section-head h2 { font-size: var(--text-xl); }
+      .voice-grid { column-gap: var(--spacing-10); }
+      .voice { gap: var(--spacing-4); padding-block: var(--spacing-3); }
+      .voice-num, .voice-arrow { display: block; }
+      .voice-text { gap: 0; }
+      .nav-item { flex-direction: row; gap: var(--spacing-3); font-size: var(--text-sm); }
+      .nav-item[aria-current="page"]::before { width: var(--spacing-12); }
+    }
+    @media (min-width: 1000px) and (min-height: 850px) {
+      .shell { padding-top: var(--spacing-12); }
+      .resume { padding: var(--spacing-6) var(--spacing-8); }
+      .hero-body { margin-block: var(--spacing-4) var(--spacing-6); }
+      .voice { padding-block: var(--spacing-4); }
+    }
+    @media (min-width: 640px) and (max-height: 780px) {
+      :root { --portrait: 3rem; --portrait-hero: 5rem; }
+      .shell { padding-top: var(--spacing-6); }
+      .mast { margin-bottom: var(--spacing-4); }
+      .hero-titles .ar { font-size: var(--text-3xl); }
+      .hero-body { margin-block: var(--spacing-2) var(--spacing-4); }
+      .directory { margin-top: var(--spacing-5); }
+      .voice { padding-block: var(--spacing-2); }
+    }
+    @media (max-width: 21em) {
+      .voice-grid { grid-template-columns: 1fr; }
+      .voice:nth-last-child(2) { border-bottom-color: var(--color-line); }
+      .hero-body { gap: var(--spacing-2); }
+      .edition { font-size: var(--text-xs); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="12" width="4.5" height="8" rx="1.7"/><rect x="16" y="12" width="4.5" height="8" rx="1.7"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17L12 17l-5.5 3.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 8-7a1.5 1.5 0 0 1 2 0l8 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 4.9a5.3 5.3 0 0 0-7.5 0L12 6l-1.1-1.1a5.3 5.3 0 0 0-7.5 7.5L12 21l8.5-8.6a5.3 5.3 0 0 0 0-7.5z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 11 7-11 7z" fill="currentColor" stroke="none"/><path d="M18 5v14"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m19 5-11 7 11 7z" fill="currentColor" stroke="none"/><path d="M6 5v14"/></symbol>
+    <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M6 6a8.5 8.5 0 1 1-2.5 6M6 2v4H2"/></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M18 6a8.5 8.5 0 1 0 2.5 6M18 2v4h4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m15 2 4 4-4 4M5 12V9a3 3 0 0 1 3-3h11M9 22l-4-4 4-4m10-2v3a3 3 0 0 1-3 3H5"/></symbol>
+  </svg>
+
+  <main class="shell" id="main"></main>
+  <aside class="mini" id="mini" aria-label="Lecture en cours" hidden></aside>
+  <nav class="bottom" aria-label="Navigation principale">
+    <div class="nav-inner">
+      <button class="nav-item" data-page="home" aria-current="page">
+        <svg class="icon home-icon" aria-hidden="true"><use href="#i-home"/></svg>Accueil
+      </button>
+      <button class="nav-item" data-page="search">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>Recherche
+      </button>
+      <button class="nav-item" data-page="favorites">
+        <svg class="icon heart-icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoris
+      </button>
+    </div>
+  </nav>
+  <dialog id="player" aria-labelledby="player-title"></dialog>
+  <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+  <audio id="audio" preload="none" playsinline></audio>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = selector => document.querySelector(selector);
+      const $$ = selector => [...document.querySelectorAll(selector)];
+      const main = $("#main"), audio = $("#audio"), dialog = $("#player");
+      const voices = [
+        ["Mishary Alafasy", "/design/assets/photo-recitateur-mishary-alafasy.jpg", "https://server8.mp3quran.net/afs/"],
+        ["Abdur-Rahmaan As-Sudais", "/design/assets/photo-recitateur-abdur-rahmaan-as-sudais.jpg", "https://server11.mp3quran.net/sds/"],
+        ["Mahmoud Khalil Al-Husary", "/design/assets/photo-recitateur-mahmoud-khalil-al-husar.jpg", "https://server13.mp3quran.net/husr/"],
+        ["Mohamed Siddiq al-Minshawi", "/design/assets/photo-recitateur-mohamed-siddiq-al-minsh.jpg", "https://server10.mp3quran.net/minsh/"],
+        ["Maher Al Muaiqly", "/design/assets/photo-recitateur-maher-al-muaiqly.jpg", "https://server12.mp3quran.net/maher/"],
+        ["Abdul Basit", "/design/assets/photo-recitateur-abdul-basit-murattal.jpg", "https://server7.mp3quran.net/basit/"],
+        ["Ahmed Al Ajamy", "/design/assets/photo-recitateur-ahmed-al-ajamy.jpg", "https://server10.mp3quran.net/ajm/"],
+        ["Yasser Al-Dossari", "/design/assets/photo-recitateur-yasser-al-dossari.jpg", "https://server11.mp3quran.net/yasser/"]
+      ];
+      const surahs = `Al-Fatiha|الفاتحة|L’Ouverture|7
+Al-Baqara|البقرة|La Vache|286
+Al-Imran|آل عمران|La Famille d’Imran|200
+An-Nisa|النساء|Les Femmes|176
+Al-Ma’ida|المائدة|La Table servie|120
+Al-An’am|الأنعام|Les Bestiaux|165
+Al-A’raf|الأعراف|Les Hauteurs|206
+Al-Anfal|الأنفال|Le Butin|75
+At-Tawba|التوبة|Le Repentir|129
+Yunus|يونس|Jonas|109
+Hud|هود|Houd|123
+Yusuf|يوسف|Joseph|111
+Ar-Ra’d|الرعد|Le Tonnerre|43
+Ibrahim|إبراهيم|Abraham|52
+Al-Hijr|الحجر|Al-Hijr|99
+An-Nahl|النحل|Les Abeilles|128
+Al-Isra|الإسراء|Le Voyage nocturne|111
+Al-Kahf|الكهف|La Caverne|110
+Maryam|مريم|Marie|98
+Ta-Ha|طه|Ta-Ha|135
+Al-Anbiya|الأنبياء|Les Prophètes|112
+Al-Hajj|الحج|Le Pèlerinage|78
+Al-Mu’minun|المؤمنون|Les Croyants|118
+An-Nur|النور|La Lumière|64
+Al-Furqan|الفرقان|Le Discernement|77
+Ash-Shu’ara|الشعراء|Les Poètes|227
+An-Naml|النمل|Les Fourmis|93
+Al-Qasas|القصص|Le Récit|88
+Al-Ankabut|العنكبوت|L’Araignée|69
+Ar-Rum|الروم|Les Romains|60
+Luqman|لقمان|Luqman|34
+As-Sajda|السجدة|La Prosternation|30
+Al-Ahzab|الأحزاب|Les Coalisés|73
+Saba|سبأ|Saba|54
+Fatir|فاطر|Le Créateur|45
+Ya-Sin|يس|Ya-Sin|83
+As-Saffat|الصافات|Les Rangés|182
+Sad|ص|Sad|88
+Az-Zumar|الزمر|Les Groupes|75
+Ghafir|غافر|Le Pardonneur|85
+Fussilat|فصلت|Les Versets détaillés|54
+Ash-Shura|الشورى|La Consultation|53
+Az-Zukhruf|الزخرف|L’Ornement|89
+Ad-Dukhan|الدخان|La Fumée|59
+Al-Jathiya|الجاثية|L’Agenouillée|37
+Al-Ahqaf|الأحقاف|Les Dunes|35
+Muhammad|محمد|Muhammad|38
+Al-Fath|الفتح|La Victoire|29
+Al-Hujurat|الحجرات|Les Appartements|18
+Qaf|ق|Qaf|45
+Adh-Dhariyat|الذاريات|Les Vents qui dispersent|60
+At-Tur|الطور|Le Mont|49
+An-Najm|النجم|L’Étoile|62
+Al-Qamar|القمر|La Lune|55
+Ar-Rahman|الرحمن|Le Tout Miséricordieux|78
+Al-Waqi’a|الواقعة|L’Événement|96
+Al-Hadid|الحديد|Le Fer|29
+Al-Mujadila|المجادلة|La Discussion|22
+Al-Hashr|الحشر|Le Rassemblement|24
+Al-Mumtahana|الممتحنة|L’Éprouvée|13
+As-Saff|الصف|Le Rang|14
+Al-Jumu’a|الجمعة|Le Vendredi|11
+Al-Munafiqun|المنافقون|Les Hypocrites|11
+At-Taghabun|التغابن|La Grande Perte|18
+At-Talaq|الطلاق|Le Divorce|12
+At-Tahrim|التحريم|L’Interdiction|12
+Al-Mulk|الملك|La Royauté|30
+Al-Qalam|القلم|La Plume|52
+Al-Haqqa|الحاقة|L’Inéluctable|52
+Al-Ma’arij|المعارج|Les Voies d’ascension|44
+Nuh|نوح|Noé|28
+Al-Jinn|الجن|Les Djinns|28
+Al-Muzzammil|المزمل|L’Enveloppé|20
+Al-Muddaththir|المدثر|Le Revêtu d’un manteau|56
+Al-Qiyama|القيامة|La Résurrection|40
+Al-Insan|الإنسان|L’Homme|31
+Al-Mursalat|المرسلات|Les Envoyés|50
+An-Naba|النبأ|La Nouvelle|40
+An-Nazi’at|النازعات|Les Anges qui arrachent|46
+Abasa|عبس|Il s’est renfrogné|42
+At-Takwir|التكوير|L’Obscurcissement|29
+Al-Infitar|الانفطار|La Rupture|19
+Al-Mutaffifin|المطففين|Les Fraudeurs|36
+Al-Inshiqaq|الانشقاق|La Déchirure|25
+Al-Buruj|البروج|Les Constellations|22
+At-Tariq|الطارق|L’Astre nocturne|17
+Al-A’la|الأعلى|Le Très-Haut|19
+Al-Ghashiya|الغاشية|L’Enveloppante|26
+Al-Fajr|الفجر|L’Aube|30
+Al-Balad|البلد|La Cité|20
+Ash-Shams|الشمس|Le Soleil|15
+Al-Layl|الليل|La Nuit|21
+Ad-Duha|الضحى|Le Jour montant|11
+Ash-Sharh|الشرح|L’Ouverture de la poitrine|8
+At-Tin|التين|Le Figuier|8
+Al-Alaq|العلق|L’Adhérence|19
+Al-Qadr|القدر|La Destinée|5
+Al-Bayyina|البينة|La Preuve|8
+Az-Zalzala|الزلزلة|Le Séisme|8
+Al-Adiyat|العاديات|Les Coursiers|11
+Al-Qari’a|القارعة|Le Fracas|11
+At-Takathur|التكاثر|La Course aux richesses|8
+Al-Asr|العصر|Le Temps|3
+Al-Humaza|الهمزة|Le Calomniateur|9
+Al-Fil|الفيل|L’Éléphant|5
+Quraysh|قريش|Quraysh|4
+Al-Ma’un|الماعون|L’Entraide|7
+Al-Kawthar|الكوثر|L’Abondance|3
+Al-Kafirun|الكافرون|Les Négateurs|6
+An-Nasr|النصر|Le Secours|3
+Al-Masad|المسد|Les Fibres|5
+Al-Ikhlas|الإخلاص|Le Monothéisme pur|4
+Al-Falaq|الفلق|L’Aube naissante|5
+An-Nas|الناس|Les Hommes|6`.split("\n").map((line, index) => {
+        const [name, arabic, translation, verses] = line.split("|");
+        return { id: index + 1, name, arabic, translation, verses: Number(verses) };
+      });
+
+      const read = (key, fallback) => {
+        try { return JSON.parse(localStorage.getItem("signet." + key)) ?? fallback; }
+        catch { return fallback; }
+      };
+      const save = (key, value) => { try { localStorage.setItem("signet." + key, JSON.stringify(value)); } catch {} };
+      const initial = { voice: 0, id: 18, time: 760, duration: 1458 };
+      const stored = read("position", initial);
+      let current = stored && voices[stored.voice] && surahs[stored.id - 1] &&
+                    Number.isFinite(stored.time) && Number.isFinite(stored.duration)
+        ? { ...stored } : { ...initial };
+      const validKey = key => typeof key === "string" && /^[0-7]:\d{1,3}$/.test(key) && !!surahs[Number(key.split(":")[1]) - 1];
+      const savedFavs = read("favoris", []);
+      let favorites = new Set(Array.isArray(savedFavs) ? savedFavs.filter(validKey) : []);
+      const savedHistory = read("recherches", []);
+      let recents = Array.isArray(savedHistory) ? savedHistory.filter(n => Number.isInteger(n) && surahs[n - 1]).slice(0, 5) : [];
+      let page = "home", chosenVoice = current.voice, searchVoice = current.voice;
+      let query = "", shortOnly = false, playing = false, loading = false, touched = false;
+      let error = "", pendingTime = null, loadedKey = "", request = 0, lastSave = 0;
+      const keyOf = (v, id) => `${v}:${id}`;
+      const currentKey = () => keyOf(current.voice, current.id);
+      const chapter = () => surahs[current.id - 1];
+      const number = n => String(n).padStart(3, "0");
+      const time = n => {
+        const t = Math.max(0, Math.floor(n || 0));
+        return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+      };
+      const percent = () => Math.min(100, Math.max(0, 100 * current.time / (current.duration || 1)));
+      const icon = (id, extra = "") => `<svg class="icon ${extra}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+      const portrait = v => `<span class="portrait portrait-${v}"><img src="${voices[v][1]}" alt="" draggable="false" onerror="this.hidden=true"></span>`;
+      const playShape = `<svg class="play-shape" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L13 8L13 16L7 20ZM13 8L19 12L19 12L13 16Z"/></svg>`;
+      const announce = text => { $("#announce").textContent = text; };
+      const normalized = str => str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g, "").replace(/[\s’'\-]/g, "");
+      const heading = title => `<header class="mast"><h1 tabindex="-1">${title}</h1><span id="mast-aside" class="edition">${icon("headphones")}Écoute du Coran</span></header>`;
+      const notice = () => `<p class="notice" role="status" ${error ? "" : "hidden"}>${error}</p>`;
+
+      function home() {
+        const s = chapter();
+        main.innerHTML = `${heading("Accueil")}
+          <section aria-label="Dernière écoute">
+            <button class="resume" data-action="toggle">
+              <span class="resume-top">
+                <span class="resume-kicker">${icon("bookmark")}<span class="play-status">Reprendre</span></span>
+                <span class="surah-ref">Sourate ${number(s.id)}</span>
+              </span>
+              <span class="hero-body">
+                ${portrait(current.voice)}
+                <span class="hero-titles">
+                  <span class="ar" lang="ar" dir="rtl">${s.arabic}</span>
+                  <span class="hero-latin">${s.name}</span>
+                  <span class="hero-voice">${voices[current.voice][0]}</span>
+                </span>
+                <span class="play-disc">${playShape}</span>
+              </span>
+              <span class="timeline" style="--progress:${percent()}%">
+                <span class="track"><span class="track-fill"></span><span class="track-mark"></span></span>
+                <span class="track-times"><span class="zero">00:00</span><span class="elapsed">${time(current.time)}</span><span class="total">${time(current.duration)}</span></span>
+              </span>
+            </button>
+            ${notice()}
+          </section>
+          <button class="search-entry" data-page="search">${icon("search")}<span>Rechercher une sourate</span><kbd aria-hidden="true">/</kbd></button>
+          <section class="directory" aria-labelledby="directory-title">
+            <div class="section-head"><h2 id="directory-title">Récitateurs</h2><span class="count">8 voix</span></div>
+            <div class="voice-grid">${voices.map((v, i) => `
+              <button class="voice" data-voice="${i}" aria-label="Voir les sourates de ${v[0]}">
+                ${portrait(i)}
+                <span class="voice-text"><span class="voice-num" aria-hidden="true">${String(i + 1).padStart(2,"0")}</span><span class="voice-name">${v[0]}</span></span>
+                ${icon("chevron","voice-arrow")}
+              </button>`).join("")}</div>
+          </section>`;
+      }
+
+      function row(v, id, withVoice = false) {
+        const s = surahs[id - 1], k = keyOf(v, id), on = favorites.has(k);
+        return `<div class="track-row${k === currentKey() ? " current" : ""}" data-track="${k}">
+          <button class="track-button" data-listen="${k}" aria-label="Écouter ${s.name}, ${voices[v][0]}">
+            <span class="track-index">${number(id)}</span>
+            <span class="track-copy"><span class="track-name">${s.name}</span>
+              <span class="track-sub">${withVoice ? voices[v][0] : s.translation}</span></span>
+            <span class="ar track-ar" lang="ar" dir="rtl">${s.arabic}</span>
+          </button>
+          <button class="icon-btn" data-fav="${k}" aria-label="${on ? "Retirer" : "Ajouter"} ${s.name} ${on ? "des" : "aux"} favoris" aria-pressed="${on}">${icon("heart","heart-icon")}</button>
+        </div>`;
+      }
+
+      function reciter() {
+        main.innerHTML = `<button class="back" data-page="home">${icon("back")}Accueil</button>
+          <section class="reciter-band">${portrait(chosenVoice)}
+            <div class="band-name"><h1 tabindex="-1">${voices[chosenVoice][0]}</h1><p class="meta">114 sourates</p></div>
+            <button class="plain-btn" data-listen="${chosenVoice}:1">Tout écouter</button>
+          </section>${notice()}
+          <div class="result-head"><h2>Sourates</h2><span class="meta">Ordre du Coran</span></div>
+          <div>${surahs.map(s => row(chosenVoice, s.id)).join("")}</div>`;
+      }
+
+      function favoritePage() {
+        main.innerHTML = `${heading("Favoris")}${notice()}${favorites.size
+          ? `<div class="result-head"><h2>Sourates enregistrées</h2><span class="count">${favorites.size}</span></div>
+             <div>${[...favorites].map(k => { const [v,id] = k.split(":").map(Number); return row(v,id,true); }).join("")}</div>`
+          : `<div class="empty">${icon("heart")}<h2>Aucun favori pour l’instant</h2><p>Appuie sur le cœur à côté d’une sourate<br>pour la retrouver ici.</p></div>`}`;
+      }
+
+      function searchPage() {
+        main.innerHTML = `${heading("Recherche")}
+          <label class="search-field">${icon("search")}<input id="query" type="search" aria-label="Rechercher une sourate par nom ou numéro" placeholder="Nom ou numéro de sourate" autocomplete="off" enterkeyhint="search"></label>
+          <div class="filters" aria-label="Longueur des sourates">
+            <button class="filter" data-filter="all" aria-pressed="${!shortOnly}">Toutes</button>
+            <button class="filter" data-filter="short" aria-pressed="${shortOnly}">10 versets ou moins</button>
+          </div>
+          <label class="voice-select"><span class="meta">Récitateur</span><select id="search-voice">${voices.map((v, i) => `<option value="${i}" ${i === searchVoice ? "selected" : ""}>${v[0]}</option>`).join("")}</select></label>
+          ${notice()}<section id="results" aria-label="Résultats de recherche"></section>`;
+        $("#query").value = query;
+        searchResults();
+      }
+      function searchResults() {
+        const q = normalized(query.trim());
+        const suggestions = !q && !shortOnly;
+        const list = suggestions
+          ? (recents.length ? recents : [18, 1, 36, 55, 67]).map(id => surahs[id - 1])
+          : surahs.filter(s => (!shortOnly || s.verses <= 10) && (!q ||
+              (Number(q) === s.id || [s.name,s.translation,s.arabic].some(v => normalized(v).includes(q)))));
+        const label = suggestions ? (recents.length ? "Recherches récentes" : "Sourates à écouter") : "Résultats";
+        $("#results").innerHTML = `<div class="result-head"><h2>${label}</h2><span class="count">${list.length} sourate${list.length > 1 ? "s" : ""}</span></div>
+          ${list.length ? list.map(s => row(searchVoice, s.id)).join("") :
+          `<div class="empty">${icon("search")}<h2>Aucune sourate trouvée</h2><p>Essaie un autre nom ou un numéro de 1 à 114.</p></div>`}`;
+        updateTime();
+      }
+
+      function renderMini() {
+        const show = touched && page !== "home";
+        $("#mini").hidden = !show;
+        document.body.classList.toggle("has-mini", show);
+        if (show) $("#mini").innerHTML = `<div class="mini-inner">
+          <button class="mini-open" data-action="player" aria-label="Ouvrir le lecteur de ${chapter().name}">${portrait(current.voice)}
+            <span><span class="track-name">${chapter().name}</span><span class="track-sub">${voices[current.voice][0]}</span></span>
+            ${icon("up")}</button>
+          <button class="play-disc" data-action="toggle">${playShape}</button>
+        </div>`;
+      }
+
+      function render(focus = false) {
+        if (page === "home") home();
+        else if (page === "reciter") reciter();
+        else if (page === "search") searchPage();
+        else favoritePage();
+        const active = page === "reciter" ? "home" : page;
+        $$(".nav-item").forEach(b => {
+          if (b.dataset.page === active) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+        });
+        document.title = `${main.querySelector("h1").textContent} — Écoute du Coran`;
+        renderMini();
+        syncControls();
+        updateTime();
+        if (focus) {
+          window.scrollTo(0,0);
+          (page === "search" ? $("#query") : main.querySelector("h1")).focus({ preventScroll: true });
+        }
+      }
+      function navigate(to) {
+        if (dialog.open) dialog.close();
+        page = to;
+        render(true);
+      }
+
+      function syncControls() {
+        const stateText = loading ? "Chargement…" : playing ? "En écoute" : "Reprendre";
+        $$(".play-status").forEach(n => n.textContent = stateText);
+        $$('[data-action="toggle"]').forEach(b => {
+          b.classList.toggle("is-playing", playing);
+          b.setAttribute("aria-label", loading ? "Annuler le chargement" : playing ? `Mettre ${chapter().name} en pause` : `Reprendre ${chapter().name} à ${time(current.time)}, par ${voices[current.voice][0]}`);
+          b.setAttribute("aria-busy", String(loading));
+        });
+        $$(".notice").forEach(n => { n.textContent = error; n.hidden = !error; });
+        const aside = $("#mast-aside");
+        if (aside && page === "home" && touched && !aside.querySelector("button")) {
+          aside.innerHTML = `<button class="reader-link" data-action="player">${icon("headphones")}Ouvrir le lecteur</button>`;
+        }
+        $$(".track-row").forEach(r => r.classList.toggle("current", touched && r.dataset.track === currentKey()));
+      }
+      function updateTime() {
+        const p = percent();
+        $$(".timeline").forEach(t => {
+          t.style.setProperty("--progress", p + "%");
+          const w = t.clientWidth || 320;
+          t.classList.toggle("at-edge", w * Math.min(p,100-p) / 100 < 60);
+          t.querySelector(".elapsed").textContent = time(current.time);
+          t.querySelector(".total").textContent = current.duration ? time(current.duration) : "—:—";
+        });
+        $$(".track-row.current").forEach(r => r.style.setProperty("--progress", p + "%"));
+        if (dialog.open && $("#seek")) {
+          $("#seek").max = Math.max(current.duration,1);
+          $("#seek").value = current.time;
+          $("#seek").setAttribute("aria-valuetext", `${time(current.time)} sur ${time(current.duration)}`);
+          $("#player-elapsed").textContent = time(current.time);
+          $("#player-total").textContent = current.duration ? time(current.duration) : "—:—";
+        }
+      }
+
+      function renderPlayer() {
+        const s = chapter(), fav = favorites.has(currentKey());
+        dialog.innerHTML = `<div class="player-top"><span class="eyebrow">Lecteur · Sourate ${number(s.id)}</span><button class="icon-btn" data-action="close" aria-label="Fermer le lecteur">${icon("close")}</button></div>
+          <div class="player-content">${portrait(current.voice)}
+            <span class="ar" lang="ar" dir="rtl">${s.arabic}</span><h2 id="player-title">${s.name}</h2>
+            <p class="meta">${voices[current.voice][0]}</p>
+          </div>
+          <input class="seek" id="seek" type="range" min="0" max="${current.duration || 1}" value="${current.time}" step="1" aria-label="Position de lecture">
+          <div class="player-times"><span id="player-elapsed">${time(current.time)}</span><span id="player-total">${current.duration ? time(current.duration) : "—:—"}</span></div>
+          <div class="controls">
+            <button class="icon-btn" data-action="prev" aria-label="Sourate précédente">${icon("prev")}</button>
+            <button class="icon-btn skip-ten" data-action="back10" aria-label="Reculer de 10 secondes">${icon("rewind")}<span>10</span></button>
+            <button class="play-disc" data-action="toggle">${playShape}</button>
+            <button class="icon-btn skip-ten" data-action="next10" aria-label="Avancer de 10 secondes">${icon("forward")}<span>10</span></button>
+            <button class="icon-btn" data-action="next" aria-label="Sourate suivante">${icon("next")}</button>
+          </div>
+          <div class="secondary-controls">
+            <button class="small-action" data-action="repeat" aria-pressed="${audio.loop}">${icon("repeat")}Répéter</button>
+            <button class="small-action" data-fav="${currentKey()}" aria-pressed="${fav}">${icon("heart","heart-icon")}Favori</button>
+          </div>${notice()}`;
+        syncControls();
+      }
+      function showPlayer() {
+        renderPlayer();
+        dialog.showModal();
+        updateTime();
+      }
+      function persist() { save("position", current); }
+      function seekTo(value) {
+        const t = Math.min(Math.max(0,value), current.duration || 0);
+        if (loadedKey === currentKey() && audio.readyState >= 1) audio.currentTime = t;
+        else pendingTime = t;
+        current.time = t;
+        updateTime(); persist();
+      }
+
+      async function start(v, id, position) {
+        const k = keyOf(v,id), token = ++request;
+        const changed = k !== currentKey();
+        const reload = loadedKey !== k || !!audio.error;
+        error = ""; loading = true; touched = true;
+        if (changed) {
+          audio.pause(); playing = false;
+          current = { voice: v, id, time: 0, duration: 0 };
+        }
+        if (reload) {
+          pendingTime = position ?? (changed ? 0 : current.time);
+          loadedKey = k;
+          audio.src = voices[v][2] + number(id) + ".mp3";
+        } else if (position !== undefined && audio.readyState >= 1) {
+          audio.currentTime = position;
+        }
+        loading = true;
+        if (page === "home" && changed) home();
+        renderMini();
+        if (dialog.open && changed) renderPlayer();
+        syncControls(); updateTime();
+        try {
+          await audio.play();
+        } catch (e) {
+          if (token !== request || e.name === "AbortError") return;
+          playbackError();
+        }
+      }
+      function playbackError() {
+        loading = false; playing = false;
+        error = navigator.onLine
+          ? "La récitation n’a pas pu être chargée. Appuie sur lecture pour réessayer."
+          : "Cette récitation n’est pas disponible hors ligne. Reconnecte-toi pour l’écouter.";
+        syncControls();
+      }
+      function toggle() {
+        if (loading || playing) {
+          request++; audio.pause(); loading = false; playing = false;
+          syncControls(); persist();
+        } else start(current.voice, current.id);
+      }
+      function listen(v,id) {
+        if (page === "search") {
+          recents = [id,...recents.filter(n => n !== id)].slice(0,5);
+          save("recherches", recents);
+        }
+        if (keyOf(v,id) === currentKey()) toggle();
+        else start(v,id,0);
+      }
+      audio.addEventListener("loadedmetadata", () => {
+        if (Number.isFinite(audio.duration)) current.duration = audio.duration;
+        if (pendingTime !== null) {
+          const pos = Math.min(pendingTime,Math.max(0,current.duration - .1));
+          audio.currentTime = pos;
+          current.time = pos;
+          pendingTime = null;
+        }
+        updateTime();
+      });
+      audio.addEventListener("playing", () => {
+        loading = false; playing = true; error = ""; syncControls();
+        announce(`Lecture de ${chapter().name}, par ${voices[current.voice][0]}.`);
+        if ("mediaSession" in navigator && "MediaMetadata" in window) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: chapter().name, artist: voices[current.voice][0],
+            album: "Écoute du Coran", artwork: [{src: voices[current.voice][1]}]
+          });
+        }
+      });
+      audio.addEventListener("pause", () => { playing = false; loading = false; syncControls(); persist(); });
+      audio.addEventListener("error", playbackError);
+      audio.addEventListener("timeupdate", () => {
+        if (pendingTime !== null || audio.readyState < 1) return;
+        current.time = audio.currentTime;
+        updateTime();
+        if (Date.now() - lastSave > 2000) { persist(); lastSave = Date.now(); }
+      });
+      audio.addEventListener("ended", () => {
+        playing = false;
+        if (current.id < 114) start(current.voice,current.id + 1,0);
+        else { current.time = 0; persist(); syncControls(); updateTime(); }
+      });
+      window.addEventListener("pagehide", persist);
+      window.addEventListener("resize", updateTime);
+
+      function favorite(k) {
+        const adding = !favorites.has(k);
+        if (adding) favorites.add(k); else favorites.delete(k);
+        save("favoris",[...favorites]);
+        const id = Number(k.split(":")[1]);
+        announce(`${surahs[id-1].name} ${adding ? "ajoutée aux" : "retirée des"} favoris.`);
+        if (page === "favorites") {
+          const wasDialog = dialog.open;
+          favoritePage(); syncControls();
+          if (!wasDialog) (main.querySelector("[data-fav]") || main.querySelector("h1")).focus({preventScroll:true});
+        }
+        $$(`[data-fav="${k}"]`).forEach(b => {
+          b.setAttribute("aria-pressed",String(adding));
+          b.setAttribute("aria-label",`${adding ? "Retirer" : "Ajouter"} ${surahs[id-1].name} ${adding ? "des" : "aux"} favoris`);
+        });
+      }
+      document.addEventListener("click", e => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.page) { navigate(b.dataset.page); return; }
+        if (b.hasAttribute("data-voice")) { chosenVoice = Number(b.dataset.voice); navigate("reciter"); return; }
+        if (b.dataset.listen) { listen(...b.dataset.listen.split(":").map(Number)); return; }
+        if (b.dataset.fav) { favorite(b.dataset.fav); return; }
+        if (b.dataset.filter) {
+          shortOnly = b.dataset.filter === "short";
+          $$("[data-filter]").forEach(f => f.setAttribute("aria-pressed",String(f === b)));
+          searchResults(); return;
+        }
+        switch (b.dataset.action) {
+          case "toggle": toggle(); break;
+          case "player": showPlayer(); break;
+          case "close": dialog.close(); break;
+          case "back10": seekTo(current.time - 10); break;
+          case "next10": seekTo(current.time + 10); break;
+          case "next": start(current.voice,current.id % 114 + 1,0); break;
+          case "prev": start(current.voice,(current.id + 112) % 114 + 1,0); break;
+          case "repeat": audio.loop = !audio.loop; b.setAttribute("aria-pressed",String(audio.loop)); break;
+        }
+      });
+      document.addEventListener("input", e => {
+        if (e.target.id === "query") { query = e.target.value; searchResults(); }
+        if (e.target.id === "seek") seekTo(Number(e.target.value));
+      });
+      document.addEventListener("change", e => {
+        if (e.target.id === "search-voice") { searchVoice = Number(e.target.value); searchResults(); }
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "/" && !dialog.open && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.matches("input,select,textarea")) {
+          e.preventDefault(); navigate("search");
+        }
+      });
+      dialog.addEventListener("click", e => {
+        if (e.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

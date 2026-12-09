@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="fr" data-theme="dark" data-direction="B">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Quran — Écoute · récitation</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <style>
+    /* Déclinaison des tokens sémantiques : direction B. */
+    :root[data-theme="dark"][data-direction="B"] {
+      --color-bg: #090a0b;
+      --color-surface: #141417;
+      --color-surface-2: #1c1c20;
+      --color-fg: #eaebeb;
+      --color-muted: #9a979a;
+      --color-accent: #d9b36c;
+      --color-danger: #e2675f;
+      --color-focus: var(--color-fg);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: var(--color-bg); color-scheme: dark; }
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-fg);
+      font: 400 var(--text-base)/var(--leading-normal) var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; color: inherit; }
+    button {
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    button:focus-visible, input:focus-visible, audio:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: var(--spacing-1);
+    }
+    button:active:not(:disabled) { opacity: .72; }
+    button:disabled { opacity: .45; cursor: wait; }
+    h1, h2, p { margin: 0; }
+    .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      display: block;
+      width: var(--spacing-6);
+      height: var(--spacing-6);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    .wrap {
+      width: min(100%, calc(var(--spacing-24) * 11));
+      margin-inline: auto;
+      padding-inline: var(--spacing-6);
+    }
+    .masthead { border-bottom: 1px solid var(--color-surface-2); }
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-6);
+      padding-block: var(--spacing-6);
+    }
+    .brand { display: flex; align-items: center; gap: var(--spacing-3); text-align: left; }
+    .brand-mark { width: var(--spacing-8); height: var(--spacing-8); }
+    .brand-name {
+      display: block;
+      font: 500 var(--text-2xl)/var(--leading-tight) var(--font-display);
+      letter-spacing: var(--tracking-tight);
+    }
+    .brand-caption {
+      display: block;
+      margin-top: var(--spacing-1);
+      font-size: var(--text-xs);
+      color: var(--color-muted);
+    }
+    .masthead-ar { font-size: var(--text-xl); color: var(--color-muted); }
+    main { padding-block: var(--spacing-8) calc(var(--spacing-24) + var(--spacing-8)); }
+    body.has-player main { padding-bottom: calc(var(--spacing-24) * 3); }
+    .kicker {
+      display: flex;
+      gap: var(--spacing-2);
+      align-items: center;
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+    }
+    .kicker .icon { width: var(--spacing-4); height: var(--spacing-4); }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--spacing-3);
+      align-items: center;
+      margin-top: var(--spacing-2);
+    }
+    h1 {
+      font: 500 var(--text-3xl)/var(--leading-tight) var(--font-display);
+      letter-spacing: var(--tracking-tight);
+    }
+    h1:focus { outline: none; }
+    .count {
+      vertical-align: top;
+      display: inline-block;
+      margin: var(--spacing-1) 0 0 var(--spacing-2);
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+      font-weight: 400;
+      line-height: var(--leading-normal);
+      letter-spacing: var(--tracking-normal);
+      font-variant-numeric: tabular-nums;
+    }
+    .intro {
+      margin-top: var(--spacing-3);
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+      max-width: 65ch;
+    }
+    .switcher {
+      display: flex;
+      flex: none;
+      padding: var(--spacing-1);
+      background: var(--color-surface);
+      border-radius: var(--radius-md);
+    }
+    .switcher button {
+      display: grid;
+      place-items: center;
+      width: var(--spacing-8);
+      height: var(--spacing-8);
+      border-radius: var(--radius-sm);
+      color: var(--color-muted);
+    }
+    .switcher .icon { width: var(--spacing-4); height: var(--spacing-4); }
+    .switcher button[aria-pressed="true"] {
+      color: var(--color-fg);
+      background: var(--color-border);
+    }
+
+    .catalogue {
+      margin-top: var(--spacing-6);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--color-border);
+    }
+    .voice {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-3);
+      padding: var(--spacing-6) var(--spacing-2);
+      border-bottom: 1px solid var(--color-surface-2);
+    }
+    .voice:focus-visible { outline-offset: calc(-1 * var(--spacing-1)); }
+    .portrait {
+      display: block;
+      flex: none;
+      width: min(80%, calc(var(--spacing-16) * 2));
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-2);
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+    .voice-copy { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1); }
+    .voice-name {
+      font-size: var(--text-base);
+      font-weight: 500;
+      line-height: var(--leading-snug);
+      letter-spacing: var(--tracking-tight);
+      text-wrap: balance;
+    }
+    .voice-ar { color: var(--color-muted); font-size: var(--text-sm); line-height: var(--leading-normal); }
+    .voice-arrow { display: none; color: var(--color-muted); }
+    .catalogue.list { grid-template-columns: 1fr; }
+    .list .voice {
+      flex-direction: row;
+      gap: var(--spacing-4);
+      padding: var(--spacing-3) 0;
+      text-align: left;
+    }
+    .list .portrait { width: var(--spacing-16); }
+    .list .voice-copy { align-items: start; }
+    .list .voice-arrow { display: block; margin-left: auto; width: var(--spacing-4); }
+
+    .dock {
+      position: fixed;
+      z-index: 5;
+      inset: auto 0 0;
+      border-top: 1px solid var(--color-border);
+      background: var(--color-bg);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .dock-inner {
+      max-width: calc(var(--spacing-24) * 5);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 0 auto;
+    }
+    .nav-item {
+      position: relative;
+      min-height: calc(var(--spacing-16) + var(--spacing-2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-1);
+      color: var(--color-muted);
+      font-size: var(--text-xs);
+      font-weight: 500;
+    }
+    .nav-item .icon { width: var(--text-xl); height: var(--text-xl); }
+    .nav-item[aria-current="page"] { color: var(--color-fg); }
+    .nav-item[aria-current="page"]::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      width: var(--spacing-6);
+      height: 2px;
+      background: var(--color-accent);
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      color: var(--color-muted);
+      font-size: var(--text-sm);
+      min-height: var(--spacing-8);
+      margin-bottom: var(--spacing-4);
+    }
+    .back .icon { width: var(--spacing-4); }
+    .reciter-head { display: flex; align-items: center; gap: var(--spacing-4); }
+    .reciter-head .portrait { width: var(--spacing-24); }
+    .reciter-head h1 { margin-top: var(--spacing-2); font-size: var(--text-2xl); }
+    .reciter-head .voice-ar { display: block; margin-top: var(--spacing-1); }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3);
+      margin-top: var(--spacing-6);
+      padding-inline: var(--spacing-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      color: var(--color-muted);
+    }
+    .search-box .icon { width: var(--text-lg); }
+    .search-box:focus-within { border-color: var(--color-muted); }
+    .search-box input {
+      min-width: 0;
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: none;
+      padding-block: var(--spacing-3);
+      color: var(--color-fg);
+      font-size: var(--text-base);
+    }
+    .search-box input::placeholder { color: var(--color-muted); }
+    .rows { margin-top: var(--spacing-6); border-top: 1px solid var(--color-border); }
+    .track { display: flex; align-items: center; border-bottom: 1px solid var(--color-surface-2); }
+    .track-play {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-4);
+      padding: var(--spacing-4) 0;
+      text-align: left;
+    }
+    .number { color: var(--color-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .track-title { font-size: var(--text-base); font-weight: 500; }
+    .track small { display: block; color: var(--color-muted); font-size: var(--text-xs); }
+    .track-ar { margin-left: auto; color: var(--color-muted); }
+    .action {
+      display: grid;
+      place-items: center;
+      width: var(--spacing-12);
+      height: var(--spacing-12);
+      border-radius: var(--radius-md);
+      flex: none;
+      color: var(--color-muted);
+    }
+    .action .icon { width: var(--text-lg); }
+    .action[aria-pressed="true"] .icon { fill: currentColor; color: var(--color-fg); }
+    .empty { padding-block: var(--spacing-12); }
+    .empty > .icon { color: var(--color-muted); margin-bottom: var(--spacing-4); }
+    .empty h2 { font-size: var(--text-lg); font-weight: 500; }
+    .empty p { max-width: 48ch; margin-top: var(--spacing-2); font-size: var(--text-sm); color: var(--color-muted); }
+    .text-button { display: inline-block; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: var(--spacing-1); margin-top: var(--spacing-4); }
+    .listen {
+      position: fixed;
+      z-index: 4;
+      bottom: calc(var(--spacing-16) + var(--spacing-2) + env(safe-area-inset-bottom) + 1px);
+      inset-inline: 0;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+    }
+    .listen-inner { padding-block: var(--spacing-3); }
+    .listen-info { display: flex; align-items: center; gap: var(--spacing-3); }
+    .listen-info .icon { color: var(--color-muted); }
+    .listen-info strong { font-size: var(--text-sm); font-weight: 500; }
+    .listen-info small { display: block; color: var(--color-muted); font-size: var(--text-xs); }
+    .listen-info .action { margin-left: auto; width: var(--spacing-8); height: var(--spacing-8); }
+    audio { display: block; width: 100%; height: var(--spacing-8); margin-top: var(--spacing-2); }
+    .status { color: var(--color-muted); font-size: var(--text-xs); }
+    .status:not(:empty) { margin-top: var(--spacing-2); }
+
+    @media (hover: hover) {
+      .voice:hover .portrait { transform: translateY(calc(-1 * var(--spacing-1))); }
+      .voice:hover .voice-name, .back:hover, .nav-item:hover { color: var(--color-fg); }
+      .voice:hover .voice-name { text-decoration: underline; text-underline-offset: var(--spacing-1); }
+      .action:hover, .switcher button:hover, .track:hover { background: var(--color-surface-2); }
+    }
+    @media (min-width: 44rem) {
+      .wrap { padding-inline: var(--spacing-8); }
+      main { padding-top: var(--spacing-12); }
+      .masthead-inner { padding-block: var(--spacing-6); }
+      .brand { gap: var(--spacing-4); }
+      .brand-caption { font-size: var(--text-sm); }
+      .masthead-ar { font-size: var(--text-2xl); }
+      h1 { font-size: var(--text-4xl); }
+      .intro { font-size: var(--text-base); }
+      .catalogue { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--spacing-8); }
+      .voice { padding: var(--spacing-8) var(--spacing-3); gap: var(--spacing-4); }
+      .portrait { width: min(82%, calc(var(--spacing-24) + var(--spacing-16))); }
+      .voice-name { font-size: var(--text-lg); }
+      .voice-ar { font-size: var(--text-base); }
+      .catalogue.list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--spacing-8); }
+      .nav-item { flex-direction: row; gap: var(--spacing-3); font-size: var(--text-sm); }
+      .listen-inner { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-6); }
+      .listen-info { flex: 1; }
+      audio { width: 45%; margin: 0; }
+      .status:not(:empty) { flex-basis: 100%; }
+    }
+    @media (max-width: 23rem) {
+      .wrap { padding-inline: var(--spacing-4); }
+      h1 { font-size: var(--text-2xl); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1H15v-7H9v7H4.5a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.4 4.9a5.1 5.1 0 0 0-7.2 0L12 6.2l-1.2-1.3a5.1 5.1 0 0 0-7.2 7.2L12 21l8.4-8.9a5.1 5.1 0 0 0 0-7.2Z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><rect x="14" y="14" width="6.5" height="6.5" rx="1"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><path d="M3 4h4v16H3zM10 4h3v16h-3zM16 5l3-1 4 15-3 1z"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
+      <pattern id="engraving" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(19)">
+        <path d="M0 0v3.4" stroke="var(--color-bg)" stroke-width=".75" opacity=".48"/>
+      </pattern>
+      <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+        <path d="m0 0 3.5 3.5L7 0M0 3.5 3.5 7 7 3.5" fill="none" stroke="var(--color-muted)" stroke-width="1.5"/>
+      </pattern>
+      <filter id="print-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <button class="brand" data-page="home" aria-label="Quran — Accueil">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6.5c5.8 0 10.5 2.4 15 7.1 4.5-4.7 9.2-7.1 15-7.1v17c-5.6.1-10.6 2.1-15 6C13.6 25.6 8.6 23.6 3 23.5z"/>
+          <path d="M18 13.6v15M7 11.8c3 .7 5.2 1.9 7.5 3.8m-7.5 1c3 .6 5.2 1.8 7.5 3.6M22 15.6c2.4-1.9 4.7-3.1 7.2-3.8M22 20.2c2.4-1.8 4.7-3 7.2-3.6"/>
+        </svg>
+        <span><span class="brand-name">Quran</span><span class="brand-caption">Écoute · récitation</span></span>
+      </button>
+      <span class="masthead-ar" lang="ar" dir="rtl">القرآن الكريم</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap"></main>
+
+  <section class="listen" id="listen" aria-label="Lecteur de récitation" hidden>
+    <div class="wrap listen-inner">
+      <div class="listen-info">
+        <svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>
+        <div><strong id="playing-name"></strong><small id="playing-voice"></small></div>
+        <button class="action" id="close-player" aria-label="Arrêter et fermer le lecteur">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <audio id="audio" controls preload="none" aria-label="Contrôles de lecture"></audio>
+      <p class="status" id="audio-status" role="status"></p>
+    </div>
+  </section>
+
+  <nav class="dock" aria-label="Navigation principale">
+    <div class="dock-inner">
+      <button class="nav-item" data-page="home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Accueil</button>
+      <button class="nav-item" data-page="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Recherche</button>
+      <button class="nav-item" data-page="favorites"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoris</button>
+    </div>
+  </nav>
+
+  <script>
+    const voices = [
+      ["Mishary Alafasy","مشاري العفاسي","server8.mp3quran.net/afs","scarf",0,1,0.97],
+      ["Abdur-Rahmaan As-Sudais","عبد الرحمن السديس","server11.mp3quran.net/sds","woven",1,1,1.08],
+      ["Mahmoud Khalil Al-Husary","محمود خليل الحصري","server13.mp3quran.net/husr","turban",0,0,1.05],
+      ["Mohamed Siddiq al-Minshawi","محمد صديق المنشاوي","server10.mp3quran.net/minsh","turban",1,0,0.92],
+      ["Maher Al Muaiqly","ماهر المعيقلي","server12.mp3quran.net/maher","plain",1,1,0.91],
+      ["Abdul Basit","عبد الباسط عبد الصمد","server7.mp3quran.net/basit","turban",0,0,0.95],
+      ["Ahmed Al Ajamy","أحمد العجمي","server10.mp3quran.net/ajm","woven",0,1,1.02],
+      ["Yasser Al-Dossari","ياسر الدوسري","server11.mp3quran.net/yasser","scarf",1,1,0.91]
+    ];
+
+    const latin = `Al-Fatiha|Al-Baqara|Al-Imran|An-Nisa|Al-Ma’ida|Al-An’am|Al-A’raf|Al-Anfal|At-Tawba|Yunus|Hud|Yusuf|Ar-Ra’d|Ibrahim|Al-Hijr|An-Nahl|Al-Isra|Al-Kahf|Maryam|Ta-Ha|Al-Anbiya|Al-Hajj|Al-Mu’minun|An-Nur|Al-Furqan|Ash-Shu’ara|An-Naml|Al-Qasas|Al-Ankabut|Ar-Rum|Luqman|As-Sajda|Al-Ahzab|Saba|Fatir|Ya-Sin|As-Saffat|Sad|Az-Zumar|Ghafir|Fussilat|Ash-Shura|Az-Zukhruf|Ad-Dukhan|Al-Jathiya|Al-Ahqaf|Muhammad|Al-Fath|Al-Hujurat|Qaf|Adh-Dhariyat|At-Tur|An-Najm|Al-Qamar|Ar-Rahman|Al-Waqi’a|Al-Hadid|Al-Mujadila|Al-Hashr|Al-Mumtahana|As-Saff|Al-Jumu’a|Al-Munafiqun|At-Taghabun|At-Talaq|At-Tahrim|Al-Mulk|Al-Qalam|Al-Haqqa|Al-Ma’arij|Nuh|Al-Jinn|Al-Muzzammil|Al-Muddaththir|Al-Qiyama|Al-Insan|Al-Mursalat|An-Naba|An-Nazi’at|Abasa|At-Takwir|Al-Infitar|Al-Mutaffifin|Al-Inshiqaq|Al-Buruj|At-Tariq|Al-A’la|Al-Ghashiya|Al-Fajr|Al-Balad|Ash-Shams|Al-Layl|Ad-Duha|Ash-Sharh|At-Tin|Al-Alaq|Al-Qadr|Al-Bayyina|Az-Zalzala|Al-Adiyat|Al-Qari’a|At-Takathur|Al-Asr|Al-Humaza|Al-Fil|Quraysh|Al-Ma’un|Al-Kawthar|Al-Kafirun|An-Nasr|Al-Masad|Al-Ikhlas|Al-Falaq|An-Nas`.split("|");
+    const arabic = `الفاتحة|البقرة|آل عمران|النساء|المائدة|الأنعام|الأعراف|الأنفال|التوبة|يونس|هود|يوسف|الرعد|إبراهيم|الحجر|النحل|الإسراء|الكهف|مريم|طه|الأنبياء|الحج|المؤمنون|النور|الفرقان|الشعراء|النمل|القصص|العنكبوت|الروم|لقمان|السجدة|الأحزاب|سبأ|فاطر|يس|الصافات|ص|الزمر|غافر|فصلت|الشورى|الزخرف|الدخان|الجاثية|الأحقاف|محمد|الفتح|الحجرات|ق|الذاريات|الطور|النجم|القمر|الرحمن|الواقعة|الحديد|المجادلة|الحشر|الممتحنة|الصف|الجمعة|المنافقون|التغابن|الطلاق|التحريم|الملك|القلم|الحاقة|المعارج|نوح|الجن|المزمل|المدثر|القيامة|الإنسان|المرسلات|النبأ|النازعات|عبس|التكوير|الانفطار|المطففين|الانشقاق|البروج|الطارق|الأعلى|الغاشية|الفجر|البلد|الشمس|الليل|الضحى|الشرح|التين|العلق|القدر|البينة|الزلزلة|العاديات|القارعة|التكاثر|العصر|الهمزة|الفيل|قريش|الماعون|الكوثر|الكافرون|النصر|المسد|الإخلاص|الفلق|الناس`.split("|");
+
+    const $ = s => document.querySelector(s);
+    const icon = (name, extra="") => `<svg class="icon ${extra}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    const color = k => `var(--color-${k})`;
+    const shape = (d,c,opacity=1) => `<path d="${d}" fill="${c.startsWith("url") ? c : color(c)}" opacity="${opacity}"/>`;
+    const line = (d,c,w=1,opacity=1) => `<path d="${d}" fill="none" stroke="${color(c)}" stroke-width="${w}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+    /* Portraits gravés, entièrement vectoriels : aucun appel d’image distant. */
+    function portrait(i) {
+      const [, , , hat, mirror, beard, width] = voices[i];
+      const cap = hat === "turban", checked = hat === "woven";
+      const long = i === 1 || i === 6;
+      const face = "M62 68Q63 44 87 39Q108 31 127 42Q144 51 143 72L141 85Q138 94 141 102L136 108Q138 120 129 132Q119 144 102 141Q82 137 73 121L65 104Q56 100 56 88Q54 77 62 78Z";
+      const cloth = "M36 169Q47 142 48 111Q47 78 56 53Q62 29 88 24Q115 17 136 32Q155 47 154 78Q153 109 165 137L186 176L161 185Q145 159 139 130Q151 142 146 114L141 74Q121 65 112 46Q99 65 79 67Q71 89 70 115L56 171Z";
+      const beardShape = `M66 95Q72 99 76 109Q83 117 92 119L103 112Q109 107 118 109L134 106L135 119Q132 ${long?151:139} 109 ${long?155:143}Q84 ${long?151:140} 73 123Q65 112 66 95Z`;
+      const robe = "M-10 218Q0 175 26 160L73 139L86 129L118 132L135 145Q165 151 181 168Q197 182 211 214Z";
+      let b = `<rect width="200" height="200" fill="${color("border")}"/>
+        <rect width="200" height="200" fill="${color("muted")}" opacity="${[.38,.21,.58,.26,.19,.42,.32,.24][i]}"/>`;
+      b += `<g transform="${mirror?"translate(200 0) scale(-1 1) ":""}rotate(${[-5,3,-5,7,-3,5,-4,4][i]} 100 108)">`;
+      b += shape(robe, cap?"surface":"muted");
+      b += shape("M-3 211Q7 178 32 165L76 148L54 176L40 208ZM135 147Q162 163 180 205L206 207L179 168Z","fg", cap?.11:.44);
+      b += shape("M34 204L56 166L72 153L58 187L54 207ZM134 152L151 193L160 205L147 165Z","bg",.35);
+      b += shape("M78 118L77 143L96 166L124 141L122 117Z","muted");
+      b += shape("M77 127L81 145L98 156L120 137L122 124Z","bg",.32);
+      b += shape("M71 137L88 153L97 160L124 138L129 145L103 170L100 206L87 207L90 169L65 147Z","fg",.92);
+      b += line("M99 169L95 205M72 145L89 162","muted",1.2);
+      b += `<g transform="translate(${100*(1-width)} 0) scale(${width} 1)">`;
+      b += shape(face,"muted") + shape(face,"fg",.43);
+      b += shape("M63 76Q63 47 91 41Q72 54 78 76L71 82L71 99L81 110L91 129L104 140Q78 137 69 112L63 102Z","surface",.45);
+      b += shape("M80 65Q88 44 115 43L130 51L135 66Q121 61 109 67L100 71Z","fg",.36);
+      b += shape("M81 84Q86 76 101 79L107 85L96 83Z","surface",.28);
+      b += shape("M83 91Q94 96 105 88Q100 102 82 102Z","fg",.41);
+      b += shape("M115 76L120 78L120 89L128 101L121 104L114 102L118 96Z","surface",.28);
+      b += shape("M121 83L124 91L131 100L126 102L122 97Z","fg",.57);
+      b += shape("M81 104Q94 105 103 93L102 106Q93 110 86 114Z","muted",.5);
+      b += shape("M59 82Q63 78 68 85L70 99Q65 105 61 94Z","muted");
+      b += line("M61 85Q66 83 66 91L63 94M114 100Q116 105 122 104Q126 101 130 101","surface",1.4,.8);
+      b += shape("M79 80Q88 72 101 76L105 80Q92 76 81 82Z","surface");
+      b += shape("M121 74Q129 69 137 72L139 76Q131 73 123 78Z","surface");
+      b += shape("M83 85Q92 79 102 83Q94 89 83 85ZM124 80Q131 76 137 79Q132 84 124 80Z","fg",.89);
+      b += line("M82 85Q92 78 103 83M123 81Q131 75 138 79","surface",1.65);
+      b += `<ellipse cx="94" cy="83.7" rx="2.7" ry="2.45" fill="${color("surface")}"/><ellipse cx="131.8" cy="79.4" rx="2.4" ry="2.25" fill="${color("surface")}"/>`;
+      b += line("M85 89Q93 91 100 86M126 84Q132 85 136 82","surface",.85,.64);
+      if (beard) {
+        b += shape(beardShape,"surface-2");
+        b += shape("M71 101Q74 122 93 135L105 142Q84 138 76 124Z","muted",.37);
+        b += shape("M103 117Q116 113 130 112L125 119L114 122Z","muted");
+        b += line("M107 117Q117 119 128 114","surface",1.6);
+        b += Array.from({length:25},(_,n)=>{
+          const x=76+(n*7)%54, y=124+(n*5)%12;
+          return line(`M${x} ${y}q1 3 0 5`,"muted",.7,.34);
+        }).join("");
+      } else {
+        b += shape("M101 112Q109 105 117 108L121 106Q128 104 133 106L130 110Q117 109 103 115Z","surface",i===5?.88:.7);
+        b += shape("M107 118Q118 115 130 113Q125 123 114 123Z","muted");
+        b += line(`M105 117Q119 ${i===5?121:117} 131 112`,"surface",1.3);
+        b += line("M109 125Q118 128 126 121M82 99Q83 106 91 110M133 94Q137 101 134 106","muted",1.2);
+        if(i===2) b += line("M80 64Q95 58 107 61M85 68Q96 64 106 66M81 93L90 95M126 88L133 85","surface",.8,.5);
+      }
+      b += shape("M64 64Q60 78 66 82L72 81L75 63L83 53Z","surface-2");
+      b += shape("M63 64Q61 81 67 104L78 121L84 127L77 114L72 92L77 71Z","url(#engraving)",.45);
+      if (cap) {
+        const shift = i===3?-4:0;
+        b += `<g transform="translate(0 ${shift})">`;
+        b += shape("M57 62L60 39Q62 27 75 24Q99 16 119 22Q129 24 132 37L138 52Z","surface-2");
+        b += shape("M64 39Q70 25 99 24Q85 28 82 42L64 48Z","muted",.32);
+        b += shape("M54 53Q89 36 137 41L140 55Q91 48 56 70Z","fg");
+        b += shape("M55 60Q92 42 139 47L140 53Q96 45 56 66Z","muted",.56);
+        b += line("M55 57Q93 38 138 44M57 65Q93 47 140 51","muted",1.1);
+        b += `</g>`;
+      } else {
+        b += shape(cloth,"fg");
+        if(checked) b += shape(cloth,"url(#weave)",.86);
+        b += shape("M49 134Q56 111 56 82Q61 52 79 41Q64 54 66 76L60 131L56 171L38 170Z","muted",.67);
+        b += shape("M137 48Q148 69 149 97L156 142L177 172L160 175Q142 143 141 111L139 75L120 51Z","muted",.77);
+        b += shape("M72 51Q94 27 126 33Q107 33 93 50L77 66L69 105L59 152L64 77Z","muted",.38);
+        b += line("M42 162Q58 130 56 93M63 115Q62 143 53 162M147 100Q150 143 166 163M78 60Q89 50 99 40","surface",1,.35);
+        if(hat!=="plain") {
+          b += shape("M56 59Q72 28 105 28Q130 25 144 44L145 52Q126 32 106 35Q75 35 56 67Z","surface");
+          b += line("M58 59Q77 30 106 31Q129 29 143 47","muted",1.1,.63);
+        }
+      }
+      b += `</g></g><rect width="200" height="200" filter="url(#print-grain)" opacity=".16" style="mix-blend-mode:soft-light"/>`;
+      return `<svg class="portrait" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
+    }
+
+    const portraits = voices.map((_,i)=>portrait(i));
+    const main = $("#main"), audio = $("#audio");
+    let page = "home", selected = 0, layout = "grid", query = "";
+    let favs = [];
+    try {
+      layout = localStorage.getItem("quran.layout")==="list" ? "list" : "grid";
+      const saved = JSON.parse(localStorage.getItem("quran.favorites") || "[]");
+      if(Array.isArray(saved)) favs = saved.filter(k=>typeof k==="string" && /^[0-7]:\d{1,3}$/.test(k) && +k.split(":")[1]>=1 && +k.split(":")[1]<=114);
+    } catch {}
+    const save = (key,val) => { try { localStorage.setItem(key,val); } catch {} };
+    const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g,"").replace(/[أإآ]/g,"ا").replace(/[\s'’\-]/g,"");
+    const kicker = `<p class="kicker">${icon("library")}Bibliothèque</p>`;
+    const findBox = `<label class="search-box">${icon("search")}<input id="query" type="search" autocomplete="off" aria-label="Rechercher une sourate par nom ou numéro" placeholder="Nom ou numéro de sourate"></label>`;
+
+    function home() {
+      main.innerHTML = `${kicker}
+        <div class="section-head">
+          <h1 tabindex="-1">Récitateurs<span class="count" aria-label="8 récitateurs">08</span></h1>
+          <div class="switcher" role="group" aria-label="Affichage des récitateurs">
+            <button data-layout="grid" aria-label="Vue en grille" title="Vue en grille" aria-pressed="${layout==="grid"}">${icon("grid")}</button>
+            <button data-layout="list" aria-label="Vue en liste" title="Vue en liste" aria-pressed="${layout==="list"}">${icon("list")}</button>
+          </div>
+        </div>
+        <p class="intro">Choisissez une voix pour écouter une sourate.</p>
+        <div class="catalogue ${layout}" aria-label="Les huit récitateurs">
+          ${voices.map(([name,ar],i)=>`<button class="voice" data-voice="${i}" aria-label="Choisir ${name}">
+            ${portraits[i]}<span class="voice-copy"><span class="voice-name">${name}</span><span class="voice-ar" dir="rtl" lang="ar">${ar}</span></span>${icon("right","voice-arrow")}
+          </button>`).join("")}
+        </div>`;
+    }
+    function row(r,n) {
+      const key = `${r}:${n}`, marked = favs.includes(key);
+      return `<div class="track">
+        <button class="track-play" data-play="${key}" aria-label="Écouter ${latin[n-1]}, ${voices[r][0]}">
+          <span class="number">${String(n).padStart(3,"0")}</span>
+          <span><span class="track-title">${latin[n-1]}</span>${page==="favorites"?`<small>${voices[r][0]}</small>`:""}</span>
+          <span class="track-ar" dir="rtl" lang="ar">${arabic[n-1]}</span>
+        </button>
+        <button class="action" data-fav="${key}" aria-label="${marked?"Retirer":"Ajouter"} ${latin[n-1]} ${marked?"des":"aux"} favoris" aria-pressed="${marked}">${icon("heart")}</button>
+      </div>`;
+    }
+    function renderRows() {
+      const container = $("#results");
+      if(!container) return;
+      if(page==="favorites") {
+        container.innerHTML = favs.length ? favs.map(k=>row(...k.split(":").map(Number))).join("") :
+          `<div class="empty">${icon("heart")}<h2>Aucun favori pour le moment</h2><p>Touchez le cœur à côté d’une sourate pour retrouver ici cette récitation.</p><button class="text-button" data-page="home">Voir les récitateurs</button></div>`;
+        return;
+      }
+      const q = norm(query);
+      const rows = latin.map((name,i)=>{
+        const match = !q || norm(name).includes(q) || norm(arabic[i]).includes(q) || (/^\d+$/.test(q) && Number(q)===i+1);
+        return match ? row(selected,i+1) : "";
+      }).join("");
+      container.innerHTML = rows || `<div class="empty">${icon("search")}<h2>Aucune sourate trouvée</h2><p>Essayez un autre nom, en français ou en arabe, ou un numéro de 1 à 114.</p></div>`;
+    }
+    function navigate(next,focus=true) {
+      page=next; query="";
+      document.querySelectorAll(".nav-item").forEach(el=>{
+        if(el.dataset.page===(page==="reciter"?"home":page)) el.setAttribute("aria-current","page");
+        else el.removeAttribute("aria-current");
+      });
+      if(page==="home") home();
+      if(page==="reciter") {
+        const v=voices[selected];
+        main.innerHTML=`<button class="back" data-page="home">${icon("back")}Récitateurs</button>
+          <div class="reciter-head">${portraits[selected]}<div><p class="kicker">114 sourates</p><h1 tabindex="-1">${v[0]}</h1><span class="voice-ar" lang="ar" dir="rtl">${v[1]}</span></div></div>
+          ${findBox}<div id="results" class="rows"></div>`;
+      }
+      if(page==="search") {
+        main.innerHTML=`${kicker}<div class="section-head"><h1 tabindex="-1">Recherche</h1></div><p class="intro">Récitation de ${voices[selected][0]}.</p>${findBox}<div id="results" class="rows"></div>`;
+      }
+      if(page==="favorites") {
+        main.innerHTML=`${kicker}<div class="section-head"><h1 tabindex="-1">Favoris<span class="count">${String(favs.length).padStart(2,"0")}</span></h1></div><div id="results" class="rows"></div>`;
+      }
+      renderRows();
+      document.title = `${page==="home"?"Récitateurs":page==="reciter"?voices[selected][0]:page==="search"?"Recherche":"Favoris"} — Quran`;
+      window.scrollTo(0,0);
+      if(focus) (page==="search"?$("#query"):main.querySelector("h1"))?.focus({preventScroll:true});
+    }
+    let playRequest = 0;
+    function play(r,n) {
+      const request = ++playRequest;
+      $("#listen").hidden=false;
+      document.body.classList.add("has-player");
+      $("#playing-name").textContent=latin[n-1];
+      $("#playing-voice").textContent=voices[r][0];
+      $("#audio-status").textContent="Chargement de la récitation…";
+      audio.src=`https://${voices[r][2]}/${String(n).padStart(3,"0")}.mp3`;
+      audio.play().catch(err=>{
+        if(request!==playRequest || err.name==="AbortError") return;
+        $("#audio-status").textContent=err.name==="NotAllowedError"?"Appuyez sur lecture pour commencer.":"Audio indisponible. Vérifiez votre connexion et réessayez.";
+      });
+    }
+    audio.addEventListener("playing",()=>$("#audio-status").textContent="");
+    audio.addEventListener("waiting",()=>$("#audio-status").textContent="Chargement de la récitation…");
+    audio.addEventListener("error",()=>{ if(!$("#listen").hidden) $("#audio-status").textContent="Récitation indisponible. Vérifiez votre connexion et réessayez."; });
+    $("#close-player").onclick=()=>{
+      ++playRequest; audio.pause(); $("#listen").hidden=true;
+      audio.removeAttribute("src"); audio.load(); document.body.classList.remove("has-player");
+    };
+    document.addEventListener("input",e=>{if(e.target.id==="query"){query=e.target.value;renderRows();}});
+    document.addEventListener("click",e=>{
+      const b=e.target.closest("button"); if(!b) return;
+      const d=b.dataset;
+      if(d.page) navigate(d.page);
+      else if(d.layout) {
+        layout=d.layout; save("quran.layout",layout); home();
+        main.querySelector(`[data-layout="${layout}"]`).focus({preventScroll:true});
+      } else if(d.voice!==undefined) {
+        selected=Number(d.voice); navigate("reciter");
+      } else if(d.play) play(...d.play.split(":").map(Number));
+      else if(d.fav) {
+        favs=favs.includes(d.fav)?favs.filter(k=>k!==d.fav):[...favs,d.fav];
+        save("quran.favorites",JSON.stringify(favs)); renderRows();
+        if(page==="favorites") main.querySelector(".count").textContent=String(favs.length).padStart(2,"0");
+        (main.querySelector(`[data-fav="${d.fav}"]`) || main.querySelector("[data-fav], .text-button"))?.focus({preventScroll:true});
+      }
+    });
+    navigate("home",false);
+  </script>
+</body>
+</html>

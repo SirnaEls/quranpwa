@@ -1,0 +1,17 @@
+{
+  "task": "Direction C v2 — Bleu nuit feutré, structure liste dense (PAS une grille d'avatars). Écran d'accueil d'une PWA d'écoute du Coran, pratiquant régulier qui veut lancer vite une sourate. Mobile 390px. STRUCTURE IMPOSÉE, inspirée d'Overcast / d'une liste de podcasts : UNE SEULE colonne, chaque ligne = une vignette carrée ou circulaire de 48px + nom du récitateur + une ligne de méta factuelle (ex: style Murattal/Mujawwad, nombre de sourates disponibles hors ligne), séparateur fin entre les lignes, PAS de grille 2 colonnes, PAS de gros portraits. Les 8 récitateurs : Mishary Alafasy, Abdur-Rahmaan As-Sudais, Mahmoud Khalil Al-Husary, Mohamed Siddiq al-Minshawi, Maher Al Muaiqly, Abdul Basit, Ahmed Al Ajamy, Yasser Al-Dossari. Nav basse 3 onglets (Accueil, Recherche, Favoris). Palette stricte : fond #070716, surface #11112a, surface-2 #191937, texte #f1f0f7, texte secondaire #9b98ab, accent ambre chaud #d4a24e (un seul usage), danger #e2675f non utilisé ici. Typo : titres Literata, corps Manrope, Amiri pour l'arabe, chiffres en tabular-nums (pas de police mono séparée). Rayons intermédiaires 12-20px, ombres très discrètes. INTERDICTION ABSOLUE : aucun portrait stylisé en SVG avec barbe/turban/keffieh ou marqueur ethnique/religieux — vignette neutre grise avec initiales si pas de vraie photo.",
+  "createdAt": "2026-12-08T23:31:11.590Z",
+  "models": {
+    "gpt": "gpt-6.2-astra",
+    "gemini": "gemini-4-neon"
+  },
+  "status": {
+    "gpt": "done",
+    "gemini": "done"
+  },
+  "images": 6,
+  "notes": {
+    "gemini": "- **Structure mono-colonne dense façon Overcast** : les 8 récitateurs s'affichent sans grille ni cartes superflues, avec une vignette neutre carrée de `48px` (`radius: 12px`) à initiales en `Literata`, une seule ligne de méta factuelle (style et volume hors ligne en `tabular-nums`) et des séparateurs alignés optiquement sur le texte.\n- **Un seul accent ambre chaud (`#d4a24e`)** : réservé exclusivement au bouton Lecture/Pause du mini-lecteur ; tout le reste (navigation basse 3 onglets, barre de progression fine, états actifs) reste dans les bleus nuit feutrés et les neutres clairs (`#f1f0f7` / `#9b98ab`).\n- **Typographie hiérarchisée** : `Literata` pour le titre d'écran et les initiales, `Manrope` avec chiffres tabulaires pour la liste et le minutage, et `Amiri` (RTL) pour le nom arabe de la sourate dans le mini-lecteur.\n- **Interaction immédiate** : toucher un récitateur bascule sa sourate dans le mini-lecteur et lance le décompte, permettant au pratiquant de reprendre en un geste ou changer de voix sans friction.",
+    "gpt": "La colonne unique garde les huit voix dans un ordre stable, avec des monogrammes gris de 48 px pour repères.  \nL’ambre est réservé au bouton de reprise ; les noms arabes et français restent au premier plan.  \nÀ 390 px, les noms arabes secondaires s’effacent de la liste pour laisser toute la largeur aux noms des récitateurs."
+  }
+}

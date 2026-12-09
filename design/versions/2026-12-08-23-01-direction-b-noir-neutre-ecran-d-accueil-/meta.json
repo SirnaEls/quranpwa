@@ -1,0 +1,27 @@
+{
+  "task": "Direction B — Noir neutre. Écran d'accueil (grille de récitateurs) d'une PWA d'écoute du Coran, pour un pratiquant régulier qui ouvre l'app pour lancer vite une sourate. Mobile, 390px de large. Contenu réel : en-tête avec le nom de l'app 'Quran' et le sous-titre 'Écoute · récitation', une grille de 8 récitateurs avec photo et nom (Mishary Alafasy, Abdur-Rahmaan As-Sudais, Mahmoud Khalil Al-Husary, Mohamed Siddiq al-Minshawi, Maher Al Muaiqly, Abdul Basit, Ahmed Al Ajamy, Yasser Al-Dossari), navigation basse à 3 onglets (Accueil, Recherche, Favoris). DIRECTION DE DESIGN À APPLIQUER STRICTEMENT : fond #090a0b (noir vraiment neutre, aucune teinte violette ni verte), surface #141417, surface-2 #1c1c20, texte #eaebeb, texte secondaire #9a979a, accent ambre très désaturé #d9b36c utilisé une seule fois et avec parcimonie (jamais en fond plein), rouge d'alerte #e2675f non utilisé ici. Typographie : une seule famille sans-serif précise et nette type Geist pour titres et corps, noms de récitateurs en arabe en police Amiri si besoin. Rayons serrés 8 à 14px, aucune ombre décorative, esthétique proche d'outils comme Linear ou Raycast : précision, densité faible, aucune icône dans un badge coloré, aucun dégradé.",
+  "createdAt": "2026-12-08T23:01:45.788Z",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "gpt": "gpt-6.2-astra",
+    "gemini": "gemini-4-neon",
+    "fusion": "claude-opus-5-5 (juge)"
+  },
+  "status": {
+    "claude": "done",
+    "gpt": "done",
+    "gemini": "error",
+    "fusion": "running"
+  },
+  "images": 6,
+  "errors": {
+    "gemini": "Gemini : quota atteint (You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-). Vérifie : https://aistudio.google.com/usage"
+  },
+  "errorKinds": {
+    "gemini": "quota"
+  },
+  "notes": {
+    "claude": "- Les couleurs de la Direction B sont déclarées comme surcharge de thème (`data-theme=\"noir\"`) des variables existantes. Les composants n'utilisent que des `var(--…)`. Le bloc est à reporter dans `tokens.json`, avec `--font-arabic` (Amiri).\n- L'ambre n'apparaît qu'une fois : le remplissage de la barre de progression de « Reprendre ». Cette ligne de reprise sert le pratiquant régulier, car il relance sa dernière écoute en un geste. L'onglet actif et le focus restent en blanc.\n- La grille compte 2 colonnes, alignées à gauche, sans cartes ni cadres. L'avatar circulaire laisse un emplacement pour la photo. Le nom en Geist est suivi du nom arabe en Amiri gris, qui distingue les récitateurs sans ajouter de décor.\n- La profondeur vient uniquement des paliers de fond (bg → surface → surface-2) : aucune ombre, aucun dégradé. Les minutages et le compteur sont en Geist Mono à chiffres tabulaires, pour la touche de précision « Raycast ».",
+    "gpt": "À 390 px, deux colonnes laissent les noms lisibles ; récitateur puis sourate suffisent pour lancer l’écoute.  \nL’ambre est réservé au trait de l’onglet actif. Les portraits sont des illustrations SVG monochromes, et non des photographies, pour respecter l’absence d’images externes.  \nLa recherche couvre les 114 sourates, les favoris sont conservés localement et la lecture audio nécessite une connexion."
+  }
+}

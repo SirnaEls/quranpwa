@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="noir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0b">
+<title>Quran — Écoute · récitation</title>
+<link rel="stylesheet" href="/tokens.css">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap");
+
+/* ------------------------------------------------------------------
+   Direction B — Noir neutre.
+   Surcharge de thème, à reporter dans design/tokens.json ($themes.noir).
+   Les composants ci-dessous ne consomment que des var(--…).
+   ------------------------------------------------------------------ */
+[data-theme="noir"] {
+  --color-bg: #090a0b;
+  --color-surface: #141417;
+  --color-surface-2: #1c1c20;
+  --color-fg: #eaebeb;
+  --color-muted: #9a979a;
+  --color-border: #26262b;
+  --color-accent: #d9b36c;
+  --color-accent-fg: #090a0b;
+  --color-danger: #e2675f;
+  --color-focus: var(--color-fg); /* l'accent reste réservé à un seul usage */
+  --font-arabic: "Amiri", "Geeza Pro", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.app {
+  max-width: 390px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--spacing-12) var(--spacing-4) calc(var(--spacing-24) + env(safe-area-inset-bottom));
+}
+
+/* En-tête */
+.head { padding: 0 var(--spacing-2); margin-bottom: var(--spacing-8); }
+.head h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+.head p {
+  margin: var(--spacing-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Reprendre — seul emploi de l'accent : le remplissage de progression */
+.resume {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  width: 100%;
+  padding: var(--spacing-4);
+  margin-bottom: var(--spacing-8);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.resume:hover { background: var(--color-surface-2); }
+.resume:active { transform: scale(0.99); }
+.resume__body { flex: 1; min-width: 0; }
+.resume__label {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+.resume__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-1);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+}
+.resume__title .ar { font-family: var(--font-arabic); font-size: var(--text-lg); font-weight: 400; color: var(--color-muted); }
+.resume__meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-1);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.resume__meta .time { font-family: var(--font-mono); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.progress {
+  height: 2px;
+  margin-top: var(--spacing-3);
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress span { display: block; height: 100%; width: 45%; background: var(--color-accent); }
+.play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+/* Section */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+}
+.section-head h2 { margin: 0; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.section-head .count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+/* Grille de récitateurs */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2);
+}
+.reciter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: var(--spacing-3) var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+.reciter:hover { background: var(--color-surface); }
+.reciter:active { background: var(--color-surface-2); }
+.avatar {
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--spacing-3);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+.avatar svg { display: block; width: 100%; height: 100%; color: var(--color-border); }
+.reciter__name {
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+.reciter__ar {
+  display: block;
+  margin-top: var(--spacing-1);
+  font-family: var(--font-arabic);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  color: var(--color-muted);
+  unicode-bidi: isolate;
+}
+
+/* Navigation basse */
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar ul {
+  list-style: none;
+  max-width: 390px;
+  margin: 0 auto;
+  padding: var(--spacing-2) var(--spacing-4);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  width: 100%;
+  padding: var(--spacing-2) 0;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  border-radius: var(--radius-md);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.tab:hover { color: var(--color-fg); }
+.tab[aria-current="page"] { color: var(--color-fg); font-weight: 500; }
+.tab svg { width: 22px; height: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .resume:active { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Emplacement photo : remplacé par le portrait du récitateur en production -->
+  <symbol id="portrait" viewBox="0 0 64 64">
+    <circle cx="32" cy="25" r="11" fill="currentColor"/>
+    <path d="M10 64c2-13 11-21 22-21s20 8 22 21z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<main class="app">
+  <header class="head">
+    <h1>Quran</h1>
+    <p>Écoute · récitation</p>
+  </header>
+
+  <button class="resume" type="button" aria-label="Reprendre Al-Kahf par Mishary Alafasy, 18 min 42 sur 41 min 06">
+    <div class="resume__body">
+      <div class="resume__label">Reprendre</div>
+      <div class="resume__title">
+        <span>18 · Al-Kahf</span>
+        <span class="ar" lang="ar" dir="rtl">الكهف</span>
+      </div>
+      <div class="resume__meta">
+        <span>Mishary Alafasy</span>
+        <span class="time">18:42 / 41:06</span>
+      </div>
+      <div class="progress" aria-hidden="true"><span></span></div>
+    </div>
+    <span class="play" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.8v10.4c0 .5.6.8 1 .5l8.1-5.2c.4-.3.4-.8 0-1.1L4 1.3c-.4-.3-1 0-1 .5z"/></svg>
+    </span>
+  </button>
+
+  <section aria-labelledby="reciters-title">
+    <div class="section-head">
+      <h2 id="reciters-title">Récitateurs</h2>
+      <span class="count">08</span>
+    </div>
+
+    <ul class="grid">
+      <li><button class="reciter" type="button">
+        <span class="avatar"><svg><use href="#portrait"/></svg></span>
+        <span class="reciter__name">Mishary Alafasy</span>
+        <span class="reciter__ar" lang="ar" dir="rtl">مشاري العفاسي</span>
+      </button></li>
+      <li><button class="reciter" type="button">
+        <span class="avatar"><svg><use href="#portrait"/></svg></span>
+        <span class="reciter__name">Abdur-Rahmaan As-Sudais</span>
+        <span class="reciter__ar" lang="ar" dir="rtl">عبد الرحمن السديس</span>
+      </button></li>
+      <li><button class="reciter" type="button">
+        <span class="avatar"><svg><use href="#portrait"/></svg></span>
+        <span class="reciter__name">Mahmoud Khalil Al-Husary</span>
+        <span class="reciter__ar" lang="ar" dir="rtl">محمود خليل الحصري</span>
+      </button></li>
+      <li><button class="reciter" type="button">
+        <span class="avatar"><svg><use href="#portrait"/></svg></span>
+        <span class="reciter__name">Mohamed Siddiq al-Minshawi</span>
+        <span class="reciter__ar" lang="ar" dir="rtl">محمد صديق المنشاوي</span>
+      </button></li>
+      <li><button class="reciter" type="button">
+        <span class="avatar"><svg><use href="#portrait"/></svg></span>
+        <span class="reciter__name">Maher Al Muaiqly</span>
+        <span class="reciter__ar" lang="ar" dir="rtl">ماهر المعيقلي</span>
+      </button></li>
+      <li><button class="reciter" type="button">
+        <span class="avatar"><svg><use href="#portrait"/></svg></span>
+        <span class="reciter__name">Abdul Basit</span>
+        <span class="reciter__ar" lang="ar" dir="rtl">عبد الباسط عبد الصمد</span>
+      </button></li>
+      <li><button class="reciter" type="button">
+        <span class="avatar"><svg><use href="#portrait"/></svg></span>
+        <span class="reciter__name">Ahmed Al Ajamy</span>
+        <span class="reciter__ar" lang="ar" dir="rtl">أحمد العجمي</span>
+      </button></li>
+      <li><button class="reciter" type="button">
+        <span class="avatar"><svg><use href="#portrait"/></svg></span>
+        <span class="reciter__name">Yasser Al-Dossari</span>
+        <span class="reciter__ar" lang="ar" dir="rtl">ياسر الدوسري</span>
+      </button></li>
+    </ul>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Navigation principale">
+  <ul>
+    <li><button class="tab" type="button" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
+      Accueil
+    </button></li>
+    <li><button class="tab" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      Recherche
+    </button></li>
+    <li><button class="tab" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.6-7.5 10-7.5 10z"/></svg>
+      Favoris
+    </button></li>
+  </ul>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "task": "Direction C — Bleu nuit feutré. Écran d'accueil (grille de récitateurs) d'une PWA d'écoute du Coran, pour un pratiquant régulier qui ouvre l'app pour lancer vite une sourate. Mobile, 390px de large. Contenu réel : en-tête avec le nom de l'app 'Quran' et le sous-titre 'Écoute · récitation', une grille de 8 récitateurs avec photo et nom (Mishary Alafasy, Abdur-Rahmaan As-Sudais, Mahmoud Khalil Al-Husary, Mohamed Siddiq al-Minshawi, Maher Al Muaiqly, Abdul Basit, Ahmed Al Ajamy, Yasser Al-Dossari), navigation basse à 3 onglets (Accueil, Recherche, Favoris). DIRECTION DE DESIGN À APPLIQUER STRICTEMENT : fond #070716 (bleu nuit profond, jamais noir pur ni violet ni vert), surface #11112a, surface-2 #191937, texte #f1f0f7, texte secondaire #9b98ab, accent ambre doux et chaud #d4a24e utilisé une seule fois et avec parcimonie (jamais en fond plein, pas de halo), rouge d'alerte #e2675f non utilisé ici. Typographie : titres en serif Literata, corps en sans-serif Manrope, noms de récitateurs en arabe en police Amiri si besoin. Rayons intermédiaires 12 à 20px, ombres très discrètes (pas de glow coloré), ambiance de veillée nocturne et recueillie, aucun dégradé décoratif, aucune icône dans un badge coloré.",
+  "createdAt": "2026-12-08T23:11:17.881Z",
+  "models": {
+    "claude": "claude-opus-5-5",
+    "gpt": "gpt-6.2-astra",
+    "gemini": "gemini-4-neon",
+    "fusion": "claude-opus-5-5 (juge)"
+  },
+  "status": {
+    "claude": "done",
+    "gpt": "done",
+    "gemini": "done",
+    "fusion": "error"
+  },
+  "images": 6,
+  "notes": {
+    "claude": "- **Tokens** : la Direction C est déclarée comme une surcharge des variables existantes (`[data-direction=\"nuit\"]`), à reporter dans `tokens.json`. J'ai ajouté `--font-arabic` et `--radius-xl`, et dérivé la bordure par `color-mix` plutôt que d'introduire un nouvel hex.\n- **Accent ambre unique** : il n'apparaît que sur la barre de progression du bloc « Reprendre », l'endroit où le son revient en un geste. Le bouton lecture, l'onglet actif et le focus restent dans les neutres.\n- **Grille** : avatars circulaires sans cadre, alignés à gauche plutôt que centrés. Le nom latin en Manrope est doublé du nom arabe en Amiri, pour un repère respectueux et sans ornement. Le pictogramme de téléchargement signale discrètement les récitateurs disponibles hors ligne.\n- **Profondeur** : elle vient uniquement des trois paliers bleu nuit (bg, surface, surface-2), sans ombre ni dégradé. La typographie suit trois niveaux : Literata pour les titres, Manrope pour les labels et le corps, chiffres tabulaires pour le minutage.",
+    "gemini": "- **Atmosphère nocturne feutrée** : les tokens sont surchargés sur la palette bleu nuit (`#070716`, `#11112a`, `#191937`) sans aucun dégradé décoratif ni halo, avec un grain mat quasi imperceptible dans les portraits pour éviter un rendu plat.\n- **Accent unique et retenu** : l'ambre `#d4a24e` n'apparaît qu'une seule fois, sur l'onglet actif `Accueil` (trait d'icône et libellé, sans fond plein), garantissant un contraste supérieur à 7,9:1.\n- **Hiérarchie éditoriale** : titre en `Literata` graisse régulière, noms de récitateurs en `Manrope` accompagnés de leur graphie arabe en `Amiri` (`dir=\"rtl\"`), le tout structuré dans des cartes aux rayons concentriques (`20px` / `12px`).\n- **Portraits sobres hors cliché** : chaque récitateur dispose d'une silhouette photographique monochrome en clair-obscur (ghutra/igal ou imamah azharie) dessinée exclusivement avec les variables de tokens, loin des codes Spotify ou du kitsch orientaliste.",
+    "gpt": "Le bleu nuit structure la page ; l’ambre signale uniquement l’onglet actif. Literata distingue les titres des noms de récitateurs en Manrope.  \nÀ 390 px, la grille conserve deux colonnes et la navigation reste accessible en bas de l’écran. Deux gestes suffisent pour lancer une sourate.  \nFaute de photographies fournies, les huit visuels sont des portraits interprétés en gravure SVG, intégrés au fichier plutôt que chargés à distance."
+  },
+  "errors": {
+    "fusion": "Claude : quota ou crédit épuisé. Vérifie la facturation : https://console.anthropic.com/settings/billing"
+  }
+}
