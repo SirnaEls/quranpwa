@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quran — parcours complet</title>
+<link rel="stylesheet" href="/tokens.css">
+<style>
+  :root { --scene-arabic: clamp(160px, 48vw, 240px); }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--color-bg); color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: var(--color-bg); color: var(--color-fg);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  img { display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  .app { max-width: 480px; margin-inline: auto; position: relative; min-height: 100vh; }
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise-in { from { transform: translateY(110%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .screen { display: none; padding-bottom: 32px; }
+  .screen.active { display: block; animation: screen-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  .header { display: flex; align-items: center; justify-content: space-between; height: 52px; padding-inline: 12px; }
+  .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--color-muted); border-radius: 50%; }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .header-actions { display: flex; gap: 4px; }
+
+  /* ───── Pupitre (partagé Accueil / Récitateur) ───── */
+  .eyebrow { margin: 0 0 10px; padding: 0 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+  .pupitre { margin: 0 16px 24px; padding: 16px; background: var(--color-surface); border-radius: var(--radius-lg); }
+  .pup-reciter { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .pup-reciter img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; filter: saturate(0.85); }
+  .pup-reciter span { font-size: 15px; color: var(--color-muted); }
+  .pup-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pup-title h2 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .pup-title .ar { margin: 0; font-family: var(--font-arabic); font-size: var(--text-arabic-display); font-weight: 700; line-height: 1; }
+  .pup-meta { margin: 6px 0 20px; font-size: 13px; color: var(--color-muted); }
+  .pup-scrub { position: relative; height: 2px; background: var(--color-surface-2); border-radius: 2px; margin-bottom: 20px; }
+  .pup-scrub-fill { position: absolute; inset: 0 auto 0 0; width: 52%; background: var(--color-fg); border-radius: 2px; }
+  .pup-signet { position: absolute; top: 8px; left: 52%; transform: translateX(-50%); font-size: 13px; color: var(--color-muted); }
+  .pup-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  .pup-seek { font-size: 13px; color: var(--color-muted); }
+  .pup-play { position: relative; width: 64px; height: 64px; border-radius: 50%; background: var(--color-fg); color: var(--color-bg); }
+  .pup-play svg { width: 24px; height: 24px; }
+
+  /* ───── Recherche / filtre ───── */
+  .search-entry { display: flex; align-items: center; gap: 10px; width: calc(100% - 32px); margin: 0 16px 24px; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-muted); padding: 13px 14px; border-radius: var(--radius); font-size: 14px; }
+  .search-entry svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .filter { display: flex; align-items: center; gap: 8px; margin: 20px 16px 16px; }
+  .filter-field { position: relative; flex: 1; min-width: 0; }
+  .filter-field svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--color-muted); }
+  .filter-field input { width: 100%; min-height: 44px; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-fg); padding: 13px 14px 13px 42px; border-radius: var(--radius); font-size: 14px; }
+  .seg { flex-shrink: 0; display: flex; height: 50px; padding: 3px; border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .seg button { padding: 0 10px; font-size: 13px; color: var(--color-muted); border-radius: calc(var(--radius) - 3px); white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--color-surface-2); color: var(--color-fg); }
+
+  /* ───── Index des récitateurs (Accueil) ───── */
+  .section-head { display: flex; align-items: center; justify-content: space-between; margin: 0 20px 4px; }
+  .section-head span:first-child { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+  .section-head span:last-child { font-size: 12px; color: var(--color-muted); }
+  .index { list-style: none; margin: 0; padding: 0 16px; }
+  .index li { opacity: 0; animation: fade-in 260ms ease both; }
+  .row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 4px; border-bottom: 1px solid var(--color-border); text-align: left; }
+  .index li:last-child .row { border-bottom: none; }
+  .row-photo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; filter: saturate(0.85); flex-shrink: 0; }
+  .row-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .row-name { font-size: 17px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-sub { font-size: 13px; color: var(--color-muted); }
+  .row-chevron { width: 16px; height: 16px; color: var(--color-muted); flex-shrink: 0; }
+
+  /* ───── Frontispice (Récitateur) ───── */
+  .front { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 8px 20px 20px; }
+  .front img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; filter: saturate(0.85); }
+  .front h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .front p { margin: 4px 0 0; font-size: 13px; color: var(--color-muted); }
+
+  /* ───── Sommaire des sourates ───── */
+  .surah-list { list-style: none; margin: 0; padding: 0 16px; }
+  .surah-item { --p: 0; position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto 44px; grid-template-areas: "num name ar fav" ".   info info fav"; column-gap: 12px; align-items: center; padding: 12px 0; }
+  .surah-item::before { content: ''; position: absolute; left: 40px; right: 0; bottom: 0; height: 1px; background: var(--color-border); }
+  .surah-item:last-child::before { display: none; }
+  .surah-num { grid-area: num; text-align: right; font-size: 13px; color: var(--color-muted); }
+  .surah-item.active .surah-num { color: var(--color-fg); }
+  .surah-name { grid-area: name; margin: 0; font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .surah-ar { grid-area: ar; font-family: var(--font-arabic); font-size: 18px; color: var(--color-fg); direction: rtl; }
+  .surah-info { grid-area: info; font-size: 13px; color: var(--color-muted); }
+  .surah-progress { display: none; position: absolute; left: 40px; right: 0; bottom: 0; height: 2px; background: var(--color-fg); transform-origin: left center; transform: scaleX(var(--p)); }
+  .surah-item.active .surah-progress { display: block; }
+  .fav { grid-area: fav; width: 44px; height: 44px; display: grid; place-items: center; color: var(--color-muted); }
+  .fav svg { width: 20px; height: 20px; }
+  .fav path { fill: none; stroke: currentColor; }
+  .fav.on path { fill: var(--color-fg); stroke: var(--color-fg); }
+  .colophon { margin: 24px 20px 0; font-size: 13px; color: var(--color-muted); }
+
+  /* ───── Lecteur plein écran ───── */
+  #screen-player { position: fixed; inset: 0; z-index: 20; background: var(--color-bg); display: none; }
+  #screen-player.active { display: flex; flex-direction: column; animation: screen-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .chrome { animation: fade-in 180ms ease 520ms both; transition: opacity 600ms var(--ease-out); }
+  .stage.dim .chrome { opacity: 0.08; }
+  .stage.dim .scene-ar { opacity: 1; }
+  .stage.dim .progress { opacity: 0.3; }
+  .stage.dim .btn-play { opacity: 0.4; }
+  .stage.awake .chrome, .stage.awake .progress, .stage.awake .btn-play { transition-duration: 150ms; }
+  .scene { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 13vh 24px 0; text-align: center; gap: 20px; }
+  .scene-lat { margin: 0; font-size: var(--text-2xl); font-weight: 500; color: var(--color-muted); letter-spacing: var(--tracking-tight); animation: fade-in 220ms ease both; }
+  .scene-ar-mask { overflow: hidden; line-height: 1; }
+  .scene-ar { display: block; margin: 0; font-family: var(--font-arabic); font-size: var(--scene-arabic); font-weight: 700; line-height: 1; color: var(--color-fg); animation: rise-in 550ms cubic-bezier(0.3, 0.005, 0.02, 1) 80ms both; }
+  .scene-meta { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); animation: fade-in 180ms ease 400ms both; }
+  .scene-reciter { display: flex; align-items: center; gap: 8px; margin-top: 10px; animation: fade-in 180ms ease 400ms both; }
+  .scene-reciter img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; filter: saturate(0.85); }
+  .scene-reciter span { font-size: 13px; color: var(--color-muted); }
+  .progress-wrap { flex: none; padding: 0 28px 28px; }
+  .progress { position: relative; height: 1px; background: var(--color-fg); opacity: 0.12; border-radius: 1px; }
+  .progress-fill { position: absolute; top: 0; left: 0; height: 100%; width: 52%; background: var(--color-fg); opacity: 0.55; border-radius: 1px; }
+  .progress-times { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; color: var(--color-muted); }
+  .controls { flex: none; display: flex; align-items: center; justify-content: center; gap: 32px; padding-bottom: 48px; }
+  .btn-sec { width: 44px; height: 44px; display: grid; place-items: center; color: var(--color-muted); }
+  .btn-sec svg { width: 22px; height: 22px; }
+  .btn-sec.seek { position: relative; }
+  .btn-sec.seek span { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 600; }
+  .btn-play { position: relative; width: 72px; height: 72px; border-radius: 50%; background: var(--color-fg); color: var(--color-bg); flex: none; }
+  .btn-play svg { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px; transform: translate(-50%, -50%) scale(0.8); opacity: 0; transition: opacity 120ms var(--ease-out), transform 200ms var(--ease-spring); }
+  .btn-play[data-state="pause"] .icon-pause { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .btn-play[data-state="play"] .icon-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene-lat, .scene-ar, .scene-meta, .scene-reciter, .chrome, .screen, #screen-player, .index li { animation-duration: 10ms !important; }
+    .scene-ar { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══════════ Accueil ═══════════ -->
+  <section class="screen active" id="screen-home">
+    <h1 class="sr-only">Accueil</h1>
+    <p class="eyebrow">Reprendre</p>
+    <div class="pupitre">
+      <div class="pup-reciter">
+        <img src="https://raw.githubusercontent.com/SirnaEls/quranpwa/main/assets/reciters/alafasy.jpg" alt="" />
+        <span>Mishary Alafasy</span>
+      </div>
+      <div class="pup-title">
+        <h2>Al-Kahf</h2>
+        <p class="ar" lang="ar" dir="rtl">الكهف</p>
+      </div>
+      <p class="pup-meta">Sourate 18 · 110 versets</p>
+      <div class="pup-scrub"><div class="pup-scrub-fill"></div><span class="pup-signet">12:40</span></div>
+      <div class="pup-controls">
+        <button class="pup-seek">−10 s</button>
+        <button class="pup-play" data-state="pause">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 4 L11 4 L11 20 L7 20 Z M14 4 L18 4 L18 20 L14 20 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <button class="search-entry">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round"/></svg>
+      <span>Rechercher une sourate</span>
+    </button>
+
+    <div class="section-head"><span>Récitateurs</span><span>8</span></div>
+    <ul class="index" id="reciter-index"></ul>
+  </section>
+
+  <!-- ═══════════ Écran récitateur ═══════════ -->
+  <section class="screen" id="screen-reciter">
+    <header class="header">
+      <button class="icon-btn" data-nav="home" aria-label="Retour à l'accueil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 4 7 12 15 20"/></svg>
+      </button>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Lecture aléatoire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6 H7 L17 18 H21 M17 6 H21 V10 M21 6 L14 13 M3 18 H7 L10 14"/></svg></button>
+        <button class="icon-btn" aria-label="Partager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8.2 10.8 L15.8 6.2 M8.2 13.2 L15.8 17.8"/></svg></button>
+      </div>
+    </header>
+
+    <div class="front">
+      <img id="rec-photo" src="https://raw.githubusercontent.com/SirnaEls/quranpwa/main/assets/reciters/alafasy.jpg" alt="" />
+      <div>
+        <h1 id="rec-name">Mishary Alafasy</h1>
+        <p id="rec-meta" class="tnum">Koweït · 114 sourates hors ligne</p>
+      </div>
+    </div>
+
+    <p class="eyebrow">Reprendre</p>
+    <div class="pupitre">
+      <div class="pup-reciter"><img src="https://raw.githubusercontent.com/SirnaEls/quranpwa/main/assets/reciters/alafasy.jpg" alt="" /><span>Mishary Alafasy</span></div>
+      <div class="pup-title"><h2>Al-Kahf</h2><p class="ar" lang="ar" dir="rtl">الكهف</p></div>
+      <p class="pup-meta">Sourate 18 · 110 versets</p>
+      <div class="pup-scrub"><div class="pup-scrub-fill"></div><span class="pup-signet">12:40</span></div>
+      <div class="pup-controls">
+        <button class="pup-seek">−10 s</button>
+        <button class="pup-play" data-state="pause">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 4 L11 4 L11 20 L7 20 Z M14 4 L18 4 L18 20 L14 20 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="filter">
+      <div class="filter-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round"/></svg>
+        <input type="search" placeholder="Sourate ou n°" />
+      </div>
+      <div class="seg"><button aria-pressed="true">Toutes <span class="tnum">(114)</span></button><button aria-pressed="false">Favoris <span class="tnum">(2)</span></button></div>
+    </div>
+
+    <ul class="surah-list" id="surah-list"></ul>
+    <p class="colophon tnum">Fin du sommaire · 114 sourates, 6 236 versets.</p>
+  </section>
+
+  <!-- ═══════════ Lecteur plein écran ═══════════ -->
+  <section class="screen" id="screen-player">
+    <div class="stage" id="stage">
+      <header class="header chrome">
+        <button class="icon-btn" data-nav="reciter" aria-label="Réduire le lecteur">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Mode répétition">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2 L21 6 L17 10 M21 6 H9 a4 4 0 0 0 -4 4 v1 M7 22 L3 18 L7 14 M3 18 H15 a4 4 0 0 0 4 -4 v-1"/></svg>
+        </button>
+      </header>
+      <main class="scene">
+        <h2 class="scene-lat">Al-Kahf</h2>
+        <div class="scene-ar-mask"><p class="scene-ar" lang="ar" dir="rtl">الكهف</p></div>
+        <p class="scene-meta">Sourate 18 · Mecquoise</p>
+        <div class="scene-reciter"><img src="https://raw.githubusercontent.com/SirnaEls/quranpwa/main/assets/reciters/alafasy.jpg" alt="" /><span>Mishary Alafasy</span></div>
+      </main>
+      <div class="progress-wrap chrome">
+        <div class="progress"><div class="progress-fill"></div></div>
+        <div class="progress-times"><span>12:40</span><span>24:18</span></div>
+      </div>
+      <div class="controls chrome">
+        <button class="btn-sec" aria-label="Sourate précédente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 5 L8 12 L18 19 Z M6 5 L6 19" fill-rule="evenodd"/></svg></button>
+        <button class="btn-sec seek" aria-label="Reculer 10 secondes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V2 L7 6 L12 10 V7 a6 6 0 1 1 -6 6"/></svg><span>10</span></button>
+        <button class="btn-play" id="btn-play" data-state="pause" aria-label="Lecture / pause">
+          <svg class="icon-play" viewBox="0 0 24 24"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24"><path d="M7 4 L11 4 L11 20 L7 20 Z M14 4 L18 4 L18 20 L14 20 Z" fill="currentColor"/></svg>
+        </button>
+        <button class="btn-sec seek" aria-label="Avancer 10 secondes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V2 L17 6 L12 10 V7 a6 6 0 1 0 6 6"/></svg><span>10</span></button>
+        <button class="btn-sec" aria-label="Sourate suivante"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5 L16 12 L6 19 Z M18 5 L18 19" fill-rule="evenodd"/></svg></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const RECITERS = [
+    { name: 'Mishary Alafasy', photo: 'alafasy.jpg', country: 'Koweït', sub: 'Al-Kahf · en cours' },
+    { name: 'Abdur-Rahmaan As-Sudais', photo: 'sudais.jpg', country: 'Arabie saoudite', sub: '114 sourates' },
+    { name: 'Mahmoud Khalil Al-Husary', photo: 'husary.jpg', country: 'Égypte', sub: '114 sourates' },
+    { name: 'Mohamed Siddiq al-Minshawi', photo: 'minshawi.jpg', country: 'Égypte', sub: '114 sourates' },
+    { name: 'Maher Al Muaiqly', photo: 'maher.jpg', country: 'Arabie saoudite', sub: '114 sourates' },
+    { name: 'Abdul Basit', photo: 'basit.jpg', country: 'Égypte', sub: '114 sourates' },
+    { name: 'Ahmed Al Ajamy', photo: 'ajamy.jpg', country: 'Arabie saoudite', sub: '114 sourates' },
+    { name: 'Yasser Al-Dossari', photo: 'yasser.jpg', country: 'Arabie saoudite', sub: '114 sourates' },
+  ];
+  const RAW = 'https://raw.githubusercontent.com/SirnaEls/quranpwa/main/assets/reciters/';
+  const SURAHS = [
+    { n: 1, lat: 'Al-Fatiha', ar: 'الفاتحة', v: 7, t: 'Mecquoise' },
+    { n: 2, lat: 'Al-Baqara', ar: 'البقرة', v: 286, t: 'Médinoise' },
+    { n: 3, lat: "Ali 'Imran", ar: 'آل عمران', v: 200, t: 'Médinoise' },
+    { n: 4, lat: 'An-Nisa', ar: 'النساء', v: 176, t: 'Médinoise' },
+    { n: 17, lat: 'Al-Isra', ar: 'الإسراء', v: 111, t: 'Mecquoise' },
+    { n: 18, lat: 'Al-Kahf', ar: 'الكهف', v: 110, t: 'Mecquoise', active: true, p: 0.52 },
+    { n: 19, lat: 'Maryam', ar: 'مريم', v: 98, t: 'Mecquoise' },
+    { n: 20, lat: 'Ta-Ha', ar: 'طه', v: 135, t: 'Mecquoise' },
+  ];
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C12 20 4 15 4 9.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 20 9.5 C20 15 12 20 12 20 Z" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  document.getElementById('reciter-index').innerHTML = RECITERS.map((r, i) => `
+    <li style="animation-delay:${i * 45}ms">
+      <button class="row" data-nav="reciter" data-reciter="${i}">
+        <img class="row-photo" src="${RAW}${r.photo}" alt="" loading="lazy" />
+        <span class="row-meta"><span class="row-name">${r.name}</span><span class="row-sub">${r.sub}</span></span>
+        <span class="row-chevron">${CHEV}</span>
+      </button>
+    </li>`).join('');
+
+  document.getElementById('surah-list').innerHTML = SURAHS.map(s => `
+    <li class="surah-item${s.active ? ' active' : ''}" style="--p:${s.p || 0}">
+      <span class="surah-num tnum">${s.n}</span>
+      <p class="surah-name">${s.lat}</p>
+      <span class="surah-ar" lang="ar" dir="rtl">${s.ar}</span>
+      <span class="surah-info">${s.v} versets · ${s.t}</span>
+      <button class="fav${s.n === 18 || s.n === 2 ? ' on' : ''}" aria-label="Favori">${HEART}</button>
+      <span class="surah-progress" aria-hidden="true"></span>
+    </li>`).join('');
+
+  function setReciter(i) {
+    const r = RECITERS[i];
+    document.getElementById('rec-photo').src = RAW + r.photo;
+    document.getElementById('rec-name').textContent = r.name;
+    document.getElementById('rec-meta').textContent = `${r.country} · 114 sourates hors ligne`;
+  }
+  setReciter(0);
+
+  document.addEventListener('click', (e) => {
+    const row = e.target.closest('[data-reciter]');
+    if (row) setReciter(+row.dataset.reciter);
+    const navBtn = e.target.closest('[data-nav]');
+    if (navBtn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + navBtn.dataset.nav).classList.add('active');
+      return;
+    }
+    const surahRow = e.target.closest('.surah-item');
+    if (surahRow && !e.target.closest('.fav')) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-player').classList.add('active');
+    }
+  });
+
+  // ── Moment signature : le chrome du lecteur se retire après inactivité ──
+  const stage = document.getElementById('stage');
+  let idle;
+  function wake() {
+    clearTimeout(idle);
+    stage.classList.remove('dim'); stage.classList.add('awake');
+    idle = setTimeout(() => { stage.classList.remove('awake'); stage.classList.add('dim'); }, 4000);
+  }
+  document.getElementById('screen-player').addEventListener('pointerdown', wake);
+
+  document.getElementById('btn-play').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const b = e.currentTarget;
+    b.dataset.state = b.dataset.state === 'pause' ? 'play' : 'pause';
+  });
+})();
+</script>
+</body>
+</html>

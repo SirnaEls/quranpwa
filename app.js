@@ -27,6 +27,11 @@
   const playerNumber = $('player-number');
   const playerName = $('player-name');
   const playerNameAr = $('player-name-ar');
+  const sceneLat = $('scene-lat');
+  const sceneAr = $('scene-ar');
+  const sceneMeta = $('scene-meta');
+  const sceneReciterPhoto = $('scene-reciter-photo');
+  const sceneReciterName = $('scene-reciter-name');
   const progress = $('progress');
   const progressFill = $('progress-fill');
   const progressThumb = $('progress-thumb');
@@ -480,6 +485,18 @@
     navigator.mediaSession.setActionHandler('nexttrack', playNext);
   }
 
+  // Fills the full-screen scene (monumental arabic name) alongside the
+  // mini-bar's own compact fields — both read the same surah/reciter.
+  function renderScene(surah) {
+    const r = getReciter(state.reciter);
+    sceneLat.textContent = surah.name;
+    sceneAr.textContent = surah.nameAr;
+    sceneMeta.textContent = `Sourate ${surah.number} · ${surah.type === 'Meccan' ? 'Mecquoise' : 'Médinoise'}`;
+    sceneReciterPhoto.src = r.photo;
+    sceneReciterPhoto.alt = r.name;
+    sceneReciterName.textContent = r.name;
+  }
+
   async function playSurah(surah, opts = {}) {
     if (!surah) return;
     const changingSurah = state.current?.number !== surah.number;
@@ -494,6 +511,7 @@
     playerNumber.textContent = surah.number;
     playerName.textContent = surah.name;
     playerNameAr.textContent = surah.nameAr;
+    renderScene(surah);
     reRenderActiveList();
     if (state.screen === 'home') renderHome();
     if (state.screen === 'reciter') renderPupitre();
@@ -568,12 +586,32 @@
     }
   }
 
+  // Moment signature: a few seconds after the full player opens, with no
+  // touch, the chrome fades to near-nothing — only the surah's arabic name
+  // and a faint progress line stay lit. Any tap brings it all back.
+  let idleTimer = null;
+  function wakeChrome() {
+    clearTimeout(idleTimer);
+    player.classList.remove('dim');
+    player.classList.add('awake');
+    idleTimer = setTimeout(() => {
+      player.classList.remove('awake');
+      player.classList.add('dim');
+    }, 4000);
+  }
+  function stopIdleWatch() {
+    clearTimeout(idleTimer);
+    player.classList.remove('dim', 'awake');
+  }
+
   function expandPlayer() {
     if (!player.hidden) player.classList.add('expanded');
+    wakeChrome();
   }
 
   function collapsePlayer() {
     player.classList.remove('expanded');
+    stopIdleWatch();
     syncNavActive();
   }
 
@@ -733,6 +771,9 @@
     if (e.target.closest('#btn-close') || e.target.closest('.play-btn')) return;
     setScreen('player');
   });
+  player.addEventListener('pointerdown', () => {
+    if (player.classList.contains('expanded')) wakeChrome();
+  });
 
   btnPlay.addEventListener('click', togglePlay);
   btnRepeat.addEventListener('click', cycleRepeat);
@@ -788,6 +829,7 @@
           playerNumber.textContent = s.number;
           playerName.textContent = s.name;
           playerNameAr.textContent = s.nameAr;
+          renderScene(s);
           audio.src = audioUrl(s.number);
           audio.currentTime = saved.currentTime || 0;
           setPlayingIcon('play');

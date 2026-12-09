@@ -852,7 +852,7 @@ body {
    mini ↔ full switch reads as one continuous motion, not a hard cut. */
 .progress,
 .time-row,
-.extras {
+.player-scene {
   overflow: hidden;
   transition: opacity 220ms var(--ease-out), max-height 320ms var(--ease-drawer),
     margin 320ms var(--ease-drawer);
@@ -860,7 +860,7 @@ body {
 
 .player:not(.expanded) .progress,
 .player:not(.expanded) .time-row,
-.player:not(.expanded) .extras {
+.player:not(.expanded) .player-scene {
   opacity: 0;
   max-height: 0;
   margin: 0;
@@ -868,6 +868,7 @@ body {
 }
 
 .player:not(.expanded) #player-expand-toggle,
+.player:not(.expanded) #btn-repeat,
 .player:not(.expanded) .controls .icon-btn {
   opacity: 0;
   width: 0;
@@ -899,39 +900,145 @@ body {
 
 .player.expanded #btn-close {
   opacity: 0;
+  width: 0;
+  margin: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
-.player.expanded .player-number {
-  width: 72px;
-  height: 72px;
-  font-size: 22px;
-  border-radius: 16px;
-}
-
-.player.expanded .player-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 22px;
-  white-space: normal;
-}
-
-.player.expanded .player-name-ar {
-  font-size: 22px;
+/* En plein écran, l'identité du récitateur/sourate vit dans .player-scene,
+   pas dans la barre .player-info du mini-lecteur. */
+.player.expanded .player-info {
+  display: none;
 }
 
 .player.expanded .controls {
   margin-top: 16px;
+  gap: 32px;
+  justify-content: center;
 }
 
 .player.expanded .play-btn {
-  width: 66px;
-  height: 66px;
+  width: 72px;
+  height: 72px;
 }
 
 .player.expanded .icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.player.expanded .controls .icon-btn {
+  color: var(--muted);
+}
+
+/* ───── Scène du lecteur : seul le mot arabe compte ───── */
+@keyframes rise-in {
+  from { transform: translateY(110%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.player-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 8px 4px 4px;
+}
+
+.scene-lat {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+.scene-ar-mask {
+  overflow: hidden;
+  line-height: 1;
+}
+
+.scene-ar {
+  display: block;
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(120px, 34vw, 200px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+
+.player.expanded .scene-ar {
+  animation: rise-in 550ms cubic-bezier(0.3, 0.005, 0.02, 1) 80ms both;
+}
+
+.scene-meta {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-reciter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.scene-reciter img {
   width: 24px;
   height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  filter: saturate(0.85);
+}
+
+.scene-reciter span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ───── Moment signature : le chrome se retire pendant l'écoute ─────
+   cf. design/concept.md — "le lecteur qui s'éteint pour qu'on écoute". */
+.player.expanded .player-top,
+.player.expanded .time-row,
+.player.expanded .controls .icon-btn:not(.play-btn) {
+  transition: opacity 600ms var(--ease-out);
+}
+
+.player.expanded.dim .player-top,
+.player.expanded.dim .time-row,
+.player.expanded.dim .controls .icon-btn:not(.play-btn) {
+  opacity: 0.08;
+}
+
+.player.expanded.dim .progress {
+  /* la piste part déjà d'une opacité propre de 0.12 (cf. .progress) :
+     en veille, elle descend encore, elle ne remonte jamais. */
+  opacity: 0.04;
+}
+
+.player.expanded.dim .play-btn {
+  opacity: 0.4;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.player.expanded.awake .player-top,
+.player.expanded.awake .time-row,
+.player.expanded.awake .controls .icon-btn,
+.player.expanded.awake .progress {
+  transition-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player.expanded .scene-ar { animation-duration: 10ms; transform: none; }
 }
 
 @keyframes slideUp {
@@ -1051,16 +1158,17 @@ body {
 /* Progress */
 .progress {
   position: relative;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 2px;
+  height: 1px;
+  background: var(--text);
+  opacity: 0.12;
+  border-radius: 1px;
   cursor: pointer;
   margin-top: 4px;
-  transition: height 0.15s;
+  transition: height 0.15s, opacity 600ms var(--ease-out);
 }
 
 .progress:hover, .progress:focus {
-  height: 6px;
+  height: 3px;
   outline: none;
 }
 
@@ -1070,8 +1178,9 @@ body {
   left: 0;
   height: 100%;
   width: 0%;
-  background: var(--accent);
-  border-radius: 2px;
+  background: var(--text);
+  opacity: 0.55;
+  border-radius: 1px;
   transition: width 0.1s linear;
 }
 
@@ -1079,14 +1188,13 @@ body {
   position: absolute;
   top: 50%;
   left: 0%;
-  width: 12px;
-  height: 12px;
-  background: var(--accent);
+  width: 10px;
+  height: 10px;
+  background: var(--text);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   opacity: 0;
   transition: opacity 0.15s;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
 }
 
 .progress:hover .progress-thumb,

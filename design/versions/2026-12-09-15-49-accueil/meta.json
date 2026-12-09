@@ -1,0 +1,108 @@
+{
+  "task": "Parcours complet : accueil (pupitre de reprise + recherche + index de 8 récitateurs), écran récitateur (frontispice + pupitre + recherche/favoris + sommaire des sourates), lecteur plein écran (Al-Kahf, Mishary Alafasy, 12:40/24:18) — navigables entre eux. Mobile 390px.",
+  "screen": "Accueil",
+  "createdAt": "2026-12-09T15:49:48.796Z",
+  "mode": "craft",
+  "order": [
+    "claude-1"
+  ],
+  "labels": {
+    "claude-1": "claude",
+    "v2": "v2"
+  },
+  "models": {
+    "claude-1": "claude (atelier)",
+    "v2": "claude (itération)"
+  },
+  "status": {
+    "claude-1": "done",
+    "v2": "done"
+  },
+  "readings": {
+    "claude-1": {
+      "famille": "premium-sombre",
+      "these": "Le lecteur n'est pas un tableau de bord : c'est l'instant où l'app s'efface pour qu'on écoute une voix. Le nom de la sourate en arabe devient l'unique objet de la scène ; tout le reste — contrôles compris — se retire dès qu'on ne le touche plus.",
+      "structure": {
+        "archetype": "Scène unique sur noir : un mot arabe monumental au centre, un trait de progression presque invisible, une rangée de contrôles fins qui s'effacent d'eux-mêmes",
+        "de_haut_en_bas": [
+          "Barre haute (44px) : chevron de réduction à gauche (collapse), mode répétition à droite (icône fine + badge) — chrome, s'efface avec le reste.",
+          "Scène centrale, pleine hauteur restante, contenu centré verticalement : nom latin 'Al-Kahf' (28px, system, 500, muted) au-dessus ; en dessous, الكهف en Amiri 700, ~200px sur mobile 390px (clamp jusqu'à 240px sur plus large), blanc cassé #ECEAE6, révélé par montée depuis un masque overflow:hidden ; sous l'arabe, méta 'Sourate 18 · Mecquoise' (13px muted) ; sous la méta, nom + photo micro du récitateur (24px cercle + 13px texte) en petit, discret — identifie sans concurrencer.",
+          "Trait de progression : 1px pleine largeur (pas 2px comme le pupitre — encore plus discret ici), posé ~120px sous le bloc central, fill en fg à faible opacité (0.55) sur piste à 0.12 ; temps écoulé/restant en 11px tabular-nums muted à chaque extrémité, visibles seulement quand le chrome est éveillé.",
+          "Rangée de contrôles, 96px du bas : précédent / -10s / lecture-pause (seul élément plein, 72px, fg sur bg) / +10s / suivant — les quatre contrôles secondaires en simple trait fin, aucun fond, grand espacement (32px) ; seul le bouton de lecture a une matière (disque plein)."
+        ],
+        "point_focal": "الكهف au centre, seul mot de grande taille de tout l'écran — l'œil n'a nulle part ailleurs où aller."
+      },
+      "palette": {
+        "--color-bg": "#0E0F10 (token existant, inchangé)",
+        "--color-fg": "#ECEAE6 (texte, trait de progression, bouton lecture)",
+        "--color-muted": "#8E8C88 (chrome, méta, contrôles secondaires)",
+        "--color-accent-usage": "aucun — la seule 'lumière' est le disque de lecture en fg, pas une teinte distincte"
+      },
+      "typo": {
+        "latin": "pile système (-apple-system, SF Pro Text) — déjà la voix du projet, pas de nouvelle police",
+        "arabe": "Amiri 700 — déjà réservée aux noms de sourates, poussée ici à une échelle jamais utilisée ailleurs (200px+) pour porter tout le moment signature",
+        "echelle": "28px (nom latin) / 200px clamp (arabe) / 13px (méta, récitateur) / 11px tabular-nums (temps)"
+      },
+      "matiere": "Aucune texture ajoutée — la matière est l'obscurité elle-même et le contraste entre le blanc cassé de l'arabe et le noir presque pur du fond. Aucun dégradé, aucun grain.",
+      "mouvement": [
+        "Entrée de l'écran : nom latin en fondu 400ms, puis arabe révélé par montée depuis un masque (overflow:hidden, transform 1200ms cubic-bezier(0.3, 0.005, 0.02, 1) + opacity 2000ms ease) — mesure reprise d'ECM Records — puis méta et récitateur en fondu 300ms, puis contrôles en fondu 300ms : chorégraphie en cascade, contenu avant chrome.",
+        "Moment signature : après 4s sans toucher l'écran pendant la lecture, tout le chrome (barre haute, méta, récitateur, contrôles secondaires, temps) passe à opacity 0.08 en 600ms ease ; l'arabe reste à pleine opacité, le trait de progression descend à opacity 0.3 mais continue d'avancer ; le bouton de lecture reste visible mais atténué (0.4). Un tap n'importe où restaure tout en 150ms ease-out et relance le minuteur d'inactivité.",
+        "Transition lecture/pause : morph de tracé SVG (triangle ↔ deux barres), 200ms cubic-bezier(0.34, 1.4, 0.5, 1) — cohérent avec le pupitre déjà en place.",
+        "prefers-reduced-motion : la montée du masque devient un simple fondu de 200ms ; le retrait du chrome reste (c'est fonctionnel, pas décoratif) mais sans easing élaboré, juste opacity linéaire 200ms."
+      ],
+      "signature": "الكهف seul, immense, sur un noir qui se referme progressivement sur lui à mesure qu'on écoute — l'interface qui ferme les yeux.",
+      "moment_signature": "Quelques secondes après avoir lancé la lecture, sans qu'on touche plus l'écran : tout ce qui n'est pas le mot arabe et le fil du temps s'efface presque entièrement. Ce n'est pas une mise en veille neutre, c'est le geste de fermer les yeux pour écouter, rendu à l'écran. Un tap ramène tout instantanément.",
+      "emprunts": [
+        {
+          "source": "ECM Records — révélation lente des titres",
+          "mesure": "transform 1200ms cubic-bezier(0.3, 0.005, 0.02, 1) puis opacity 2000ms ease, titre monté depuis un masque overflow:hidden",
+          "transpose": "appliqué tel quel à l'apparition de الكهف à l'ouverture du lecteur"
+        },
+        {
+          "source": "Endel — un seul cercle de lecture au centre du noir",
+          "mesure": "fond quasi noir, unique élément plein blanc ~56px, reste au trait gris",
+          "transpose": "repris à 72px pour le bouton lecture, seul élément à matière pleine de tout l'écran ; contrôles secondaires en trait seul"
+        },
+        {
+          "source": "Are.na — fond noir neutre, texte gris clair, aucun accent",
+          "mesure": "trois niveaux de gris suffisent à toute la hiérarchie, une seule surface claire pour l'action principale",
+          "transpose": "chrome et contrôles secondaires en muted uniquement ; aucune teinte d'accent sur cet écran, juste fg/muted/bg"
+        },
+        {
+          "source": "Kristyan Sarkis — calligraphie arabe monumentale sur noir pur",
+          "mesure": "mot arabe seul, ~500px sur viewport 900px (environ 55% de la hauteur), blanc sur #020202, aucune ornementation de fond",
+          "transpose": "ratio repris pour الكهف sur l'écran du lecteur (clamp jusqu'à 240px), sans aucun cadre ni motif autour, contrairement au cartouche de Tarteel déjà jugé trop décoratif pour cet usage"
+        }
+      ],
+      "loin_de_la_version_a_battre": "Pas de disque qui tourne, pas de fausse onde sonore, pas de barre de progression épaisse colorée, pas de bouton favori qui 'pop'. Le seul événement visuel de tout l'écran est le retrait du chrome — pas un ajout, un retrait."
+    }
+  },
+  "sources": {
+    "claude-1": "app-v1.html"
+  },
+  "captures": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "iterations": [
+    {
+      "n": 2,
+      "file": "v2.html",
+      "from": "claude-1.html",
+      "feedback": "Correction : le bouton lecture du pupitre affichait les icônes play ET pause superposées (positionnement absolu + bascule d'opacité oubliés, présents sur le lecteur mais pas sur le pupitre). Correction : le minuteur d'inactivité du lecteur ne démarrait jamais (jamais appelé à l'entrée sur l'écran, seulement sur tap). Vérifié en direct dans Chrome : parcours Accueil → Récitateur → Lecteur, moment signature (retrait du chrome après inactivité) et restauration au tap, tout fonctionne.",
+      "at": "2026-12-09T15:51:50.432Z",
+      "by": "claude",
+      "root": "claude-1"
+    }
+  ],
+  "feedback": {
+    "v2.html": {
+      "rating": "adopted",
+      "comment": "Confirmé : parcours complet adopté. Accueil/Récitateur déjà conformes à l'existant ; implémentation réelle portée sur l'écran Lecteur (nouveau).",
+      "at": "2026-12-09T16:00:00.000Z"
+    }
+  },
+  "adopted": "v2.html"
+}

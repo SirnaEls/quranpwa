@@ -174,9 +174,28 @@
           <div class="player-name-ar" id="player-name-ar" lang="ar" dir="rtl">—</div>
         </div>
       </div>
+      <button class="icon-btn repeat-btn" id="btn-repeat" data-mode="off" aria-label="Mode répétition" title="Répéter (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 2 L21 6 L17 10 M21 6 H9 a4 4 0 0 0 -4 4 v1 M7 22 L3 18 L7 14 M3 18 H15 a4 4 0 0 0 4 -4 v-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="repeat-badge" id="repeat-badge"></span>
+      </button>
       <button class="icon-btn" id="btn-close" aria-label="Fermer le lecteur">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
       </button>
+    </div>
+
+    <!-- Scène du lecteur plein écran : visible uniquement en mode étendu.
+         Le nom arabe de la sourate est le seul objet de l'écran — cf.
+         design/concept.md ("le lecteur qui s'éteint pour qu'on écoute"). -->
+    <div class="player-scene">
+      <h2 class="scene-lat" id="scene-lat">—</h2>
+      <div class="scene-ar-mask"><p class="scene-ar" id="scene-ar" lang="ar" dir="rtl">—</p></div>
+      <p class="scene-meta" id="scene-meta"></p>
+      <div class="scene-reciter">
+        <img id="scene-reciter-photo" src="" alt="" />
+        <span id="scene-reciter-name"></span>
+      </div>
     </div>
 
     <div class="progress" id="progress" role="slider" aria-label="Position de lecture" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -205,15 +224,6 @@
       </button>
       <button class="icon-btn" id="btn-next" aria-label="Sourate suivante">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5 L16 12 L6 19 Z M18 5 L18 19" fill="currentColor"/></svg>
-      </button>
-    </div>
-
-    <div class="extras">
-      <button class="icon-btn repeat-btn" id="btn-repeat" data-mode="off" aria-label="Mode répétition" title="Répéter (R)">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M17 2 L21 6 L17 10 M21 6 H9 a4 4 0 0 0 -4 4 v1 M7 22 L3 18 L7 14 M3 18 H15 a4 4 0 0 0 4 -4 v-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="repeat-badge" id="repeat-badge"></span>
       </button>
     </div>
   </footer>
