@@ -36,16 +36,26 @@ Cinq bandeaux différents pour "photo/titre + liste de pistes à durée variable
 
 ## Lecteur plein écran
 
-Quatre traitements de la progression longue durée :
+Quatre traitements de la progression longue durée, côté concurrents :
 
 1. **Photo + titre + barre fine, rien d'autre** (Minimal Music Player `mxfa9tn3ri2y`) : portrait circulaire ~260px, scrubber 2px sans poignée au repos, 5 icônes simples en bas.
 2. **Fond sombre + barre sous le titre, pas de carte** (Music player app dark `mxfa9zzx3m3q`) : la piste en cours se distingue uniquement par une fine barre de progression sous son titre.
 3. **Cadre ornemental localisé au titre, jamais au fond** (Tarteel `mxfd1rc5gcc0`) : le seul exemple direct-concurrent de calligraphie digne — cartouche fin doré/bordeaux autour du nom de sourate uniquement, écran sinon épuré. Référence clé pour "comment faire un clin d'œil arabe sans tomber dans le kitsch".
 4. **Transcription synchronisée** (Apple Podcasts `mxfd6dfzrac1`) : piste bonus — afficher le texte (verset arabe en cours) pendant la lecture, comme des paroles synchronisées.
 
-**Mouvement** : transition play/pause par morph de tracé SVG plutôt que crossfade (`mxfd9jetwxp0`), 180-220ms ease-out avec léger overshoot.
+**Hors catégorie, pour le moment signature** (cf. `concept.md` — "le lecteur qui s'éteint pour qu'on écoute") :
+- **Un seul cercle de lecture au centre du noir** (Endel, `mxg9l3n...` via banque `endel-io`) : fond quasi noir, un seul bouton plein blanc ~56px, tout le reste au trait gris — "on sait immédiatement quoi toucher".
+- **Un seul objet porté au centre** (Stripe Press) : le sujet (ici : le nom de la sourate + le portrait) seul au centre, ~88% de la largeur, aucune carte ni ombre autour — le vide fait la présentation.
+- **Révélation lente des titres** (ECM Records) : le titre monte depuis un masque (`overflow:hidden`), `transform 1200ms cubic-bezier(0.3, 0.005, 0.02, 1)` puis `opacity 2000ms ease` — mesure exacte à reprendre pour l'entrée du nom de sourate.
+- **Révélation par rideau clip-path** (Stripe Press) : `clip-path inset(50%) → inset(0)`, `380ms cubic-bezier(0.22, 1, 0.36, 1)` — pour l'apparition du cartouche arabe.
+- **Calligraphie arabe monumentale sur noir pur** (portfolio Kristyan Sarkis, domaine) : un mot arabe seul, ~500px de haut, blanc sur `#020202`, aucune ornementation de fond — directement transposable au nom de la sourate en arabe pendant le moment signature.
+- **Montée lente et paysage qui dérive** (Oak) : `rise-in 1000-1200ms ease` sur le texte, dérive de fond `36000ms ease-in-out` en boucle — vocabulaire pour une respiration de fond très lente, si on en garde une.
+- **Fond noir neutre, texte gris clair, aucun accent** (Are.na, principe) : trois niveaux de gris suffisent à toute la hiérarchie, une seule surface claire réservée à l'action principale — confirme la discipline déjà actée dans `rules.md`.
+- **Arabe et latin empilés à taille égale** (29LT, domaine) : les deux écritures sur le même axe, même couleur, aucune ne domine — alternative à la ligne de base partagée déjà utilisée au pupitre.
 
-**Tension à trancher** : waveform/visualisation du son (aucune référence ne le fait bien pour du contenu parlé long) vs simple trait de progression (patron dominant, à garder).
+**Mouvement** : transition play/pause par morph de tracé SVG plutôt que crossfade (`mxfd9jetwxp0`), 180-220ms ease-out avec léger overshoot. S'y ajoute, pour le moment signature, un retrait de chrome (nav, méta, actions) en fondu ~600ms après quelques secondes d'inactivité tactile, un seul tap ramenant tout instantanément.
+
+**Tension à trancher** : waveform/visualisation du son (aucune référence ne le fait bien pour du contenu parlé long) vs simple trait de progression (patron dominant, à garder) — le concept tranche déjà pour le trait seul, sans visualisation.
 
 ## Navigation basse → onglet Favoris
 

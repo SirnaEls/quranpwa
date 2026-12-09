@@ -2,6 +2,319 @@
   "$help": "Références du moodboard. Ajoute-les depuis le Studio (glisser-déposer, liens) ou demande à Claude (/design-moodboard). keep = ce qu'on garde, avoid = ce qu'on évite.",
   "refs": [
     {
+      "id": "mxg9l3njet22",
+      "title": "Montée lente et paysage qui dérive · Oak — Breathing and meditation, made simple",
+      "url": "https://www.oak.spa/",
+      "kind": "motion",
+      "product": "Oak — Breathing and meditation, made simple",
+      "screen": "Lecteur",
+      "verdict": "keep",
+      "circle": "produit",
+      "patterns": [
+        "rise-in 1000ms ease (texte), 1200ms pour le second bloc ; landscape-drift 36000ms ease-in-out en boucle sur l'image de fond ; mouvement réduit respecté → le mouvement est si lent qu'il se ressent plus qu'il ne se voit → un fond qui dérive de quelques pixels sur 30 s et des textes qui montent en 1 s, rien de plus"
+      ],
+      "tags": [
+        "lent",
+        "calme"
+      ],
+      "colors": [
+        {
+          "hex": "#F7F5EF",
+          "share": 40
+        },
+        {
+          "hex": "#30372D",
+          "share": 10
+        }
+      ],
+      "bank": "oakmeditation-com-montee-lente-et-paysage-qui-de",
+      "image": "images/mxg9l3njet22.jpg",
+      "source": "banque",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "addedAt": "2026-12-09T15:09:47.072Z"
+    },
+    {
+      "id": "mxg9l3nikfco",
+      "title": "Arabe et latin empilés à taille égale · Download Multilingual Fonts - 29LT Bi-Scriptual Fonts - Arabic Typography",
+      "url": "https://www.29lt.com",
+      "kind": "type",
+      "product": "Download Multilingual Fonts - 29LT Bi-Scriptual Fonts - Arabic Typography",
+      "screen": "Lecteur",
+      "verdict": "keep",
+      "circle": "domaine",
+      "patterns": [
+        "Mot arabe et sa traduction latine empilés, même couleur #2B73DB sur #000000, même corps optique : 216px/0.8–0.9 desktop, 72–86px mobile ; nom de la police 24px blanc au-dessus, description 16px bleue ; padding de section 70–125px → aucune écriture ne domine l'autre : elles partagent le même axe et la même couleur → le nom arabe et le nom latin superposés sur le même axe, même couleur, l'arabe légèrement plus grand pour égaler l'œil"
+      ],
+      "tags": [
+        "bilingue",
+        "monumental"
+      ],
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 40
+        },
+        {
+          "hex": "#2B73DB",
+          "share": 10
+        },
+        {
+          "hex": "#FFFFFF",
+          "share": 10
+        },
+        {
+          "hex": "#2B73DB",
+          "share": 10
+        }
+      ],
+      "bank": "29lt-com-arabe-et-latin-empiles-a-taill",
+      "image": "images/mxg9l3nikfco.jpg",
+      "source": "banque",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "addedAt": "2026-12-09T15:09:47.071Z"
+    },
+    {
+      "id": "mxg9l3ngm12z",
+      "title": "Fond noir neutre, texte gris clair, aucun accent · Are.na",
+      "url": "https://www.are.na",
+      "kind": "principle",
+      "product": "Are.na",
+      "screen": "Lecteur",
+      "verdict": "keep",
+      "circle": "hors-categorie",
+      "patterns": [
+        "Fonds #1A1A1A 48 %, #000000 41 % ; textes #E5E5E5, #B2B2B2, #696969 ; areal 19.2px 400/1.45 ; boutons 3px de rayon ; un seul bouton clair #E2DFE9 → la hiérarchie vient uniquement de la valeur de gris → trois niveaux de gris pour le texte, une seule surface claire pour l'action principale"
+      ],
+      "tags": [
+        "nuit",
+        "sobre"
+      ],
+      "colors": [
+        {
+          "hex": "#1A1A1A",
+          "share": 40
+        },
+        {
+          "hex": "#000000",
+          "share": 10
+        },
+        {
+          "hex": "#E2DFE9",
+          "share": 10
+        },
+        {
+          "hex": "#333333",
+          "share": 10
+        },
+        {
+          "hex": "#E5E5E5",
+          "share": 10
+        },
+        {
+          "hex": "#4F4F4F",
+          "share": 10
+        }
+      ],
+      "bank": "are-na-fond-noir-neutre-texte-gris-cl",
+      "image": "images/mxg9l3ngm12z.jpg",
+      "source": "banque",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "addedAt": "2026-12-09T15:09:47.070Z"
+    },
+    {
+      "id": "mxg9l3nfbh9b",
+      "title": "Calligraphie arabe monumentale blanche sur noir pur · Kristyan Sarkis – Lettering + Type Design",
+      "url": "https://kristyan-sarkis.com",
+      "kind": "imagery",
+      "product": "Kristyan Sarkis – Lettering + Type Design",
+      "screen": "Lecteur",
+      "verdict": "keep",
+      "circle": "domaine",
+      "patterns": [
+        "Mot arabe calligraphié en blanc, hauteur ~500px sur viewport 900px, traits épais à fins organiques, volutes/motifs en remplissage derrière une partie du mot, fond #020202 uni, aucune autre couleur, aucun texte autour → La lettre arabe devient une pièce graphique autonome, pas un élément d'interface — elle occupe tout l'espace et impose le silence autour d'elle → Le nom de la sourate en cours, en arabe, affiché seul en très grand (200px+) sur fond presque noir pendant le moment signature du lecteur — jamais accompagné d'une ornementation de fond, le mot lui-même porte toute la présence"
+      ],
+      "tags": [],
+      "colors": [
+        {
+          "hex": "#020202",
+          "share": 40
+        },
+        {
+          "hex": "#FFFFFF",
+          "share": 10
+        }
+      ],
+      "bank": "kristyan-sarkis-com-calligraphie-arabe-monumentale",
+      "image": "images/mxg9l3nfbh9b.jpg",
+      "source": "banque",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "addedAt": "2026-12-09T15:09:47.068Z"
+    },
+    {
+      "id": "mxg9l3nddk3a",
+      "title": "Révélation lente des titres · Home - ECM Records",
+      "url": "https://ecmrecords.com/",
+      "kind": "motion",
+      "product": "Home - ECM Records",
+      "screen": "Lecteur",
+      "verdict": "keep",
+      "circle": "hors-categorie",
+      "patterns": [
+        "transform 1200ms cubic-bezier(0.3, 0.005, 0.02, 1) puis opacity 2000ms ease ; le titre monte depuis un masque (overflow hidden) ; prefers-reduced-motion respecté → la lenteur et la courbe très douce donnent le ton contemplatif → le titre principal monte de derrière une ligne en 1200ms cubic-bezier(0.3,0.005,0.02,1), une seule fois"
+      ],
+      "tags": [
+        "lent",
+        "revelation"
+      ],
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "share": 40
+        },
+        {
+          "hex": "#1E1E1E",
+          "share": 10
+        },
+        {
+          "hex": "#615471",
+          "share": 10
+        },
+        {
+          "hex": "#000000",
+          "share": 10
+        },
+        {
+          "hex": "#E6E6E6",
+          "share": 10
+        }
+      ],
+      "bank": "ecmrecords-com-revelation-lente-des-titres",
+      "image": "images/mxg9l3nddk3a.jpg",
+      "source": "banque",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "addedAt": "2026-12-09T15:09:47.067Z"
+    },
+    {
+      "id": "mxg9l3nc5qis",
+      "title": "Révélation par rideau clip-path · Stripe Press",
+      "url": "https://stripe.press/",
+      "kind": "motion",
+      "product": "Stripe Press",
+      "screen": "Lecteur",
+      "verdict": "keep",
+      "circle": "hors-categorie",
+      "patterns": [
+        "clip-path inset(50%) → inset(0) sur 28 éléments ; transitions opacity, transform 0.4s ease ; entrée jFHMnd 380ms cubic-bezier(0.22, 1, 0.36, 1) ; prefers-reduced-motion respecté → le contenu s'ouvre depuis son centre au lieu d'apparaître → à l'ouverture d'un élément, il s'ouvre depuis l'axe central (clip-path inset) en 380ms cubic-bezier(0.22,1,0.36,1)"
+      ],
+      "tags": [
+        "lent",
+        "revelation"
+      ],
+      "colors": [
+        {
+          "hex": "#E8E7E0",
+          "share": 40
+        },
+        {
+          "hex": "#191715",
+          "share": 10
+        }
+      ],
+      "bank": "press-stripe-com-revelation-par-rideau-clip-pat",
+      "image": "images/mxg9l3nc5qis.jpg",
+      "source": "banque",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "addedAt": "2026-12-09T15:09:47.065Z"
+    },
+    {
+      "id": "mxg9l3nbb9j8",
+      "title": "Un seul objet porté au centre · Stripe Press",
+      "url": "https://stripe.press/",
+      "kind": "layout",
+      "product": "Stripe Press",
+      "screen": "Lecteur",
+      "verdict": "keep",
+      "circle": "hors-categorie",
+      "patterns": [
+        "Un objet (livre en 3D) seul au centre de l'écran mobile, ~88 % de la largeur, fond uni #E8E7E0 ; aucune carte ni ombre autour ; alternance de sections claires #E8E7E0 et sombres #191715 ; padding de section 144–162px desktop → l'objet devient le sujet, le vide autour fait la présentation → le contenu en cours (titre, objet) seul au centre, très grand, le reste réduit à des libellés"
+      ],
+      "tags": [
+        "calme",
+        "objet"
+      ],
+      "colors": [
+        {
+          "hex": "#E8E7E0",
+          "share": 40
+        },
+        {
+          "hex": "#191715",
+          "share": 10
+        }
+      ],
+      "bank": "press-stripe-com-un-seul-objet-porte-au-centre",
+      "image": "images/mxg9l3nbb9j8.jpg",
+      "source": "banque",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "addedAt": "2026-12-09T15:09:47.064Z"
+    },
+    {
+      "id": "mxg9l3n8jp9n",
+      "title": "Un seul cercle de lecture au centre du noir · Endel - Focus, Relax and Sleep",
+      "url": "https://endel.io",
+      "kind": "layout",
+      "product": "Endel - Focus, Relax and Sleep",
+      "screen": "Lecteur",
+      "verdict": "keep",
+      "circle": "produit",
+      "patterns": [
+        "Fond #000000/#191919, tracés au trait 1px gris autour d'un bouton lecture blanc circulaire ~56px centré ; textes #BFBFBF et #FFFFFF uniquement ; apercuPro 22px 400/1.27 ; rayons 12px sur les blocs → une seule source de lumière dans le noir : on sait immédiatement quoi toucher → le seul élément blanc plein de l'écran est le bouton lecture ; tout le reste au trait gris"
+      ],
+      "tags": [
+        "nuit",
+        "une-lumiere"
+      ],
+      "colors": [
+        {
+          "hex": "#000000",
+          "share": 40
+        },
+        {
+          "hex": "#191919",
+          "share": 10
+        },
+        {
+          "hex": "#262626",
+          "share": 10
+        },
+        {
+          "hex": "#FFFFFF",
+          "share": 10
+        }
+      ],
+      "bank": "endel-io-un-seul-cercle-de-lecture-au-c",
+      "image": "images/mxg9l3n8jp9n.jpg",
+      "source": "banque",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "addedAt": "2026-12-09T15:09:47.062Z"
+    },
+    {
       "id": "mxfgrrj7avt1",
       "title": "pbs.twimg.com",
       "url": "https://pbs.twimg.com/media/HY11QjjWkAAEkzs?format=jpg&name=4096x4096",
