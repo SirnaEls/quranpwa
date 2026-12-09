@@ -17,6 +17,7 @@
   const STORE_KEY = 'quranpwa:state:v1';
   const CACHE_SURAHS = 'quranpwa:surahs:v1';
   const FAVORITES_KEY = 'quranpwa:favorites:v1';
+  const LAST_BY_RECITER_KEY = 'quranpwa:last-by-reciter:v1';
 
   const $ = (id) => document.getElementById(id);
   const audio = $('audio');
@@ -40,7 +41,19 @@
   const btnRepeat = $('btn-repeat');
   const repeatBadge = $('repeat-badge');
 
-  const reciterGrid = $('reciter-grid');
+  const homeResume = $('home-resume');
+  const pupitreReciterPhoto = $('pupitre-reciter-photo');
+  const pupitreReciterName = $('pupitre-reciter-name');
+  const pupitreSurahName = $('pupitre-surah-name');
+  const pupitreSurahNameAr = $('pupitre-surah-name-ar');
+  const pupitreSurahMeta = $('pupitre-surah-meta');
+  const pupitreScrubberFill = $('pupitre-scrubber-fill');
+  const pupitreTimeSignet = $('pupitre-time-signet');
+  const pupitrePlay = $('pupitre-play');
+  const pupitreSeekBack = $('pupitre-seek-back');
+  const homeSearchEntry = $('home-search-entry');
+  const reciterIndex = $('reciter-index');
+  const homeRecitersCount = $('home-reciters-count');
   const btnReciterBack = $('btn-reciter-back');
   const reciterBannerPhoto = $('reciter-banner-photo');
   const reciterBannerName = $('reciter-banner-name');
@@ -63,6 +76,7 @@
     reciter: DEFAULT_RECITER,
     screen: 'home',
     favorites: new Set(),
+    lastByReciter: {}, // reciter id -> last played surah number, for the home index sub-lines
     loading: false,
     repeatMode: null,   // null | 'inf' | number
     playCount: 0,       // how many times current surah has finished
@@ -113,6 +127,20 @@
     } catch {}
   }
 
+  function loadLastByReciter() {
+    try {
+      const raw = localStorage.getItem(LAST_BY_RECITER_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    return {};
+  }
+
+  function saveLastByReciter() {
+    try {
+      localStorage.setItem(LAST_BY_RECITER_KEY, JSON.stringify(state.lastByReciter));
+    } catch {}
+  }
+
   // ---------- API ----------
   async function fetchSurahs() {
     const cached = localStorage.getItem(CACHE_SURAHS);
@@ -148,13 +176,74 @@
     statusEl.classList.toggle('error', !!isError);
   }
 
-  function renderReciterGrid() {
-    reciterGrid.innerHTML = RECITERS.map(r => `
-      <button class="reciter-card" data-reciter="${r.id}" aria-label="${r.name}">
-        <img src="${r.photo}" alt="" loading="lazy" />
-        <span class="reciter-card-name">${r.name}</span>
-      </button>
+  function reciterSubtitle(r) {
+    if (r.id === state.reciter && state.current) {
+      return `${state.current.name} · en cours`;
+    }
+    const lastNumber = state.lastByReciter[r.id];
+    if (lastNumber) {
+      const s = state.surahs.find(x => x.number === lastNumber);
+      if (s) return `Dernière : ${s.name}`;
+    }
+    return `${state.surahs.length || 114} sourates`;
+  }
+
+  function renderReciterIndex() {
+    homeRecitersCount.textContent = RECITERS.length;
+    reciterIndex.innerHTML = RECITERS.map(r => `
+      <li>
+        <button class="reciter-index-row" data-reciter="${r.id}" aria-label="${r.name}">
+          <img class="reciter-index-photo" src="${r.photo}" alt="" loading="lazy" />
+          <span class="reciter-index-meta">
+            <span class="reciter-index-name">${r.name}</span>
+            <span class="reciter-index-sub">${reciterSubtitle(r)}</span>
+          </span>
+          <svg class="reciter-index-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </li>
     `).join('');
+  }
+
+  // The pupitre only appears once there is something to resume: a surah
+  // that was actually played this session or restored from saved state.
+  function hasResume() {
+    return !!state.current;
+  }
+
+  function renderPupitre() {
+    if (!hasResume()) {
+      homeResume.hidden = true;
+      return;
+    }
+    homeResume.hidden = false;
+    const r = getReciter(state.reciter);
+    pupitreReciterPhoto.src = r.photo;
+    pupitreReciterPhoto.alt = r.name;
+    pupitreReciterName.textContent = r.name;
+    pupitreSurahName.textContent = state.current.name;
+    pupitreSurahNameAr.textContent = state.current.nameAr;
+    pupitreSurahMeta.textContent = `Sourate ${state.current.number} · ${state.current.ayahs} versets`;
+    pupitrePlay.dataset.state = btnPlay.dataset.state;
+    updatePupitreProgress();
+  }
+
+  function updatePupitreProgress() {
+    if (homeResume.hidden) return;
+    const d = audio.duration;
+    const c = audio.currentTime;
+    if (isFinite(d) && d > 0) {
+      const pct = (c / d) * 100;
+      pupitreScrubberFill.style.width = pct + '%';
+      // Keep the signet clear of the card's edges even at the very
+      // start/end of a surah, instead of letting it clip or overflow.
+      pupitreTimeSignet.style.left = Math.min(Math.max(pct, 6), 94) + '%';
+    }
+    pupitreTimeSignet.textContent = fmtTime(c);
+  }
+
+  function renderHome() {
+    renderPupitre();
+    renderReciterIndex();
   }
 
   function renderTrackList(container, items, opts = {}) {
@@ -239,6 +328,7 @@
     document.querySelectorAll('.screen').forEach(el => el.classList.remove('screen--active'));
     $(`screen-${name}`).classList.add('screen--active');
     syncNavActive();
+    if (name === 'home') renderHome();
     if (name === 'search') applySearch();
     if (name === 'favoris') renderFavorites();
   }
@@ -270,6 +360,7 @@
 
   function setPlayingIcon(mode) {
     btnPlay.dataset.state = mode;
+    pupitrePlay.dataset.state = mode;
   }
 
   function updateRepeatUI() {
@@ -316,6 +407,8 @@
     if (!surah) return;
     const changingSurah = state.current?.number !== surah.number;
     state.current = surah;
+    state.lastByReciter[state.reciter] = surah.number;
+    saveLastByReciter();
     if (changingSurah && !opts.keepCount) {
       state.playCount = 0;
       updateRepeatUI();
@@ -325,6 +418,7 @@
     playerName.textContent = surah.name;
     playerNameAr.textContent = surah.nameAr;
     reRenderActiveList();
+    if (state.screen === 'home') renderHome();
 
     setPlayingIcon('loading');
     audio.src = audioUrl(surah.number);
@@ -454,6 +548,7 @@
     }
     timeCurrent.textContent = fmtTime(c);
     timeTotal.textContent = fmtTime(d);
+    updatePupitreProgress();
   });
   audio.addEventListener('loadedmetadata', () => {
     timeTotal.textContent = fmtTime(audio.duration);
@@ -508,10 +603,18 @@
     });
   });
 
-  reciterGrid.addEventListener('click', (e) => {
-    const card = e.target.closest('.reciter-card');
-    if (card) openReciter(card.dataset.reciter);
+  reciterIndex.addEventListener('click', (e) => {
+    const row = e.target.closest('.reciter-index-row');
+    if (row) openReciter(row.dataset.reciter);
   });
+
+  homeSearchEntry.addEventListener('click', () => {
+    setScreen('search');
+    searchInput.focus();
+  });
+
+  pupitrePlay.addEventListener('click', togglePlay);
+  pupitreSeekBack.addEventListener('click', () => seekRelative(-10));
 
   btnReciterBack.addEventListener('click', () => setScreen('home'));
   btnShuffle.addEventListener('click', shuffleReciter);
@@ -571,7 +674,8 @@
   async function init() {
     const saved = loadState();
     state.favorites = loadFavorites();
-    renderReciterGrid();
+    state.lastByReciter = loadLastByReciter();
+    renderReciterIndex();
     updateRepeatUI();
 
     try {

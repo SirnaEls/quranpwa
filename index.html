@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#0E0F10" />
   <meta name="description" content="Écoute du Saint Coran — lecteur audio hors ligne" />
   <title>Quran — Écoute</title>
   <link rel="manifest" href="manifest.webmanifest" />
@@ -21,22 +21,48 @@
   <div class="ornament" aria-hidden="true"></div>
 
   <div id="screens">
-    <!-- Accueil : grille de récitateurs -->
+    <!-- Accueil : pupitre de reprise + recherche + index des récitateurs -->
     <section id="screen-home" class="screen screen--active">
-      <header class="header">
-        <div class="brand">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 2 L19 12 L29 12 L21 18 L24 28 L16 22 L8 28 L11 18 L3 12 L13 12 Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-            <circle cx="16" cy="16" r="3" fill="currentColor" opacity="0.4"/>
-          </svg>
-          <div class="brand-text">
-            <h1>Quran</h1>
-            <p class="brand-sub">Écoute · récitation</p>
+      <main class="main main--home">
+        <h1 class="visually-hidden">Accueil</h1>
+
+        <div id="home-resume" hidden>
+          <p class="home-eyebrow">Reprendre</p>
+          <div class="pupitre">
+            <div class="pupitre-reciter">
+              <img id="pupitre-reciter-photo" class="pupitre-reciter-photo" src="" alt="" />
+              <span id="pupitre-reciter-name" class="pupitre-reciter-name"></span>
+            </div>
+            <div class="pupitre-title">
+              <h2 id="pupitre-surah-name" class="pupitre-surah-name"></h2>
+              <p id="pupitre-surah-name-ar" class="pupitre-surah-name-ar" lang="ar" dir="rtl"></p>
+            </div>
+            <p id="pupitre-surah-meta" class="pupitre-surah-meta"></p>
+            <div class="pupitre-scrubber" id="pupitre-scrubber" aria-hidden="true">
+              <div class="pupitre-scrubber-fill" id="pupitre-scrubber-fill"></div>
+              <span class="pupitre-time-signet" id="pupitre-time-signet"></span>
+            </div>
+            <div class="pupitre-controls">
+              <button class="pupitre-seek-label" id="pupitre-seek-back" aria-label="Reculer 10 secondes">−10 s</button>
+              <button class="pupitre-play" id="pupitre-play" data-state="play" aria-label="Lecture / pause">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L11 4 L11 20 L7 20 Z M14 4 L18 4 L18 20 L14 20 Z" fill="currentColor"/></svg>
+                <svg class="icon-loading spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="14 40"/></svg>
+              </button>
+            </div>
           </div>
         </div>
-      </header>
-      <main class="main">
-        <div id="reciter-grid" class="reciter-grid" aria-label="Choisir un récitateur"></div>
+
+        <button class="home-search-entry" id="home-search-entry">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Rechercher une sourate</span>
+        </button>
+
+        <div class="home-reciters-head">
+          <span>Récitateurs</span>
+          <span id="home-reciters-count" class="home-reciters-count"></span>
+        </div>
+        <ul id="reciter-index" class="reciter-index" aria-label="Choisir un récitateur"></ul>
       </main>
     </section>
 
