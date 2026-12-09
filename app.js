@@ -318,10 +318,7 @@
   function setScreen(name) {
     if (name === 'player') {
       if (!state.current) return; // nothing to show full-screen
-      expandPlayer();
-      bottomNav.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.screen === 'player');
-      });
+      expandPlayer(); // overlay only — the nav keeps showing the screen underneath
       return;
     }
     state.screen = name;
