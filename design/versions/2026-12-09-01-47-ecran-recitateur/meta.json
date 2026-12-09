@@ -1,0 +1,232 @@
+{
+  "task": "Écran récitateur pour un pratiquant régulier qui vient de choisir Mishary Alafasy depuis l'accueil et veut lancer une sourate précise ou reprendre celle en cours (Al-Kahf, 12:40 sur 24:18). Contenu réel : portrait de Mishary Alafasy, 114 sourates disponibles hors ligne, liste complète des 114 sourates avec numéro, nom latin, nom arabe, nombre de versets, type (mecquoise/médinoise), bouton favori par sourate, un bouton retour vers l'accueil. Mobile 390px.",
+  "label": "Ecran recitateur",
+  "createdAt": "2026-12-09T01:47:30.314Z",
+  "mode": "diverge",
+  "order": [
+    "gemini",
+    "claude"
+  ],
+  "tokens": "strict",
+  "models": {
+    "gemini": "gemini-4-neon",
+    "claude": "claude-opus-5-5",
+    "critique": "claude-opus-5-5 (juge)",
+    "fusion": "claude-opus-5-5 (fusion)"
+  },
+  "status": {
+    "gemini": "done",
+    "claude": "done",
+    "critique": "done",
+    "fusion": "done"
+  },
+  "images": 8,
+  "readings": {
+    "gemini": {
+      "nom": "Index de voix recueilli",
+      "famille": "minimal",
+      "these": "Un pratiquant qui connaît déjà Mishary Alafasy doit pouvoir reprendre Al-Kahf en un geste ou fendre l'index des 114 sourates sans bruit visuel, dans le calme d'un feuillet typographique sombre où la hiérarchie tient par l'échelle et l'alignement.",
+      "ancrages": [
+        {
+          "reference": "Pocket Casts: Podcast Player App - App Store",
+          "ce_que_j_en_prends": "Bandeau de tête compact (portrait 64px + nom + méta factuelle sur une ligne) qui laisse la liste commencer au-dessus de la ligne de flottaison, avec un seul CTA primaire de lecture/reprise."
+        },
+        {
+          "reference": "pbs.twimg.com (App de mémorisation (capture utilisateur, non identifiée))",
+          "ce_que_j_en_prends": "Découpage des 114 sourates par sections de Juz (en-têtes 12px discrets) et composition du nom latin et du nom arabe sur une même ligne de titre au-dessus de la méta factuelle (« 7 versets · Mecquoise »), tout en supprimant les anneaux dorés contraires aux règles du projet."
+        },
+        {
+          "reference": "dribbble.com (Music player app dark mode (concept Dribbble, Samuel Allotey))",
+          "ce_que_j_en_prends": "Signalement de la sourate en cours (Al-Kahf) par un filet de progression horizontal de 2px (52 % correspondant à 12:40 / 24:18) plutôt que par une carte colorée ou un badge lumineux."
+        },
+        {
+          "reference": "pbs.twimg.com (App de récitation en arabe (capture utilisateur, non identifiée))",
+          "ce_que_j_en_prends": "Mise au premier plan du statut hors ligne (« 114 sourates hors ligne ») comme attribut factuel rassurant dès l'en-tête, sans reprendre le portrait plein écran qui contredirait la sobriété et la règle des portraits circulaires."
+        }
+      ],
+      "structure": {
+        "archetype": "En-tête compact + signet de reprise + index structuré par Juz",
+        "de_haut_en_bas": [
+          "Barre de navigation minimale (44px, alignée à gauche) : bouton retour « Accueil » avec chevron fin (cible 44×44px) et compteur discret de statut hors ligne (« Hors ligne » avec icône de coche fine) à droite",
+          "En-tête récitateur (compact, ~80px, aligné à gauche) : portrait circulaire 64px de Mishary Alafasy à gauche, nom « Mishary Alafasy » (28px) et sous-ligne factuelle « 114 sourates disponibles hors ligne » (13px muted) à droite",
+          "Signet de reprise (bloc surface #17181A plein cadre sans ombre, ~112px) : label « EN COURS » (12px), nom arabe « الكهف » (Amiri 36px — seul grand mot arabe de l'écran) partageant la ligne de base avec « 18 · Al-Kahf », temps tabulaires « 12:40 / 24:18 », unique bouton primaire circulaire 44px (--color-accent #F2EEE6) à droite, et filet de progression de 2px au ras inférieur",
+          "Barre de filtrage discrète (sticky au scroll, 40px) : champ de recherche rapide dans les 114 sourates (nom ou numéro) + bascule sobre « Toutes (114) / Favoris » pour atteindre une sourate en deux gestes",
+          "Liste complète des 114 sourates groupée par Juz (sections « JUZ 1 » à « JUZ 30 » en 12px capitales) : chaque ligne (min 64px, séparateur 1px --color-border) affiche le numéro en largeur fixe tabulaire à gauche, le nom latin (17px) et le nom arabe en Amiri (20px) sur une même ligne de base, la sous-ligne méta (« 110 versets · Mecquoise » en 13px muted), et le bouton favori (cœur fin, cible 44×44px) à droite ; la ligne 18 Al-Kahf porte en plus un discret filet de progression de 2px",
+          "Index rapide vertical ou barre d'accès par Juz ultra-discrète sur le bord droit (optionnel au toucher, sans charger la lecture) permettant de sauter d'un Juz à l'autre dans les 114 sourates"
+        ],
+        "point_focal": "Le signet de reprise d'Al-Kahf (« الكهف » + bouton plein lumière #F2EEE6), qui ancre l'action immédiate sans repousser la liste des 114 sourates hors de l'écran."
+      },
+      "palette": {
+        "--color-bg": "#0E0F10 — fond principal anthracite neutre, calme et non saturé",
+        "--color-surface": "#17181A — fond du signet de reprise et du champ de filtrage, profondeur par contraste sans ombre",
+        "--color-surface-2": "#212225 — piste vide du filet de progression, état pressé des lignes de sourates et pilule active du filtre",
+        "--color-fg": "#ECEAE6 — nom du récitateur, noms de sourates (latin et arabe), cœur favori actif et temps courant",
+        "--color-muted": "#8E8C88 — numéros de sourates, sous-lignes (versets, mecquoise/médinoise), en-têtes de Juz, durée totale et icônes au repos",
+        "--color-border": "#26272A — filets séparateurs 1px entre lignes de sourates et séparation de la barre sticky",
+        "--color-accent": "#F2EEE6 — réservé exclusivement au bouton de reprise lecture/pause et à la portion parcourue du filet de progression",
+        "--color-accent-fg": "#0E0F10 — icône play/pause à l'intérieur du bouton primaire",
+        "--color-focus": "#B9C7D3 — anneau de focus clavier accessible (2px) sur tous les contrôles"
+      },
+      "typographie": {
+        "titres": "Pile système (-apple-system, SF Pro Text) : nom du récitateur en 28px semi-bold (-0.02em, interligne 1.1) ; titres de sourates en 17px medium (-0.01em)",
+        "corps": "Pile système : métadonnées de sourates (« 7 versets · Mecquoise ») et statut hors ligne en 13px regular (--color-muted, interligne 1.35)",
+        "details": "Amiri 400 exclusivement pour les noms arabes de sourates (36px pour « الكهف » dans le signet de reprise, 20px dans les lignes de liste, alignés sur la ligne de base latine via dir='rtl') ; chiffres (numéros 1–114, versets, 12:40 / 24:18) en font-variant-numeric: tabular-nums ; en-têtes de Juz en 12px uppercase tracking 0.06em"
+      },
+      "images": "Portrait réel de Mishary Alafasy (/design/assets/photo-recitateur-mishary-alafasy.jpg) affiché en cercle pur de 64×64px sans bordure ni ombre, recadré sur le visage (object-fit: cover; object-position: 50% 22%). Aucune vignette carrée ni illustration décorative sur les lignes de sourates.",
+      "mouvement": [
+        "Tap sur le bouton lecture/pause du signet de reprise → morph fluide du tracé SVG triangle vers deux barres (200ms, cubic-bezier(0.34, 1.4, 0.5, 1))",
+        "Tap sur le cœur favori d'une sourate → passage du contour 1.5px au plein --color-fg avec micro-impulsion scale(0.92 → 1.06 → 1) (160ms, cubic-bezier(0.2, 0.8, 0.2, 1))",
+        "Tap sur une ligne de sourate → flash tactile de fond vers --color-surface-2 (120ms, ease-out) et mise à jour fluide du filet de progression et du signet en cours",
+        "Scroll vers le bas dans les 114 sourates → la barre de navigation supérieure adopte un séparateur 1px --color-border et fait apparaître le nom « Mishary Alafasy » en compact (150ms, ease-out)"
+      ],
+      "signature": "La cohabitation sur une même ligne de base du nom latin en SF Pro et de la calligraphie coranique Amiri sur chaque ligne de l'index, reliée au signet de reprise d'Al-Kahf par le même fil de progression de 2px — zéro chrome superflu, toute la révérence passe par la typographie.",
+      "risque": "Sur une largeur mobile de 390px, associer nom latin et nom arabe sur une même ligne peut créer des collisions ou des retours à la ligne disgracieux pour les noms longs (ex. « Ash-Shu'ara · الشعراء » ou « Al-Mumtahanah · الممتحنة ») ; il faudra garantir un espace minimal souple, une troncature maîtrisée ou une taille arabe calibrée (20px) pour préserver l'équilibre optique."
+    },
+    "claude": {
+      "nom": "Frontispice et sommaire",
+      "famille": "editorial",
+      "these": "L'écran doit donner l'impression d'ouvrir un recueil imprimé consacré à une voix. Une page de titre asymétrique présente le récitant, un pupitre de reprise en grand corps arabe suit, puis un sommaire de 114 entrées guidé par un titre courant qui indique toujours où l'on se trouve. Le recueillement passe par la mise en page, pas par la décoration.",
+      "ancrages": [
+        {
+          "reference": "Sourate Al-Fatiha — Sourate complète, lire, écouter et étudier - Quran.com",
+          "ce_que_j_en_prends": "Deux choses. D'abord la barre de repérage « 1. Al-Fatiha · Page 1 · Juz 1 / Hizb 1 », transposée en titre courant collant de 36px : « 18 — 27 · Juz 15 – 17 », recalculé au défilement. Ensuite le cartouche de sourate (nom arabe calligraphié à côté du titre latin et d'une méta d'une ligne), qui devient le pupitre de reprise d'Al-Kahf."
+        },
+        {
+          "reference": "Linear – The system for product development",
+          "ce_que_j_en_prends": "Le titre géant en deux lignes, en graisse régulière (400) et non grasse : « Mishary / Alafasy » en 36px, interlettrage -0.02em, interligne 1.1. Un seul message par zone et deux paliers de contraste seulement (fg et muted), aucun élément décoratif autour du texte."
+        },
+        {
+          "reference": "dribbble.com (Minimal Music Player (concept Dribbble, Daniel))",
+          "ce_que_j_en_prends": "Le portrait circulaire, sans cadre, dominant face à son titre, ramené à 112px et décalé à gauche pour créer l'asymétrie d'une page de titre. Le scrubber de 2px sans poignée au repos dans le pupitre (12:40 / 24:18)."
+        },
+        {
+          "reference": "Apple Music Web Player",
+          "ce_que_j_en_prends": "Aucune ombre sur les cartes : la profondeur vient seulement de surface #17181A contre bg #0E0F10. Le mini-lecteur docké discret en bas, qui ne surgit que lorsque le pupitre sort de l'écran. L'accent unique est réservé à un seul élément."
+        }
+      ],
+      "structure": {
+        "archetype": "page de titre + sommaire de livre à titre courant",
+        "de_haut_en_bas": [
+          "Barre de navigation, 44px : « ‹ Accueil » en 15px muted à gauche, rien au centre ni à droite. Pas de titre répété.",
+          "Frontispice, environ 168px, aligné à gauche (asymétrique) : portrait circulaire de 112px collé à la marge de 20px. À sa droite, « Mishary / Alafasy » en 36px sur deux lignes, aligné sur le bas du cercle. Sous l'ensemble, une ligne muted de 13px en tabular-nums : « Koweït · Murattal · 114 sourates hors ligne · 81 h 04 ».",
+          "Pupitre de reprise, plus grand bloc de l'écran, environ 232px, surface avec radius lg et 16px de marge latérale. En haut à droite, الكهف en Amiri 56px, le seul grand mot arabe de l'écran. À gauche, « Al-Kahf » en 28px avec « Sourate 18 · 110 versets · mecquoise » en 13px muted. Puis le scrubber de 2px pleine largeur et les temps tabulaires « 12:40 » et « −11:38 ». En bas à droite, bouton rond de 56px couleur accent, triangle seul, libellé accessible « Reprendre Al-Kahf ».",
+          "Titre courant collant, 36px, fond bg avec filet border dessous. À gauche, « 18 — 27 » en 12px capitales, tracking wide, tabular. À droite, « Juz 15 – 17 » en muted. Il se fige en haut de l'écran dès que le pupitre est dépassé. Un tap ouvre un champ « Aller à la sourate n° ».",
+          "Sommaire des 114 sourates, sans regroupement visuel en sections (la structure est portée par le titre courant), lignes de 64px séparées par un filet border. Marge gauche de 32px avec le numéro en 13px muted, tabular, aligné à droite. Puis le nom latin en 17px fg avec dessous « 110 versets · Mecquoise » en 13px muted. Puis le nom arabe en Amiri 22px, aligné à droite, RTL. Enfin un cœur en trait de 20px dans une cible de 44px. Un tap sur la ligne lance la lecture.",
+          "Mini-lecteur docké de 56px au-dessus de la navigation basse, visible seulement quand le pupitre est hors champ. Il montre « Al-Kahf · 12:40 » et un bouton lecture/pause."
+        ],
+        "point_focal": "Le pupitre de reprise. الكهف en 56px et le seul disque clair de l'écran (le bouton Reprendre) forment un couple en diagonale (arabe en haut à droite, action en bas à droite), lisible avant même le nom du récitant."
+      },
+      "palette": {
+        "--color-bg": "#0E0F10 — fond de page, frontispice, titre courant",
+        "--color-surface": "#17181A — pupitre de reprise et mini-lecteur docké, seule matière en relief",
+        "--color-surface-2": "#212225 — ligne pressée, piste vide du scrubber, champ « Aller à n° »",
+        "--color-fg": "#ECEAE6 — nom du récitant, noms latins et arabes, partie écoulée du scrubber",
+        "--color-muted": "#8E8C88 — numéros de marge, méta versets/type, temps, titre courant, retour",
+        "--color-border": "#26272A — filets entre entrées du sommaire et sous le titre courant",
+        "--color-accent": "#F2EEE6 — uniquement le bouton Reprendre (un seul élément accent dans l'écran)",
+        "--color-accent-fg": "#0E0F10 — triangle et barres de pause dans le bouton accent",
+        "--color-focus": "#B9C7D3 — anneau de focus clavier de 2px sur les lignes et les cœurs"
+      },
+      "typographie": {
+        "titres": "Pile système (-apple-system, SF Pro Text) en 400, jamais en gras. Nom du récitant en 36px (--text-3xl), interligne 1.1, tracking -0.02em, sur deux lignes forcées. Nom de la sourate en cours en 28px (--text-2xl), même réglage.",
+        "corps": "Système 17px (--text-md), graisse 500 pour le nom latin des entrées, interligne 1.3. Méta en 13px (--text-sm) muted, interligne 1.3. Trois niveaux tenus : 36/28 pour le titre, 17 pour l'entrée, 13 pour la méta.",
+        "details": "Tous les chiffres (numéros de marge, versets, temps, compteur 114, durée totale) en tabular-nums. Titre courant en 12px (--text-xs) capitales, tracking 0.06em. Arabe en Amiri 400, à 22px dans le sommaire et à 56px pour الكهف seulement. Dans le pupitre, l'arabe et le latin partagent la ligne de base du titre ; dans le sommaire, l'arabe est aligné sur la ligne de base du nom latin."
+      },
+      "images": "Une seule image de contenu : /design/assets/photo-recitateur-mishary-alafasy.jpg, en cercle de 112px, object-fit cover et object-position 50% 30% pour centrer le visage. Pas de bordure, pas de filtre, pas d'ombre. Aucune vignette dans le sommaire : toutes les sourates sont de la même voix, répéter le portrait ou fabriquer des pochettes serait du bruit (c'est la logique de pochettes de Spotify, refusée).",
+      "mouvement": [
+        "Défilement du sommaire → le titre courant remplace sa plage (« 18 — 27 » devient « 28 — 37 ») par un glissement vertical de 6px avec fondu, 120ms, var(--ease-out). Les chiffres tabulaires ne tremblent pas.",
+        "Pupitre sorti du champ → le mini-lecteur docké monte de 56px avec fondu, 200ms, var(--ease-out). Il redescend quand on remonte au pupitre, pour qu'il n'y ait jamais deux reprises visibles à la fois.",
+        "Tap sur Reprendre ou sur une entrée → morph SVG du triangle vers deux barres, 200ms, var(--ease-spring) avec léger dépassement. Le numéro de marge de l'entrée en lecture passe de muted à fg.",
+        "Tap sur le cœur → le trait se remplit de fg, 120ms, var(--ease-out), sans rebond ni particules."
+      ],
+      "signature": "Le titre courant de livre « 18 — 27 · Juz 15 – 17 », collant sous la page de titre et recalculé au défilement. Il structure les 114 entrées sans ajouter de sections, et un tap dessus permet de sauter directement à un numéro. C'est ainsi qu'un pratiquant qui pense en numéros de sourate se repère dans un mushaf.",
+      "risque": "La page de titre (36px sur deux lignes et portrait de 112px) plus le pupitre de 232px repoussent la première entrée du sommaire vers 470px. Sur un écran court, on ne voit que deux ou trois sourates sans défiler, ce qui peut ralentir celui qui veut une sourate précise et non la reprise. Le titre courant peut aussi passer pour un simple label s'il n'est pas clairement tapable. Il faut aussi soigner l'alignement entre l'arabe RTL et le latin LTR sur une même ligne.",
+      "_exploration": true
+    }
+  },
+  "explore": "claude",
+  "notes": {
+    "gemini": "Ajustements par rapport à ma lecture :\n- La barre de filtrage sticky est passée de 40 px à 44 px de hauteur interne pour garantir des cibles tactiles ≥ 44 px sur le champ de recherche et la bascule `Toutes / Favoris` à 390 px.\n- L'index rapide vertical par Juz a été implémenté comme un unique curseur tactile accessible (`role=\"slider\"`) avec 6 repères discrets plutôt que 26 petits boutons empilés, évitant toute cible inférieure à 44 px et toute collision avec les cœurs favoris.\n- Deux tokens locaux (`--text-arabic-signet: 2.25rem` et `--text-arabic-row: 1.25rem`) ont été ajoutés au bloc `:root` pour calibrer Amiri sur la ligne de base latine sans recourir à des tailles en dur.",
+    "claude": "- J'ai porté le titre courant à 44 px au lieu de 36 px pour respecter la cible tactile. J'y ai ajouté « N° ⌄ » et des raccourcis vers les favoris pour qu'il ne passe pas pour un simple label.\n- La durée totale « 81 h 04 » n'était pas plausible pour un murattal. Elle est maintenant calculée à partir des durées par sourate, soit environ 22 h 57. Ces durées sont estimées, sauf Al-Kahf (24:18).\n- La sourate en lecture garde la sobriété de ma lecture : numéro en `fg` et filet qui se remplit sur 2 px. Le pupitre affiche aussi un état factuel, « Mis en pause hier à 22:47 »."
+  },
+  "captures": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "files": [
+      "gemini.png",
+      "claude.png"
+    ]
+  },
+  "critic": {
+    "gemini": {
+      "banal": 4,
+      "signes": [
+        "Rendu global : la capture est rognée à droite. Le bouton de reprise (seul accent #F2EEE6, censé être le point focal) est coupé, les cœurs favoris n'apparaissent pas, « Hors ligne », « 2 SOURATES » et « Favoris » sont tronqués, et le rail des Juz est invisible. Le geste unique de reprise n'est donc pas lisible à l'écran.",
+        "Signet de reprise : la carte grise arrondie (radius 14px) posée avec une marge correspond au mini-lecteur « now playing » qu'on voit partout. La lecture prévoyait un bloc plein cadre façon feuillet, avec un filet de 2px de bord à bord.",
+        "En-têtes de Juz : chaque sourate longue du début reçoit son propre en-tête (JUZ 1, JUZ 3, JUZ 4, JUZ 6…). Les Juz 2 et 5 disparaissent, et le compteur « 1 SOURATE » se répète. On obtient une suite de micro-sections et un bruit de structure, contraire au « sans bruit visuel ».",
+        "Ligne de titre : le nom arabe en Amiri 20px est simplement accolé après le latin, comme une étiquette. Son poids optique est inférieur à celui du latin 17px. La cohabitation des deux écritures, qui est la signature, existe mais ne se voit pas comme un vis-à-vis.",
+        "Copy : l'information hors ligne apparaît deux fois (« Hors ligne » avec coche dans la barre, puis « 114 sourates disponibles hors ligne »). Seule, la coche + « Hors ligne » se lit plutôt comme « vous êtes hors connexion ».",
+        "Méta d'en-tête de Juz : le compteur « N sourates » à droite est un remplissage de gabarit. Il n'aide pas le pratiquant, qui pense en étendue de Juz et non en nombre."
+      ],
+      "signals": [],
+      "propre": "Le grand « الكهف » en Amiri 36px partage la ligne de base avec « 18 · Al-Kahf » : c'est le seul grand mot arabe de l'écran, et il donne au signet une vraie présence. S'y ajoutent les chiffres tabulaires partout (12:40 / 24:18, numéros), la palette anthracite sans aucune couleur parasite, la hiérarchie tenue uniquement par l'échelle (28 / 17 / 13 / 12 capitales), le filet de progression de 2px qui relie le signet à la ligne 18, et le découpage par Juz, qui parle la langue du pratiquant plutôt que celle d'un lecteur audio générique.",
+      "correctif": "1) Corriger le débordement horizontal à 390px : aucun élément ne doit dépasser la colonne de 16px de marge. Il faut vérifier que le bouton de reprise, les cœurs et le rail des Juz sont entièrement visibles, puisque sans eux le point focal disparaît. 2) Passer le signet en bloc plein cadre : supprimer le radius et la marge latérale pour que la surface #17181A aille de bord à bord, avec le filet de 2px sur toute la largeur. Il se lira alors comme un marque-page du feuillet et non comme une carte de lecteur. 3) Mettre le nom arabe en vis-à-vis : 22px, poussé à droite de la ligne de titre (margin-left:auto) juste avant le cœur, avec un écart minimal garanti et la troncature appliquée au latin. Les deux écritures se font face sur la même ligne de base, et la signature se lit d'un coup d'œil. 4) Rendre les en-têtes de Juz factuels et non répétitifs : remplacer « 1 SOURATE » par l'étendue couverte (« JUZ 1–3 » pour Al-Baqarah) ou fusionner les groupes à une seule sourate. Retirer aussi le doublon « Hors ligne » de la barre et ne garder que la ligne « 114 sourates disponibles hors ligne » sous le nom."
+    },
+    "claude": {
+      "banal": 4,
+      "signes": [
+        "Pupitre (capture) : le rendu déborde à droite. الكهف est coupé, le bouton Reprendre n'apparaît qu'à moitié et « −11:38 » se lit « −11 ». Le point focal annoncé, la diagonale entre l'arabe en haut à droite et le disque clair en bas à droite, est amputé de ses deux pôles.",
+        "Débordement global : « 22 h 57 » touche le bord, l'onglet « Favoris » est tronqué en « Favor » et la partie « N° ⌄ » du titre courant est hors champ. Une largeur de mise en page dépasse les 390px et tire toute la page.",
+        "Titre courant (signature) : au chargement, il affiche « 1 — 3 » et « JUZ 1 – 4 ». Sans son affordance « N° », il se lit comme un en-tête de liste ordinaire. C'est exactement le risque que la lecture avait identifié (« passer pour un simple label »), et la capture le confirme.",
+        "Mini-lecteur (code) : il remet la vignette du portrait. La lecture l'interdisait explicitement (« une seule image… répéter le portrait serait du bruit »). Ce réflexe vient du gabarit des lecteurs musicaux, pas du recueil.",
+        "Frontispice, méta : la durée totale « 22 h 57 » est calculée à partir d'une estimation (versets × 13,25 s) mais affichée comme un fait. Cela contredit la rigueur de folio que la lecture revendique, qui prévoyait « 81 h 04 ».",
+        "Vue d'ensemble : une fois la signature affaiblie, le haut de l'écran retombe sur le schéma connu des pages artiste sombres (avatar rond, nom, carte « en cours », liste). Le caractère de page de livre repose alors presque entièrement sur les numéros en marge et l'arabe en regard."
+      ],
+      "signals": [],
+      "propre": "Le nom du récitant en graisse 400 sur deux lignes face au cercle collé à la marge donne une vraie page de titre asymétrique. Le pupitre sans ombre tient avec deux paliers de contraste seulement. Le sommaire a une marge de numéros tabulaires alignés à droite et le nom arabe en Amiri en regard du latin, ce qui en fait un vrai folio. Le colophon « Fin du sommaire · 114 sourates, 6 236 versets… » est une touche de livre réussie. Le titre courant recalculé, avec son panneau « Aller à la sourate n° » et ses raccourcis favoris, est une idée singulière et juste pour un lecteur qui pense en numéros. Ces éléments sont à garder tels quels.",
+      "correctif": "1) Trouver et supprimer la cause du débordement horizontal, sans le masquer par un overflow hidden. Il faut que الكهف à 56px, le bouton accent de 56px, « −11:38 », la méta du frontispice et le « N° ⌄ » tiennent dans 390px. Une fois ce point réglé, la diagonale arabe/action redevient le point focal. 2) Rendre le titre courant indiscutablement tapable sans l'alourdir : garder « N° ⌄ » toujours visible, et ajouter un filet fin au-dessus en plus du filet du dessous, pour qu'il se lise comme la barre d'un folio et non comme l'en-tête d'une liste. Au repos, l'afficher déjà ancré à la sourate en cours (« 18 — … · Juz 15 – 17 ») plutôt qu'à « 1 — 3 ». 3) Retirer le portrait du mini-lecteur pour ne garder que « Al-Kahf · 12:40 » et le bouton lecture/pause, conformément à la règle de l'image unique. 4) Afficher la durée totale réelle issue des métadonnées, ou la supprimer, plutôt qu'une extrapolation présentée comme exacte dans la ligne de titre."
+    }
+  },
+  "fusions": [
+    {
+      "file": "fusion.html",
+      "picks": [
+        {
+          "axis": "structure",
+          "from": "claude"
+        },
+        {
+          "axis": "palette",
+          "from": "claude"
+        },
+        {
+          "axis": "typo",
+          "from": "claude"
+        },
+        {
+          "axis": "images",
+          "from": "claude"
+        },
+        {
+          "axis": "mouvement",
+          "from": "claude"
+        }
+      ],
+      "sources": [
+        "claude"
+      ],
+      "note": "Compacter le frontispice : portrait réduit à 72-80px, nom du récitant sur une seule ligne en 28px (au lieu de 36px sur deux lignes), pour que la liste remonte vers ~450px. Garder le pupitre de Claude intact (232px, accent unique, الكهف en 56px, copy 'Mis en pause hier à 22:47'). Insérer la barre de filtre de Gemini juste sous le pupitre : champ 'Sourate ou n°' qui accepte nom ou numéro, plus la bascule 'Toutes (114) / Favoris'. Ne PAS reprendre le regroupement par Juz de Gemini (incorrect : Al-Baqarah couvre les Juz 1 à 3, pas un seul Juz) — garder une liste continue des 114 sourates, chaque ligne avec son filet séparateur, numéro tabulaire aligné à droite, nom arabe en colonne alignée à droite (pas accolé au latin). Retirer la durée totale estimée '22 h 57' (présentée comme un fait alors qu'elle est calculée) et harmoniser la casse 'Mecquoise/Médinoise' partout.",
+      "at": "2026-12-09T09:56:18.308Z"
+    }
+  ],
+  "feedback": {
+    "fusion.html": {
+      "rating": "adopted",
+      "comment": "Confirmé dans le chat : combo recommandé par le juge — pupitre/palette/typo/images/mouvement de Claude, portrait/nom compactés, barre recherche+Favoris de Gemini, sans regroupement par Juz ni titre courant redondant.",
+      "at": "2026-12-09T02:10:00.000Z"
+    }
+  },
+  "adopted": "fusion.html"
+}

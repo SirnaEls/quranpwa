@@ -2,14 +2,14 @@
   'use strict';
 
   const RECITERS = [
-    { id: 'alafasy',  name: 'Mishary Alafasy',           base: 'https://server8.mp3quran.net/afs',    photo: 'assets/reciters/alafasy.jpg' },
-    { id: 'sudais',   name: 'Abdur-Rahmaan As-Sudais',   base: 'https://server11.mp3quran.net/sds',   photo: 'assets/reciters/sudais.jpg' },
-    { id: 'husary',   name: 'Mahmoud Khalil Al-Husary',  base: 'https://server13.mp3quran.net/husr',  photo: 'assets/reciters/husary.jpg' },
-    { id: 'minshawi', name: 'Mohamed Siddiq al-Minshawi',base: 'https://server10.mp3quran.net/minsh', photo: 'assets/reciters/minshawi.jpg' },
-    { id: 'maher',    name: 'Maher Al Muaiqly',          base: 'https://server12.mp3quran.net/maher', photo: 'assets/reciters/maher.jpg' },
-    { id: 'basit',    name: 'Abdul Basit (Murattal)',    base: 'https://server7.mp3quran.net/basit',  photo: 'assets/reciters/basit.jpg' },
-    { id: 'ajamy',    name: 'Ahmed Al Ajamy',            base: 'https://server10.mp3quran.net/ajm',   photo: 'assets/reciters/ajamy.jpg' },
-    { id: 'yasser',   name: 'Yasser Al-Dossari',         base: 'https://server11.mp3quran.net/yasser',photo: 'assets/reciters/yasser.jpg' },
+    { id: 'alafasy',  name: 'Mishary Alafasy',           base: 'https://server8.mp3quran.net/afs',    photo: 'assets/reciters/alafasy.jpg',  country: 'Koweït' },
+    { id: 'sudais',   name: 'Abdur-Rahmaan As-Sudais',   base: 'https://server11.mp3quran.net/sds',   photo: 'assets/reciters/sudais.jpg',   country: 'Arabie saoudite' },
+    { id: 'husary',   name: 'Mahmoud Khalil Al-Husary',  base: 'https://server13.mp3quran.net/husr',  photo: 'assets/reciters/husary.jpg',   country: 'Égypte' },
+    { id: 'minshawi', name: 'Mohamed Siddiq al-Minshawi',base: 'https://server10.mp3quran.net/minsh', photo: 'assets/reciters/minshawi.jpg', country: 'Égypte' },
+    { id: 'maher',    name: 'Maher Al Muaiqly',          base: 'https://server12.mp3quran.net/maher', photo: 'assets/reciters/maher.jpg',    country: 'Arabie saoudite' },
+    { id: 'basit',    name: 'Abdul Basit (Murattal)',    base: 'https://server7.mp3quran.net/basit',  photo: 'assets/reciters/basit.jpg',    country: 'Égypte' },
+    { id: 'ajamy',    name: 'Ahmed Al Ajamy',            base: 'https://server10.mp3quran.net/ajm',   photo: 'assets/reciters/ajamy.jpg',    country: 'Arabie saoudite' },
+    { id: 'yasser',   name: 'Yasser Al-Dossari',         base: 'https://server11.mp3quran.net/yasser',photo: 'assets/reciters/yasser.jpg',   country: 'Arabie saoudite' },
   ];
   const DEFAULT_RECITER = RECITERS[0].id;
 
@@ -60,6 +60,14 @@
   const reciterBannerCount = $('reciter-banner-count');
   const btnShuffle = $('btn-shuffle');
   const btnShareReciter = $('btn-share-reciter');
+  const reciterResume = $('reciter-resume');
+  const reciterFilterInput = $('reciter-filter');
+  const reciterSegAll = $('reciter-seg-all');
+  const reciterSegFav = $('reciter-seg-fav');
+  const reciterCountAll = $('reciter-count-all');
+  const reciterCountFav = $('reciter-count-fav');
+  const reciterFilterEmpty = $('reciter-filter-empty');
+  const reciterColophon = $('reciter-colophon');
   const surahList = $('surah-list');
   const searchResults = $('search-results');
   const searchEmpty = $('search-empty');
@@ -67,6 +75,25 @@
   const favorisEmpty = $('favoris-empty');
   const bottomNav = $('bottom-nav');
   const playerExpandToggle = $('player-expand-toggle');
+
+  // The pupitre (resume player) appears on both Accueil and the reciter
+  // screen; both instances mirror the same playback state.
+  const pupitreInstances = [
+    {
+      wrap: homeResume,
+      photo: pupitreReciterPhoto, name: pupitreReciterName,
+      surahName: pupitreSurahName, surahNameAr: pupitreSurahNameAr, meta: pupitreSurahMeta,
+      fill: pupitreScrubberFill, signet: pupitreTimeSignet, play: pupitrePlay,
+    },
+    {
+      wrap: reciterResume,
+      photo: $('rec-pupitre-reciter-photo'), name: $('rec-pupitre-reciter-name'),
+      surahName: $('rec-pupitre-surah-name'), surahNameAr: $('rec-pupitre-surah-name-ar'), meta: $('rec-pupitre-surah-meta'),
+      fill: $('rec-pupitre-scrubber-fill'), signet: $('rec-pupitre-time-signet'), play: $('rec-pupitre-play'),
+    },
+  ];
+  const recPupitrePlay = pupitreInstances[1].play;
+  const recPupitreSeekBack = $('rec-pupitre-seek-back');
 
   const REPEAT_CYCLE = [null, 'inf', 2, 3, 5, 7, 10];
 
@@ -77,6 +104,7 @@
     screen: 'home',
     favorites: new Set(),
     lastByReciter: {}, // reciter id -> last played surah number, for the home index sub-lines
+    reciterFilter: { q: '', mode: 'all' }, // local to the reciter screen's own search/favorites toggle
     loading: false,
     repeatMode: null,   // null | 'inf' | number
     playCount: 0,       // how many times current surah has finished
@@ -211,34 +239,48 @@
   }
 
   function renderPupitre() {
-    if (!hasResume()) {
-      homeResume.hidden = true;
-      return;
-    }
-    homeResume.hidden = false;
-    const r = getReciter(state.reciter);
-    pupitreReciterPhoto.src = r.photo;
-    pupitreReciterPhoto.alt = r.name;
-    pupitreReciterName.textContent = r.name;
-    pupitreSurahName.textContent = state.current.name;
-    pupitreSurahNameAr.textContent = state.current.nameAr;
-    pupitreSurahMeta.textContent = `Sourate ${state.current.number} · ${state.current.ayahs} versets`;
-    pupitrePlay.dataset.state = btnPlay.dataset.state;
+    const show = hasResume();
+    const r = show ? getReciter(state.reciter) : null;
+    pupitreInstances.forEach(p => {
+      p.wrap.hidden = !show;
+      if (!show) return;
+      p.photo.src = r.photo;
+      p.photo.alt = r.name;
+      p.name.textContent = r.name;
+      p.surahName.textContent = state.current.name;
+      p.surahNameAr.textContent = state.current.nameAr;
+      p.meta.textContent = `Sourate ${state.current.number} · ${state.current.ayahs} versets`;
+      p.play.dataset.state = btnPlay.dataset.state;
+    });
     updatePupitreProgress();
   }
 
   function updatePupitreProgress() {
-    if (homeResume.hidden) return;
     const d = audio.duration;
     const c = audio.currentTime;
-    if (isFinite(d) && d > 0) {
-      const pct = (c / d) * 100;
-      pupitreScrubberFill.style.width = pct + '%';
-      // Keep the signet clear of the card's edges even at the very
-      // start/end of a surah, instead of letting it clip or overflow.
-      pupitreTimeSignet.style.left = Math.min(Math.max(pct, 6), 94) + '%';
-    }
-    pupitreTimeSignet.textContent = fmtTime(c);
+    const pct = isFinite(d) && d > 0 ? (c / d) * 100 : 0;
+    // Keep the signet clear of the card's edges even at the very
+    // start/end of a surah, instead of letting it clip or overflow.
+    const signetPct = Math.min(Math.max(pct, 6), 94);
+    pupitreInstances.forEach(p => {
+      if (p.wrap.hidden) return;
+      p.fill.style.width = pct + '%';
+      p.signet.style.left = signetPct + '%';
+      p.signet.textContent = fmtTime(c);
+    });
+    updateActiveRowProgress();
+  }
+
+  // The currently-playing row (if visible in the active list) gets its own
+  // thin progress line, matching the pupitre's scrubber.
+  function updateActiveRowProgress() {
+    const container = activeListContainer();
+    if (!container) return;
+    const row = container.querySelector('.surah-item.active');
+    if (!row) return;
+    const d = audio.duration;
+    const pct = isFinite(d) && d > 0 ? Math.min(1, audio.currentTime / d) : 0;
+    row.style.setProperty('--p', pct);
   }
 
   function renderHome() {
@@ -254,21 +296,19 @@
     }
     if (opts.emptyEl) opts.emptyEl.hidden = true;
     else setStatus(null);
-    const thumb = getReciter(state.reciter).photo;
     container.innerHTML = items.map(s => `
       <li class="surah-item${state.current?.number === s.number ? ' active' : ''}" data-num="${s.number}" role="button" tabindex="0" aria-label="Sourate ${s.number} : ${s.name}, ${s.translation}, ${s.ayahs} versets">
-        <div class="surah-num" aria-hidden="true"><span>${s.number}</span></div>
-        <img class="track-thumb" src="${thumb}" alt="" loading="lazy" />
-        <div class="surah-meta">
-          <p class="surah-name">${s.name}</p>
-          <div class="surah-info">${s.translation} · ${s.ayahs} versets · ${s.type === 'Meccan' ? 'Mecquoise' : 'Médinoise'}</div>
-        </div>
-        <div class="surah-name-ar" lang="ar" dir="rtl">${s.nameAr}</div>
+        <span class="surah-num" aria-hidden="true">${s.number}</span>
+        <p class="surah-name">${s.name}</p>
+        <span class="surah-name-ar" lang="ar" dir="rtl">${s.nameAr}</span>
+        <div class="surah-info">${s.translation} · ${s.ayahs} versets · ${s.type === 'Meccan' ? 'Mecquoise' : 'Médinoise'}</div>
         <button class="fav-btn${state.favorites.has(s.number) ? ' active' : ''}" data-fav="${s.number}" aria-label="Favori">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C12 20 4 15 4 9.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 20 9.5 C20 15 12 20 12 20 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </button>
+        <span class="surah-progress" aria-hidden="true"></span>
       </li>
     `).join('');
+    updateActiveRowProgress();
   }
 
   function activeListContainer() {
@@ -280,12 +320,41 @@
 
   function reRenderActiveList() {
     if (state.screen === 'reciter') {
-      renderTrackList(surahList, state.surahs);
+      applyReciterFilter();
     } else if (state.screen === 'search') {
       applySearch();
     } else if (state.screen === 'favoris') {
       renderFavorites();
     }
+  }
+
+  // Reciter screen's own filter: by name/number, and all-vs-favorites —
+  // distinct from the global Recherche tab, scoped to this reciter's list.
+  function applyReciterFilter() {
+    const q = state.reciterFilter.q.trim().toLowerCase();
+    const onlyFavs = state.reciterFilter.mode === 'fav';
+    let items = state.surahs;
+    if (onlyFavs) items = items.filter(s => state.favorites.has(s.number));
+    if (q) {
+      items = items.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        s.nameAr.includes(q) ||
+        String(s.number) === q
+      );
+    }
+    reciterCountAll.textContent = `(${state.surahs.length})`;
+    reciterCountFav.textContent = `(${state.favorites.size})`;
+    reciterColophon.hidden = !!q || onlyFavs;
+    if (!items.length) {
+      surahList.innerHTML = '';
+      reciterFilterEmpty.hidden = false;
+      reciterFilterEmpty.textContent = onlyFavs && !q
+        ? 'Aucun favori pour l’instant.'
+        : `Aucune sourate ne correspond à « ${state.reciterFilter.q.trim()} ».`;
+      return;
+    }
+    reciterFilterEmpty.hidden = true;
+    renderTrackList(surahList, items);
   }
 
   function applySearch() {
@@ -342,8 +411,19 @@
     reciterBannerPhoto.src = r.photo;
     reciterBannerPhoto.alt = r.name;
     reciterBannerName.textContent = r.name;
-    reciterBannerCount.textContent = `${state.surahs.length} sourates`;
-    renderTrackList(surahList, state.surahs);
+    reciterBannerCount.textContent = state.surahs.length
+      ? `${r.country} · ${state.surahs.length} sourates hors ligne`
+      : r.country;
+    const totalVerses = state.surahs.reduce((sum, s) => sum + s.ayahs, 0);
+    reciterColophon.textContent = totalVerses
+      ? `Fin du sommaire · ${state.surahs.length} sourates, ${totalVerses.toLocaleString('fr-FR')} versets.`
+      : '';
+    state.reciterFilter = { q: '', mode: 'all' };
+    reciterFilterInput.value = '';
+    reciterSegAll.setAttribute('aria-pressed', 'true');
+    reciterSegFav.setAttribute('aria-pressed', 'false');
+    renderPupitre();
+    applyReciterFilter();
     setScreen('reciter');
     saveState();
   }
@@ -357,7 +437,7 @@
 
   function setPlayingIcon(mode) {
     btnPlay.dataset.state = mode;
-    pupitrePlay.dataset.state = mode;
+    pupitreInstances.forEach(p => { p.play.dataset.state = mode; });
   }
 
   function updateRepeatUI() {
@@ -416,6 +496,7 @@
     playerNameAr.textContent = surah.nameAr;
     reRenderActiveList();
     if (state.screen === 'home') renderHome();
+    if (state.screen === 'reciter') renderPupitre();
 
     setPlayingIcon('loading');
     audio.src = audioUrl(surah.number);
@@ -612,6 +693,25 @@
 
   pupitrePlay.addEventListener('click', togglePlay);
   pupitreSeekBack.addEventListener('click', () => seekRelative(-10));
+  recPupitrePlay.addEventListener('click', togglePlay);
+  recPupitreSeekBack.addEventListener('click', () => seekRelative(-10));
+
+  reciterFilterInput.addEventListener('input', () => {
+    state.reciterFilter.q = reciterFilterInput.value;
+    applyReciterFilter();
+  });
+  reciterSegAll.addEventListener('click', () => {
+    state.reciterFilter.mode = 'all';
+    reciterSegAll.setAttribute('aria-pressed', 'true');
+    reciterSegFav.setAttribute('aria-pressed', 'false');
+    applyReciterFilter();
+  });
+  reciterSegFav.addEventListener('click', () => {
+    state.reciterFilter.mode = 'fav';
+    reciterSegAll.setAttribute('aria-pressed', 'false');
+    reciterSegFav.setAttribute('aria-pressed', 'true');
+    applyReciterFilter();
+  });
 
   btnReciterBack.addEventListener('click', () => setScreen('home'));
   btnShuffle.addEventListener('click', shuffleReciter);

@@ -66,23 +66,13 @@
       </main>
     </section>
 
-    <!-- Écran récitateur : bandeau + liste des sourates -->
+    <!-- Écran récitateur : frontispice + pupitre de reprise + recherche + sommaire -->
     <section id="screen-reciter" class="screen">
       <header class="header reciter-header">
         <button class="icon-btn" id="btn-reciter-back" aria-label="Retour à l'accueil">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-      </header>
-      <main class="main">
-        <div class="reciter-banner">
-          <img id="reciter-banner-photo" class="reciter-banner-photo" src="assets/reciters/alafasy.jpg" alt="" />
-          <div class="reciter-banner-text">
-            <p class="reciter-banner-label">Playlist</p>
-            <h2 id="reciter-banner-name">—</h2>
-            <p id="reciter-banner-count" class="reciter-banner-count">—</p>
-          </div>
-        </div>
-        <div class="reciter-actions">
+        <div class="reciter-header-actions">
           <button class="icon-btn" id="btn-shuffle" aria-label="Lecture aléatoire">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 H7 L17 18 H21 M17 6 H21 V10 M21 6 L14 13 M3 18 H7 L10 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -90,8 +80,59 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.8 L15.8 6.2 M8.2 13.2 L15.8 17.8" stroke="currentColor" stroke-width="1.6"/></svg>
           </button>
         </div>
+      </header>
+      <main class="main">
+        <div class="reciter-front">
+          <img id="reciter-banner-photo" class="reciter-front-photo" src="" alt="" />
+          <div class="reciter-front-text">
+            <h1 id="reciter-banner-name" class="reciter-front-name">—</h1>
+            <p id="reciter-banner-count" class="reciter-front-meta">—</p>
+          </div>
+        </div>
+
+        <div id="reciter-resume" hidden>
+          <p class="home-eyebrow">Reprendre</p>
+          <div class="pupitre">
+            <div class="pupitre-reciter">
+              <img id="rec-pupitre-reciter-photo" class="pupitre-reciter-photo" src="" alt="" />
+              <span id="rec-pupitre-reciter-name" class="pupitre-reciter-name"></span>
+            </div>
+            <div class="pupitre-title">
+              <h2 id="rec-pupitre-surah-name" class="pupitre-surah-name"></h2>
+              <p id="rec-pupitre-surah-name-ar" class="pupitre-surah-name-ar" lang="ar" dir="rtl"></p>
+            </div>
+            <p id="rec-pupitre-surah-meta" class="pupitre-surah-meta"></p>
+            <div class="pupitre-scrubber" id="rec-pupitre-scrubber" aria-hidden="true">
+              <div class="pupitre-scrubber-fill" id="rec-pupitre-scrubber-fill"></div>
+              <span class="pupitre-time-signet" id="rec-pupitre-time-signet"></span>
+            </div>
+            <div class="pupitre-controls">
+              <button class="pupitre-seek-label" id="rec-pupitre-seek-back" aria-label="Reculer 10 secondes">−10 s</button>
+              <button class="pupitre-play" id="rec-pupitre-play" data-state="play" aria-label="Lecture / pause">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="currentColor"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L11 4 L11 20 L7 20 Z M14 4 L18 4 L18 20 L14 20 Z" fill="currentColor"/></svg>
+                <svg class="icon-loading spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="14 40"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="surah-filter" role="search">
+          <div class="surah-filter-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <label class="visually-hidden" for="reciter-filter">Chercher une sourate par nom ou numéro</label>
+            <input id="reciter-filter" type="search" placeholder="Sourate ou n°" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          </div>
+          <div class="seg" role="group" aria-label="Afficher">
+            <button type="button" class="seg-btn" id="reciter-seg-all" aria-pressed="true">Toutes <span id="reciter-count-all"></span></button>
+            <button type="button" class="seg-btn" id="reciter-seg-fav" aria-pressed="false">Favoris <span id="reciter-count-fav"></span></button>
+          </div>
+        </div>
+
         <div id="status" class="status" role="status" aria-live="polite">Chargement…</div>
+        <p id="reciter-filter-empty" class="status" hidden></p>
         <ul id="surah-list" class="surah-list" aria-label="Liste des sourates"></ul>
+        <p id="reciter-colophon" class="reciter-colophon"></p>
       </main>
     </section>
 

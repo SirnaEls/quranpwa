@@ -11,6 +11,8 @@ _Ajoutées au fil des itérations (ex : "jamais plus d'un bouton primaire par é
 - **Portraits toujours circulaires**, recadrés sur le visage (`object-position` ajusté par photo, pas centré par défaut), jamais de cadre, de bordure épaisse ou de vignette carrée façon pochette d'album.
 - **La reprise d'écoute ("pupitre") domine toujours par la taille**, jamais par la couleur — elle doit être le bloc le plus grand de l'écran d'accueil, avant toute grille ou liste de découverte.
 - **Chiffres en `tabular-nums`** sur la police système — pas de famille mono dédiée dans ce projet (contrairement au token `font.mono` scaffold générique, qui alias désormais `font.display`).
+- **Jamais une estimation présentée comme un fait.** Repéré lors de l'écran récitateur (2026-12-09) : une durée totale calculée (versets × durée moyenne) affichée comme "22 h 57" sans aucun indice que c'est une estimation. Si une donnée est calculée/approximative, le dire explicitement (ex. "≈ 22 h" ou "durée estimée"), ou ne pas l'afficher du tout plutôt que de l'habiller en fait.
+- **Un seul système de repérage à la fois dans une longue liste.** Jamais deux mécanismes concurrents pour la même tâche (ex. un titre courant collant par Juz *et* une barre de recherche — choisir l'un ou l'autre selon ce qui sert le mieux le parcours, pas les deux).
 
 ## Tokens
 - Aucune valeur en dur : couleurs, polices, tailles, espacements, rayons et ombres viennent de `design/tokens.json` (variables CSS de `design/build/tokens.css` ou classes Tailwind générées).

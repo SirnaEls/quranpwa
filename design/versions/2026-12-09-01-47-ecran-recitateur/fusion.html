@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0F10">
+<title>Mishary Alafasy · 114 sourates</title>
+<link rel="stylesheet" href="/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* écart : dimensions de mise en page dérivées de l'échelle space (aucune valeur libre dans les règles) */
+  :root {
+    --app-w: 24.375rem;                                       /* 390px, cadre mobile de référence */
+    --page-x: calc(var(--spacing-4) + var(--spacing-1));      /* 20px, marge de page */
+    --size-portrait: calc(var(--spacing-16) + var(--spacing-2)); /* 72px, portrait du frontispice compacté */
+    --size-play: calc(var(--spacing-12) + var(--spacing-2));  /* 56px, bouton Reprendre */
+    --size-target: calc(var(--spacing-8) + var(--spacing-3)); /* 44px, cible tactile minimale */
+    --size-row: var(--spacing-16);                            /* 64px, entrée du sommaire */
+    --size-margin-num: var(--spacing-8);                      /* 32px, marge des numéros */
+    --size-nav: calc(var(--spacing-12) + var(--spacing-2));   /* 56px, navigation basse */
+    --size-mini: calc(var(--spacing-12) + var(--spacing-2));  /* 56px, mini-lecteur docké */
+    --size-icon: calc(var(--spacing-4) + var(--spacing-1));   /* 20px, cœur et icônes de nav */
+    --hairline: 1px;                                          /* filets */
+    --track: 2px;                                             /* scrubber et barres de progression */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--color-bg); color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  img { display: block; }
+  [hidden] { display: none !important; }
+  .tnum { font-variant-numeric: var(--font-feature-tabular-nums); }
+  :focus-visible { outline: var(--track) solid var(--color-focus); outline-offset: var(--track); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .app {
+    max-width: var(--app-w);
+    margin-inline: auto;
+    padding-bottom: calc(var(--size-nav) + var(--size-mini) + var(--spacing-8) + env(safe-area-inset-bottom));
+  }
+
+  /* ───── Barre haute ───── */
+  .topbar {
+    height: var(--size-target);
+    display: flex;
+    align-items: center;
+    padding-inline: calc(var(--page-x) - var(--spacing-2));
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: var(--spacing-1);
+    min-height: var(--size-target);
+    padding-inline: var(--spacing-2);
+    color: var(--color-muted);
+    text-decoration: none;
+    font-size: var(--text-base);
+    border-radius: var(--radius-md);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .back:hover { color: var(--color-fg); }
+  .back svg { width: var(--size-icon); height: var(--size-icon); margin-left: calc(var(--spacing-1) * -1); }
+
+  /* ───── Frontispice compacté : portrait 72px, nom sur une ligne ───── */
+  .front {
+    display: grid;
+    grid-template-columns: var(--size-portrait) minmax(0, 1fr);
+    column-gap: var(--spacing-4);
+    align-items: center;
+    padding: var(--spacing-2) var(--page-x) var(--spacing-4);
+  }
+  .portrait {
+    width: var(--size-portrait);
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    object-position: 50% 30%;
+    background: var(--color-surface-2);
+  }
+  .front h1 {
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .front-meta {
+    margin: var(--spacing-1) 0 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-muted);
+  }
+
+  /* ───── Pupitre de reprise (inchangé) ───── */
+  .pupitre {
+    margin-inline: var(--spacing-4);
+    padding: var(--page-x);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-none);
+  }
+  .pup-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--spacing-3);
+    align-items: baseline;
+  }
+  .pup-title {
+    margin: 0;
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .pup-ar {
+    font-family: var(--font-arabic);
+    font-size: var(--text-arabic-display);
+    font-weight: 400;
+    line-height: var(--leading-tight);
+    color: var(--color-fg);
+  }
+  .pup-meta {
+    margin: var(--spacing-1) 0 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-muted);
+  }
+  .pup-swap { transition: opacity var(--duration-fast) var(--ease-out); }
+  .pup-swap.is-out { opacity: 0; }
+
+  .scrub {
+    --p: 0;
+    position: relative;
+    height: var(--size-target);
+    margin-top: var(--spacing-3);
+    cursor: pointer;
+    touch-action: none;
+    border-radius: var(--radius-md);
+  }
+  .scrub::before, .scrub-fill {
+    content: "";
+    position: absolute; left: 0; top: 50%;
+    height: var(--track);
+    margin-top: calc(var(--track) / -2);
+    border-radius: var(--radius-full);
+  }
+  .scrub::before { right: 0; background: var(--color-surface-2); }
+  .scrub-fill { width: calc(var(--p) * 100%); background: var(--color-fg); }
+  .scrub-thumb {
+    position: absolute; top: 50%; left: calc(var(--p) * 100%);
+    width: var(--spacing-3); height: var(--spacing-3);
+    margin: calc(var(--spacing-3) / -2) 0 0 calc(var(--spacing-3) / -2);
+    border-radius: var(--radius-full);
+    background: var(--color-fg);
+    transform: scale(0);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  .scrub:hover .scrub-thumb, .scrub:focus-visible .scrub-thumb, .scrub.is-drag .scrub-thumb { transform: scale(1); }
+  .scrub:focus-visible { outline-offset: 0; }
+  .times {
+    display: flex; justify-content: space-between;
+    margin-top: calc(var(--spacing-2) * -1);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+  .pup-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-4);
+  }
+  .status { margin: 0; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-muted); }
+  .btn-play {
+    flex: none;
+    width: var(--size-play); height: var(--size-play);
+    display: grid; place-items: center;
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+  .btn-play:active { transform: scale(0.94); }
+  .btn-play:focus-visible { outline-offset: calc(var(--track) * 2); }
+  .btn-play svg { width: var(--spacing-6); height: var(--spacing-6); fill: currentColor; }
+
+  /* ───── Barre de filtre : champ + bascule Toutes / Favoris ───── */
+  .filter {
+    display: flex; align-items: center; gap: var(--spacing-2);
+    margin: var(--spacing-3) var(--spacing-4) 0;
+    scroll-margin-top: var(--spacing-3);
+  }
+  .field { position: relative; flex: 1; min-width: 0; }
+  .field-icon {
+    position: absolute; left: var(--spacing-3); top: 50%;
+    width: var(--spacing-4); height: var(--spacing-4);
+    transform: translateY(-50%);
+    color: var(--color-muted);
+    pointer-events: none;
+  }
+  .field input {
+    width: 100%;
+    height: var(--size-target);
+    padding: 0 var(--spacing-2) 0 calc(var(--spacing-3) + var(--spacing-4) + var(--spacing-2));
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    font-size: var(--text-md);
+    font-variant-numeric: var(--font-feature-tabular-nums);
+    -webkit-appearance: none; appearance: none;
+  }
+  .field input::placeholder { color: var(--color-muted); opacity: 1; }
+  .field input:not(:placeholder-shown) { padding-right: var(--size-target); }
+  .field input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .field input:focus-visible { outline-offset: 0; }
+  .field-clear {
+    position: absolute; right: 0; top: 0;
+    width: var(--size-target); height: var(--size-target);
+    display: grid; place-items: center;
+    color: var(--color-muted);
+    border-radius: var(--radius-md);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .field-clear:hover { color: var(--color-fg); }
+  .field-clear svg { width: var(--spacing-4); height: var(--spacing-4); }
+
+  .seg {
+    flex: none;
+    display: flex;
+    height: var(--size-target);
+    padding: calc(var(--track) + var(--hairline));
+    border: var(--hairline) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .seg button {
+    padding-inline: var(--spacing-2);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  .seg button:hover { color: var(--color-fg); }
+  .seg button[aria-pressed="true"] { background: var(--color-surface-2); color: var(--color-fg); }
+  .seg button:focus-visible { outline-offset: 0; }
+
+  /* ───── Titre courant (signature) ───── */
+  .runhead {
+    position: sticky; top: 0; z-index: 5;
+    margin-top: var(--spacing-2);
+    background: var(--color-bg);
+    border-bottom: var(--hairline) solid var(--color-border);
+  }
+  .runhead-btn {
+    width: 100%;
+    min-height: var(--size-target);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--spacing-3);
+    padding-inline: var(--page-x);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .runhead-btn:focus-visible { outline-offset: calc(var(--track) * -1); }
+  .rh-range { display: inline-block; color: var(--color-fg); }
+  .rh-right { display: flex; align-items: center; gap: var(--spacing-3); color: var(--color-muted); }
+  .rh-juz { display: inline-block; }
+  .rh-sep { width: var(--hairline); height: var(--spacing-4); background: var(--color-border); }
+  .rh-go { display: inline-flex; align-items: center; }
+  .rh-go svg { width: var(--spacing-4); height: var(--spacing-4); }
+
+  /* ───── Sommaire continu des 114 sourates ───── */
+  .toc { list-style: none; margin: 0; padding: 0 var(--spacing-2) 0 0; }
+  .row {
+    --p: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size-target);
+    align-items: center;
+    height: var(--size-row);
+    scroll-margin-top: calc(var(--size-target) + var(--hairline));
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .row::after {
+    content: "";
+    position: absolute; bottom: 0; right: 0;
+    left: calc(var(--size-margin-num) + var(--spacing-3));
+    height: var(--hairline);
+    background: var(--color-border);
+  }
+  .row-main {
+    height: 100%;
+    display: grid;
+    grid-template-columns: var(--size-margin-num) minmax(0, 1fr) auto;
+    grid-template-areas: "num name ar" ". meta .";
+    column-gap: var(--spacing-3);
+    align-items: baseline;
+    align-content: center;
+    padding-right: var(--spacing-2);
+    text-align: left;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .row-main:active { background: var(--color-surface-2); }
+  .row-main:focus-visible { outline-offset: calc(var(--track) * -1); }
+  .row-num {
+    grid-area: num;
+    text-align: right;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .row-name {
+    grid-area: name;
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .row-meta { grid-area: meta; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-muted); }
+  .row-ar {
+    grid-area: ar;
+    font-family: var(--font-arabic);
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+    text-align: right;
+  }
+  .row-progress {
+    display: none;
+    position: absolute; bottom: 0; right: 0; z-index: 1;
+    left: calc(var(--size-margin-num) + var(--spacing-3));
+    height: var(--track);
+    background: var(--color-fg);
+    transform-origin: left center;
+    transform: scaleX(var(--p));
+  }
+  .row.is-current .row-num { color: var(--color-fg); }
+  .row.is-current .row-progress { display: block; }
+  .row.is-flash { animation: flash calc(var(--duration-base) * 5) var(--ease-out); }
+  @keyframes flash { from { background-color: var(--color-surface-2); } to { background-color: transparent; } }
+  @media (hover: hover) { .row:hover, .runhead-btn:hover { background-color: var(--color-surface); } }
+
+  .fav {
+    width: var(--size-target); height: var(--size-target);
+    display: grid; place-items: center;
+    border-radius: var(--radius-full);
+    color: var(--color-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .fav:hover { color: var(--color-fg); }
+  .fav svg { width: var(--size-icon); height: var(--size-icon); }
+  .fav path { fill: currentColor; fill-opacity: 0; transition: fill-opacity var(--duration-fast) var(--ease-out); }
+  .fav[aria-pressed="true"] { color: var(--color-fg); }
+  .fav[aria-pressed="true"] path { fill-opacity: 1; }
+
+  /* ───── États vides du filtre ───── */
+  .toc-empty {
+    padding: var(--spacing-8) var(--page-x) var(--spacing-8) calc(var(--size-margin-num) + var(--spacing-3));
+    animation: rise var(--duration-base) var(--ease-out);
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(var(--spacing-1)); } }
+  .toc-empty-title { margin: 0; font-size: var(--text-md); line-height: var(--leading-snug); }
+  .toc-empty-text { margin: var(--spacing-1) 0 0; font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-muted); }
+  .toc-empty-text svg { width: var(--spacing-4); height: var(--spacing-4); vertical-align: -0.2em; }
+  .toc-empty-btn {
+    margin-top: var(--spacing-3);
+    min-height: var(--size-target);
+    padding-inline: var(--spacing-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .toc-empty-btn:hover { background: var(--color-surface-2); }
+
+  .colophon {
+    margin: var(--spacing-8) var(--page-x) 0;
+    padding-left: calc(var(--size-margin-num) + var(--spacing-3) - var(--page-x));
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+    color: var(--color-muted);
+  }
+
+  /* ───── Mini-lecteur docké ───── */
+  .mini {
+    --p: 0;
+    position: fixed; z-index: 8;
+    left: 0; right: 0; margin-inline: auto;
+    bottom: calc(var(--size-nav) + env(safe-area-inset-bottom) + var(--spacing-2));
+    width: calc(100% - var(--spacing-4));
+    max-width: calc(var(--app-w) - var(--spacing-4));
+    height: var(--size-mini);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size-target);
+    align-items: center;
+    padding-right: var(--spacing-1);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transform: translateY(var(--size-mini));
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base);
+  }
+  .mini.is-visible { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+  .mini-main {
+    height: 100%; min-width: 0;
+    display: flex; align-items: center; gap: var(--spacing-3);
+    padding-left: var(--spacing-2);
+    text-align: left;
+  }
+  .mini-main:focus-visible, .mini-play:focus-visible { outline-offset: calc(var(--track) * -1); }
+  .mini-img {
+    width: var(--spacing-8); height: var(--spacing-8);
+    border-radius: var(--radius-full);
+    object-fit: cover; object-position: 50% 30%;
+    flex: none;
+    background: var(--color-surface-2);
+  }
+  .mini-text { min-width: 0; display: flex; flex-direction: column; line-height: var(--leading-snug); }
+  .mini-title { font-size: var(--text-base); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-sub { font-size: var(--text-sm); color: var(--color-muted); }
+  .mini-play {
+    width: var(--size-target); height: var(--size-target);
+    display: grid; place-items: center;
+    border-radius: var(--radius-full);
+    color: var(--color-fg);
+  }
+  .mini-play svg { width: var(--spacing-6); height: var(--spacing-6); fill: currentColor; }
+  .mini-progress {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: var(--track);
+    background: var(--color-fg);
+    transform-origin: left center;
+    transform: scaleX(var(--p));
+  }
+
+  /* ───── Navigation basse ───── */
+  .tabbar {
+    position: fixed; z-index: 9; left: 0; right: 0; bottom: 0;
+    background: var(--color-bg);
+    border-top: var(--hairline) solid var(--color-border);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tabbar ul { max-width: var(--app-w); margin: 0 auto; padding: 0; list-style: none; display: flex; }
+  .tabbar li { flex: 1; }
+  .tab {
+    min-height: var(--size-nav);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--spacing-1);
+    color: var(--color-muted);
+    text-decoration: none;
+    font-size: var(--text-2xs);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  .tab:hover, .tab[aria-current="page"] { color: var(--color-fg); }
+  .tab:focus-visible { outline-offset: calc(var(--track) * -1); }
+  .tab svg { width: var(--size-icon); height: var(--size-icon); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <nav class="topbar" aria-label="Retour">
+    <a class="back" href="#accueil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>
+      Accueil
+    </a>
+  </nav>
+
+  <main>
+    <!-- Frontispice compacté -->
+    <header class="front">
+      <img class="portrait" src="/design/assets/photo-recitateur-mishary-alafasy.jpg" alt="Portrait de Mishary Alafasy" width="72" height="72">
+      <div>
+        <h1>Mishary Alafasy</h1>
+        <p class="front-meta tnum">Koweït · Murattal · 114 sourates hors ligne</p>
+      </div>
+    </header>
+
+    <!-- Pupitre de reprise -->
+    <section class="pupitre" id="pupitre" aria-labelledby="pup-title">
+      <div class="pup-head">
+        <h2 class="pup-title pup-swap" id="pup-title">Al-Kahf</h2>
+        <span class="pup-ar pup-swap" id="pup-ar" lang="ar" dir="rtl">الكهف</span>
+      </div>
+      <p class="pup-meta tnum pup-swap" id="pup-meta">Sourate 18 · 110 versets · Mecquoise</p>
+
+      <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Position dans Al-Kahf"
+           aria-valuemin="0" aria-valuemax="1458" aria-valuenow="760" aria-valuetext="12 min 40 s sur 24 min 18 s">
+        <span class="scrub-fill"></span><span class="scrub-thumb"></span>
+      </div>
+      <div class="times tnum" aria-hidden="true">
+        <span id="t-elapsed">12:40</span><span id="t-remain">−11:38</span>
+      </div>
+
+      <div class="pup-foot">
+        <p class="status" id="status" aria-live="polite">Mis en pause hier à 22:47</p>
+        <button class="btn-play" id="btn-play" type="button" aria-label="Reprendre Al-Kahf">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="morph"><path/><path/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Barre de filtre -->
+    <div class="filter" id="filter" role="search">
+      <div class="field">
+        <label class="sr-only" for="q">Chercher une sourate par nom ou numéro</label>
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20" y2="20"/></svg>
+        <input id="q" type="search" placeholder="Sourate ou n°" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <button class="field-clear" id="q-clear" type="button" aria-label="Effacer la recherche" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg>
+        </button>
+      </div>
+      <div class="seg" role="group" aria-label="Afficher">
+        <button type="button" id="seg-all" aria-pressed="true">Toutes <span class="tnum">(114)</span></button>
+        <button type="button" id="seg-fav" aria-pressed="false">Favoris <span class="tnum" id="fav-count">(4)</span></button>
+      </div>
+    </div>
+    <p class="sr-only" id="results-live" aria-live="polite"></p>
+
+    <!-- Titre courant collant -->
+    <div class="runhead" id="runhead">
+      <button class="runhead-btn tnum" id="rh-btn" type="button">
+        <span class="rh-range" id="rh-range">1 — 7</span>
+        <span class="rh-right">
+          <span class="rh-juz" id="rh-juz">Juz 1 – 8</span>
+          <span class="rh-sep" id="rh-sep" aria-hidden="true"></span>
+          <span class="rh-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20" y2="20"/></svg>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <h2 class="sr-only">Sommaire des 114 sourates récitées par Mishary Alafasy</h2>
+    <ol class="toc" id="toc"></ol>
+
+    <div class="toc-empty" id="toc-empty" hidden>
+      <p class="toc-empty-title" id="empty-title"></p>
+      <p class="toc-empty-text" id="empty-text"></p>
+      <button class="toc-empty-btn" id="empty-btn" type="button" hidden></button>
+    </div>
+
+    <p class="colophon tnum" id="colophon">Fin du sommaire · 114 sourates, 6 236 versets · récitation murattal de Mishary Alafasy, enregistrée sur l'appareil.</p>
+  </main>
+</div>
+
+<!-- Mini-lecteur docké : n'apparaît que quand le pupitre est hors champ -->
+<div class="mini" id="mini" inert>
+  <button class="mini-main" id="mini-main" type="button" aria-label="Revenir au pupitre de lecture">
+    <img class="mini-img" src="/design/assets/photo-recitateur-mishary-alafasy.jpg" alt="" width="32" height="32">
+    <span class="mini-text">
+      <span class="mini-title" id="mini-title">Al-Kahf</span>
+      <span class="mini-sub tnum" id="mini-sub">12:40 / 24:18</span>
+    </span>
+  </button>
+  <button class="mini-play" id="mini-play" type="button" aria-label="Reprendre Al-Kahf">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="morph"><path/><path/></svg>
+  </button>
+  <span class="mini-progress" aria-hidden="true"></span>
+</div>
+
+<nav class="tabbar" aria-label="Navigation principale">
+  <ul>
+    <li><a class="tab" href="#accueil" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>
+      Accueil</a></li>
+    <li><a class="tab" href="#recherche">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20" y2="20"/></svg>
+      Recherche</a></li>
+    <li><a class="tab" href="#favoris">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.9 13.4a4.6 4.6 0 0 1 6.5-6.6l.6.6.6-.6a4.6 4.6 0 0 1 6.5 6.6Z"/></svg>
+      Favoris</a></li>
+  </ul>
+</nav>
+
+<script>
+(() => {
+  /* ── Données : nom latin | nom arabe | versets | juz de début ── */
+  const RAW = `Al-Fatiha|الفاتحة|7|1
+Al-Baqarah|البقرة|286|1
+Ali 'Imran|آل عمران|200|3
+An-Nisa|النساء|176|4
+Al-Ma'idah|المائدة|120|6
+Al-An'am|الأنعام|165|7
+Al-A'raf|الأعراف|206|8
+Al-Anfal|الأنفال|75|9
+At-Tawbah|التوبة|129|10
+Yunus|يونس|109|11
+Hud|هود|123|11
+Yusuf|يوسف|111|12
+Ar-Ra'd|الرعد|43|13
+Ibrahim|إبراهيم|52|13
+Al-Hijr|الحجر|99|14
+An-Nahl|النحل|128|14
+Al-Isra|الإسراء|111|15
+Al-Kahf|الكهف|110|15
+Maryam|مريم|98|16
+Ta-Ha|طه|135|16
+Al-Anbiya|الأنبياء|112|17
+Al-Hajj|الحج|78|17
+Al-Mu'minun|المؤمنون|118|18
+An-Nur|النور|64|18
+Al-Furqan|الفرقان|77|18
+Ash-Shu'ara|الشعراء|227|19
+An-Naml|النمل|93|19
+Al-Qasas|القصص|88|20
+Al-'Ankabut|العنكبوت|69|20
+Ar-Rum|الروم|60|21
+Luqman|لقمان|34|21
+As-Sajdah|السجدة|30|21
+Al-Ahzab|الأحزاب|73|21
+Saba|سبأ|54|22
+Fatir|فاطر|45|22
+Ya-Sin|يس|83|22
+As-Saffat|الصافات|182|23
+Sad|ص|88|23
+Az-Zumar|الزمر|75|23
+Ghafir|غافر|85|24
+Fussilat|فصلت|54|24
+Ash-Shura|الشورى|53|25
+Az-Zukhruf|الزخرف|89|25
+Ad-Dukhan|الدخان|59|25
+Al-Jathiyah|الجاثية|37|25
+Al-Ahqaf|الأحقاف|35|26
+Muhammad|محمد|38|26
+Al-Fath|الفتح|29|26
+Al-Hujurat|الحجرات|18|26
+Qaf|ق|45|26
+Adh-Dhariyat|الذاريات|60|26
+At-Tur|الطور|49|27
+An-Najm|النجم|62|27
+Al-Qamar|القمر|55|27
+Ar-Rahman|الرحمن|78|27
+Al-Waqi'ah|الواقعة|96|27
+Al-Hadid|الحديد|29|27
+Al-Mujadilah|المجادلة|22|28
+Al-Hashr|الحشر|24|28
+Al-Mumtahanah|الممتحنة|13|28
+As-Saff|الصف|14|28
+Al-Jumu'ah|الجمعة|11|28
+Al-Munafiqun|المنافقون|11|28
+At-Taghabun|التغابن|18|28
+At-Talaq|الطلاق|12|28
+At-Tahrim|التحريم|12|28
+Al-Mulk|الملك|30|29
+Al-Qalam|القلم|52|29
+Al-Haqqah|الحاقة|52|29
+Al-Ma'arij|المعارج|44|29
+Nuh|نوح|28|29
+Al-Jinn|الجن|28|29
+Al-Muzzammil|المزمل|20|29
+Al-Muddaththir|المدثر|56|29
+Al-Qiyamah|القيامة|40|29
+Al-Insan|الإنسان|31|29
+Al-Mursalat|المرسلات|50|29
+An-Naba|النبأ|40|30
+An-Nazi'at|النازعات|46|30
+'Abasa|عبس|42|30
+At-Takwir|التكوير|29|30
+Al-Infitar|الانفطار|19|30
+Al-Mutaffifin|المطففين|36|30
+Al-Inshiqaq|الانشقاق|25|30
+Al-Buruj|البروج|22|30
+At-Tariq|الطارق|17|30
+Al-A'la|الأعلى|19|30
+Al-Ghashiyah|الغاشية|26|30
+Al-Fajr|الفجر|30|30
+Al-Balad|البلد|20|30
+Ash-Shams|الشمس|15|30
+Al-Layl|الليل|21|30
+Ad-Duha|الضحى|11|30
+Ash-Sharh|الشرح|8|30
+At-Tin|التين|8|30
+Al-'Alaq|العلق|19|30
+Al-Qadr|القدر|5|30
+Al-Bayyinah|البينة|8|30
+Az-Zalzalah|الزلزلة|8|30
+Al-'Adiyat|العاديات|11|30
+Al-Qari'ah|القارعة|11|30
+At-Takathur|التكاثر|8|30
+Al-'Asr|العصر|3|30
+Al-Humazah|الهمزة|9|30
+Al-Fil|الفيل|5|30
+Quraysh|قريش|4|30
+Al-Ma'un|الماعون|7|30
+Al-Kawthar|الكوثر|3|30
+Al-Kafirun|الكافرون|6|30
+An-Nasr|النصر|3|30
+Al-Masad|المسد|5|30
+Al-Ikhlas|الإخلاص|4|30
+Al-Falaq|الفلق|5|30
+An-Nas|الناس|6|30`;
+
+  const MEDINAN = new Set([2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110]);
+  /* Sourates qui ouvrent un juz dès leur premier verset */
+  const JUZ_OPENS = new Set([1,15,17,21,23,46,58,67,78]);
+
+  const norm = t => t.toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/[\s'’`ʿʾ\-]/g, '');
+
+  const S = RAW.trim().split('\n').map((line, i) => {
+    const [lat, ar, v, j] = line.split('|');
+    const n = i + 1, verses = +v;
+    /* Durée réelle d'Al-Kahf ; les autres servent uniquement à simuler la lecture, jamais affichées comme un total. */
+    return { n, lat, ar, verses, juz: +j, key: norm(lat), type: MEDINAN.has(n) ? 'Médinoise' : 'Mecquoise',
+             dur: n === 18 ? 1458 : Math.round(verses * 13.25) };
+  });
+  const endJuz = n => n === 114 ? 30 : (JUZ_OPENS.has(n + 1) ? S[n].juz - 1 : S[n].juz);
+
+  /* ── État ── */
+  const state = { cur: 18, time: 760, playing: false, timer: null, favs: new Set([18, 36, 55, 67]) };
+  const view = { q: '', mode: 'all' };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const css = getComputedStyle(document.documentElement);
+  const DUR_BASE = parseFloat(css.getPropertyValue('--duration-base')) || 200;
+  const DUR_FAST = parseFloat(css.getPropertyValue('--duration-fast')) || 120;
+  const EASE_OUT = css.getPropertyValue('--ease-out').trim() || 'ease-out';
+  const $ = id => document.getElementById(id);
+
+  const fmt = s => {
+    s = Math.max(0, Math.round(s));
+    const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = String(s % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+  };
+  const spoken = s => { const m = Math.floor(s / 60), sec = Math.round(s % 60); return `${m} min ${sec} s`; };
+
+  /* ── Sommaire ── */
+  const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.9 13.4a4.6 4.6 0 0 1 6.5-6.6l.6.6.6-.6a4.6 4.6 0 0 1 6.5 6.6Z"/></svg>';
+  const toc = $('toc');
+  toc.innerHTML = S.map(s => `
+    <li class="row" id="s-${s.n}" data-n="${s.n}">
+      <button class="row-main" type="button" aria-label="Écouter ${s.lat}, sourate ${s.n}, ${s.verses} versets, ${s.type}">
+        <span class="row-num tnum" aria-hidden="true">${s.n}</span>
+        <span class="row-name" aria-hidden="true">${s.lat}</span>
+        <span class="row-ar" lang="ar" dir="rtl" aria-hidden="true">${s.ar}</span>
+        <span class="row-meta tnum" aria-hidden="true">${s.verses} versets · ${s.type}</span>
+      </button>
+      <button class="fav" type="button" aria-pressed="${state.favs.has(s.n)}" aria-label="Favori : ${s.lat}">${HEART}</button>
+      <span class="row-progress" aria-hidden="true"></span>
+    </li>`).join('');
+  const rowEl = n => $('s-' + n);
+
+  /* ── Morph lecture ↔ pause (interpolation de tracé, léger dépassement) ── */
+  const PLAY  = [[8,5, 13.5,8.5, 13.5,15.5, 8,19], [13.5,8.5, 19,12, 19,12, 13.5,15.5]];
+  const PAUSE = [[7,5, 10.5,5, 10.5,19, 7,19],     [13.5,5, 17,5, 17,19, 13.5,19]];
+  const toD = a => `M${a[0]} ${a[1]}L${a[2]} ${a[3]}L${a[4]} ${a[5]}L${a[6]} ${a[7]}Z`;
+  const draw = (svg, p) => svg.querySelectorAll('path').forEach((path, i) =>
+    path.setAttribute('d', toD(PLAY[i].map((v, k) => v + (PAUSE[i][k] - v) * p))));
+  const back = t => { const c1 = 1.2, c3 = c1 + 1; return 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2; };
+  const icons = [...document.querySelectorAll('.morph')];
+  icons.forEach(svg => { svg._p = 0; draw(svg, 0); });
+  const morph = target => icons.forEach(svg => {
+    cancelAnimationFrame(svg._raf);
+    const from = svg._p;
+    if (reduced.matches || from === target) { svg._p = target; draw(svg, target); return; }
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / DUR_BASE);
+      draw(svg, from + (target - from) * back(t));
+      if (t < 1) svg._raf = requestAnimationFrame(step); else svg._p = target;
+    };
+    svg._raf = requestAnimationFrame(step);
+  });
+
+  /* ── Rendu du temps ── */
+  const scrub = $('scrub'), mini = $('mini');
+  const renderTime = () => {
+    const s = S[state.cur - 1], p = Math.min(1, state.time / s.dur);
+    scrub.style.setProperty('--p', p);
+    scrub.setAttribute('aria-valuemax', s.dur);
+    scrub.setAttribute('aria-valuenow', Math.round(state.time));
+    scrub.setAttribute('aria-valuetext', `${spoken(state.time)} sur ${spoken(s.dur)}`);
+    $('t-elapsed').textContent = fmt(state.time);
+    $('t-remain').textContent = '−' + fmt(s.dur - state.time);
+    $('mini-sub').textContent = `${fmt(state.time)} / ${fmt(s.dur)}`;
+    mini.style.setProperty('--p', p);
+    rowEl(state.cur).style.setProperty('--p', p);
+  };
+
+  const renderLabels = () => {
+    const s = S[state.cur - 1];
+    const verb = state.playing ? 'Mettre en pause' : (state.time > 0 ? 'Reprendre' : 'Écouter');
+    $('btn-play').setAttribute('aria-label', `${verb} ${s.lat}`);
+    $('mini-play').setAttribute('aria-label', `${verb} ${s.lat}`);
+    scrub.setAttribute('aria-label', `Position dans ${s.lat}`);
+  };
+
+  const renderSurah = (animate) => {
+    const s = S[state.cur - 1];
+    const apply = () => {
+      $('pup-title').textContent = s.lat;
+      $('pup-ar').textContent = s.ar;
+      $('pup-meta').textContent = `Sourate ${s.n} · ${s.verses} versets · ${s.type}`;
+      $('mini-title').textContent = s.lat;
+    };
+    const swaps = document.querySelectorAll('.pup-swap');
+    if (animate && !reduced.matches) {
+      swaps.forEach(el => el.classList.add('is-out'));
+      setTimeout(() => { apply(); swaps.forEach(el => el.classList.remove('is-out')); }, DUR_FAST);
+    } else apply();
+    document.querySelectorAll('.row.is-current').forEach(li => {
+      li.classList.remove('is-current'); li.querySelector('.row-main').removeAttribute('aria-current');
+    });
+    const li = rowEl(state.cur);
+    li.classList.add('is-current');
+    li.querySelector('.row-main').setAttribute('aria-current', 'true');
+    renderLabels(); renderTime();
+  };
+
+  /* ── Lecture ── */
+  const setPlaying = on => {
+    state.playing = on;
+    clearInterval(state.timer);
+    if (on) {
+      state.timer = setInterval(() => {
+        state.time += 1;
+        if (state.time >= S[state.cur - 1].dur) {
+          if (state.cur < 114) { state.cur += 1; state.time = 0; renderSurah(true); }
+          else { state.time = S[113].dur; setPlaying(false); }
+        }
+        renderTime();
+      }, 1000);
+    }
+    $('status').textContent = on ? 'En lecture · Murattal' : `En pause à ${fmt(state.time)}`;
+    morph(on ? 1 : 0);
+    renderLabels();
+  };
+
+  const selectSurah = n => {
+    if (n === state.cur) { setPlaying(!state.playing); return; }
+    state.cur = n; state.time = 0;
+    renderSurah(true);
+    setPlaying(true);
+  };
+
+  $('btn-play').addEventListener('click', () => setPlaying(!state.playing));
+  $('mini-play').addEventListener('click', () => setPlaying(!state.playing));
+  $('mini-main').addEventListener('click', () => {
+    $('pupitre').scrollIntoView({ block: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
+    $('btn-play').focus({ preventScroll: true });
+  });
+
+  toc.addEventListener('click', e => {
+    const li = e.target.closest('.row'); if (!li) return;
+    const n = +li.dataset.n;
+    const fav = e.target.closest('.fav');
+    if (fav) {
+      const on = !state.favs.has(n);
+      on ? state.favs.add(n) : state.favs.delete(n);
+      fav.setAttribute('aria-pressed', on);
+      $('fav-count').textContent = `(${state.favs.size})`;
+      if (view.mode === 'fav') applyFilter();
+      return;
+    }
+    if (e.target.closest('.row-main')) selectSurah(n);
+  });
+
+  /* ── Scrubber ── */
+  const seek = e => {
+    const r = scrub.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    state.time = Math.round(ratio * S[state.cur - 1].dur);
+    renderTime();
+  };
+  scrub.addEventListener('pointerdown', e => { scrub.setPointerCapture(e.pointerId); scrub.classList.add('is-drag'); seek(e); });
+  scrub.addEventListener('pointermove', e => { if (scrub.classList.contains('is-drag')) seek(e); });
+  ['pointerup', 'pointercancel'].forEach(t => scrub.addEventListener(t, () => scrub.classList.remove('is-drag')));
+  scrub.addEventListener('keydown', e => {
+    const d = S[state.cur - 1].dur;
+    const map = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 };
+    if (e.key in map) state.time = Math.min(d - 1, Math.max(0, state.time + map[e.key]));
+    else if (e.key === 'Home') state.time = 0;
+    else if (e.key === 'End') state.time = d - 1;
+    else return;
+    e.preventDefault(); renderTime();
+  });
+
+  /* ── Titre courant : plage visible recalculée au défilement ── */
+  const rh = $('runhead'), rhBtn = $('rh-btn'), rhRange = $('rh-range'), rhJuz = $('rh-juz'), rhSep = $('rh-sep');
+  const tabbar = document.querySelector('.tabbar');
+  let lastFirst = 0;
+  const tick = (el, text, dir) => {
+    if (el.textContent === text) return;
+    el.textContent = text;
+    if (!reduced.matches && el.animate) {
+      el.animate([{ transform: `translateY(${dir * 6}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+                 { duration: DUR_FAST, easing: EASE_OUT });
+    }
+  };
+  const updateRange = () => {
+    const vis = [...toc.children].filter(li => !li.hidden);
+    if (!vis.length) {
+      tick(rhRange, 'Aucun résultat', 1); rhJuz.textContent = ''; rhSep.hidden = true;
+      rhBtn.setAttribute('aria-label', 'Aucun résultat. Chercher une sourate par nom ou numéro');
+      return;
+    }
+    rhSep.hidden = false;
+    const rowH = vis[0].offsetHeight;
+    const listTop = toc.getBoundingClientRect().top;
+    const headBottom = rh.getBoundingClientRect().bottom;
+    const limit = window.innerHeight - tabbar.offsetHeight -
+      (mini.classList.contains('is-visible') ? mini.offsetHeight + 8 : 0);
+    let fi = Math.floor((Math.max(headBottom, listTop) - listTop) / rowH + 0.5);
+    let la = Math.floor((limit - listTop) / rowH - 0.5);
+    fi = Math.min(vis.length - 1, Math.max(0, fi));
+    la = Math.min(vis.length - 1, Math.max(fi, la));
+    const a = +vis[fi].dataset.n, b = +vis[la].dataset.n;
+    const dir = a >= lastFirst ? 1 : -1; lastFirst = a;
+    const j1 = S[a - 1].juz, j2 = endJuz(b);
+    tick(rhRange, a === b ? `${a}` : `${a} — ${b}`, dir);
+    tick(rhJuz, j1 === j2 ? `Juz ${j1}` : `Juz ${j1} – ${j2}`, dir);
+    rhBtn.setAttribute('aria-label',
+      `Sourates ${a} à ${b}, juz ${j1}${j1 === j2 ? '' : ' à ' + j2}. Chercher une sourate par nom ou numéro`);
+  };
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { updateRange(); ticking = false; }); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+
+  /* ── Filtre : nom ou numéro, Toutes / Favoris ── */
+  const input = $('q'), clear = $('q-clear'), filterBar = $('filter');
+  const segAll = $('seg-all'), segFav = $('seg-fav');
+  const empty = $('toc-empty'), emptyTitle = $('empty-title'), emptyText = $('empty-text'), emptyBtn = $('empty-btn');
+  const colophon = $('colophon'), live = $('results-live');
+
+  const applyFilter = () => {
+    const q = view.q.trim();
+    const numeric = /^\d+$/.test(q);
+    const nq = norm(q);
+    let count = 0, firstHit = 0;
+    S.forEach(s => {
+      let ok = view.mode === 'all' || state.favs.has(s.n);
+      if (ok && q) ok = numeric ? s.n === +q : (s.key.includes(nq) || s.ar.includes(q));
+      rowEl(s.n).hidden = !ok;
+      if (ok) { count++; if (!firstHit) firstHit = s.n; }
+    });
+
+    const filtered = q || view.mode === 'fav';
+    colophon.hidden = filtered;
+    empty.hidden = count > 0;
+    emptyBtn.hidden = true;
+    if (!count) {
+      if (!q && view.mode === 'fav') {
+        emptyTitle.textContent = 'Aucun favori pour l\u2019instant.';
+        emptyText.innerHTML = `Touche ${HEART} à côté d\u2019une sourate pour la retrouver ici.`;
+      } else if (numeric) {
+        emptyTitle.textContent = +q > 114 || +q === 0 ? 'Il n\u2019y a que 114 sourates.' : `La sourate ${+q} n\u2019est pas dans tes favoris.`;
+        emptyText.textContent = +q > 114 || +q === 0 ? 'Entre un numéro entre 1 et 114.' : '';
+        if (view.mode === 'fav' && +q >= 1 && +q <= 114) { emptyBtn.hidden = false; emptyBtn.textContent = 'Chercher dans les 114'; }
+      } else {
+        emptyTitle.textContent = view.mode === 'fav'
+          ? `Aucun favori ne correspond à \u00ab ${q} \u00bb.`
+          : `Aucune sourate ne correspond à \u00ab ${q} \u00bb.`;
+        emptyText.textContent = 'Essaie un numéro (1 à 114) ou une partie du nom, comme \u00ab kahf \u00bb.';
+        if (view.mode === 'fav') { emptyBtn.hidden = false; emptyBtn.textContent = 'Chercher dans les 114'; }
+      }
+    }
+    live.textContent = filtered ? (count ? `${count} sourate${count > 1 ? 's' : ''}` : emptyTitle.textContent) : '';
+    $('fav-count').textContent = `(${state.favs.size})`;
+    updateRange();
+    return { count, firstHit };
+  };
+
+  const setMode = mode => {
+    view.mode = mode;
+    segAll.setAttribute('aria-pressed', mode === 'all');
+    segFav.setAttribute('aria-pressed', mode === 'fav');
+    applyFilter();
+  };
+  segAll.addEventListener('click', () => setMode('all'));
+  segFav.addEventListener('click', () => setMode('fav'));
+  emptyBtn.addEventListener('click', () => setMode('all'));
+
+  /* Remonte la barre en haut dès la saisie, pour que les résultats restent au-dessus du clavier */
+  let lifted = false;
+  const lift = () => {
+    if (lifted) return;
+    lifted = true;
+    if (filterBar.getBoundingClientRect().top > window.innerHeight * 0.2) {
+      filterBar.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' });
+    }
+  };
+  input.addEventListener('blur', () => { lifted = false; });
+  input.addEventListener('input', () => {
+    view.q = input.value;
+    clear.hidden = !input.value;
+    if (input.value) lift();
+    applyFilter();
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && input.value) { e.preventDefault(); clear.click(); }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const { count, firstHit } = applyFilter();
+      if (count === 1) {
+        const li = rowEl(firstHit);
+        li.querySelector('.row-main').focus({ preventScroll: true });
+        li.classList.remove('is-flash'); void li.offsetWidth; li.classList.add('is-flash');
+      } else input.blur();
+    }
+  });
+  clear.addEventListener('click', () => {
+    input.value = ''; view.q = ''; clear.hidden = true;
+    applyFilter(); input.focus();
+  });
+
+  /* Le titre courant ramène au champ de filtre */
+  rhBtn.addEventListener('click', () => {
+    filterBar.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' });
+    lifted = true;
+    input.focus({ preventScroll: true });
+    input.select();
+  });
+
+  /* ── Mini-lecteur : visible seulement quand le pupitre est sorti par le haut ── */
+  new IntersectionObserver(([entry]) => {
+    const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    mini.classList.toggle('is-visible', show);
+    mini.inert = !show;
+    updateRange();
+  }, { threshold: 0 }).observe($('pupitre'));
+
+  /* ── Initialisation ── */
+  renderSurah(false);
+  applyFilter();
+})();
+</script>
+</body>
+</html>
