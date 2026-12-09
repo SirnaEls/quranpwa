@@ -18,15 +18,21 @@ Trois façons vues de résoudre "présenter une liste de personnes/contenus à c
 
 ## Écran récitateur (bandeau + liste de sourates)
 
-Trois bandeaux différents pour "photo/titre + liste de pistes à durée variable" :
+Cinq bandeaux différents pour "photo/titre + liste de pistes à durée variable" :
 
 1. **Bandeau compact + liste dense immédiate** (Pocket Casts `mxfd8wqamby0`) : pochette 72px + titre + méta factuelle ("79 episodes · 48h 15m") + un seul bouton plein "Play all" + un bouton secondaire, puis la liste commence tout de suite en dessous (pochette 44px + titre + date + durée + bouton rond).
 2. **Bandeau riche avec sélecteur et actions multiples** (Quran.com `mxfd7xpiok2l`) : nom arabe calligraphié + titre + résumé d'une phrase + 3 boutons (Écouter/Info/Traducteur-récitateur), verset par verset avec icône lecture individuelle. Plus riche en information, pertinent si on veut un jour la lecture verset par verset.
 3. **Catégories en tuiles illustrées** (Oak `mxfd1ke3lfkj`) : grille 3 colonnes de tuiles avec illustration douce + titre, regroupées sous un en-tête de catégorie — utile pour des sourates sans photo dédiée, pas pour remplacer les photos de récitateurs qui existent déjà.
+4. **Liste groupée par Juz avec anneau de progression** (capture utilisateur `mxfgpzzyrsop`) : sections "PART 1 — JUZ AL-FATIHA — 2 SURAHS", chaque ligne a un anneau circulaire numéroté (progression de lecture/mémorisation), nom latin ET arabe accolés sur la même ligne de titre plutôt qu'en colonne séparée, sous-ligne factuelle, favori, chevron. Regrouper 114 sourates en sections par Juz les rend beaucoup plus digestes qu'une liste plate.
+5. **Bandeau plein écran + téléchargement explicite + mini-lecteur docké** (capture utilisateur `mxfgrrj7avt1`, app en arabe) : grand portrait, nom, pays, 3 actions (favori/lecture/aléatoire), bio d'une phrase, compteur "114 sourates enregistrées" avec téléchargement groupé, liste RTL avec icône de téléchargement par ligne, mini-lecteur docké visible en permanence.
 
 **Contre-exemple instructif** (pas juste à éviter) : Muslim Pro `mxfd1vmmjzwn` est noté "à éviter" pour sa densité générale, mais sa structure précise — rangée de récitateurs + mini-lecteur docké + liste de sourates sur le MÊME écran — est exactement notre problème business. À emprunter malgré le verdict global négatif sur l'app.
 
-**Tension à trancher** : fusionner "choix du récitateur" et "liste des sourates" sur un seul écran (comme Muslim Pro) vs les garder séparés comme actuellement (écran récitateur dédié après la grille).
+**Tensions à trancher** :
+- Fusionner "choix du récitateur" et "liste des sourates" sur un seul écran (comme Muslim Pro) vs les garder séparés comme actuellement (écran récitateur dédié après l'accueil).
+- Liste plate (114 lignes, existant) vs groupée par Juz (`mxfgpzzyrsop`) — le regroupement structure mieux mais ajoute une hiérarchie supplémentaire à gérer.
+- Nom arabe en colonne séparée à droite (existant, `.surah-name-ar`) vs accolé au nom latin sur la même ligne (`mxfgpzzyrsop`) — plus compact mais texte RTL/LTR mélangé sur une ligne à soigner.
+- Téléchargement hors ligne explicite par sourate (`mxfgrrj7avt1`) vs mise en cache automatique et invisible (déjà le cas via le service worker actuel) — une vraie fonctionnalité à part entière, pas juste une question visuelle ; à considérer pour une itération dédiée plutôt qu'à injecter dans la passe visuelle de cet écran.
 
 ## Lecteur plein écran
 

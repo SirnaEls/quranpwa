@@ -2,6 +2,147 @@
   "$help": "Références du moodboard. Ajoute-les depuis le Studio (glisser-déposer, liens) ou demande à Claude (/design-moodboard). keep = ce qu'on garde, avoid = ce qu'on évite.",
   "refs": [
     {
+      "id": "mxfgrrj7avt1",
+      "title": "pbs.twimg.com",
+      "url": "https://pbs.twimg.com/media/HY11QjjWkAAEkzs?format=jpg&name=4096x4096",
+      "source": "pbs.twimg.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "image": "images/mxfgrrj7avt1.jpg",
+      "colors": [
+        {
+          "hex": "#010202",
+          "share": 25.6
+        },
+        {
+          "hex": "#1B1B1A",
+          "share": 25.3
+        },
+        {
+          "hex": "#C4D3D3",
+          "share": 14.2
+        },
+        {
+          "hex": "#31312F",
+          "share": 5.6
+        },
+        {
+          "hex": "#E3E5E9",
+          "share": 3.3
+        },
+        {
+          "hex": "#DEA484",
+          "share": 1.1,
+          "accent": true
+        }
+      ],
+      "via": "image",
+      "addedAt": "2026-12-09T01:43:09.491Z",
+      "kind": "screen",
+      "screen": "Écran récitateur",
+      "product": "App de récitation en arabe (capture utilisateur, non identifiée)",
+      "verdict": "keep",
+      "patterns": [
+        "Bandeau plein écran : grand portrait, nom du récitateur, pays, puis 3 actions (favori/lecture/lecture aléatoire), puis une bio d'une phrase, puis '114 sourate mesegla' (114 sourates enregistrées) avec icône de téléchargement groupé, puis la liste RTL (numéro à droite, nom à gauche, icône téléchargement par ligne), mini-lecteur docké en bas → le téléchargement hors ligne est traité comme une action de premier plan (icône dédiée par ligne + un bouton 'tout télécharger'), pas une option cachée → à considérer pour notre écran récitateur vu que l'app promet l'écoute hors ligne dans sa description."
+      ]
+    },
+    {
+      "id": "mxfgpzzyrsop",
+      "title": "pbs.twimg.com",
+      "url": "https://pbs.twimg.com/media/HBfxs_-WMAAmFHs?format=jpg&name=4096x4096",
+      "source": "pbs.twimg.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "image": "images/mxfgpzzyrsop.jpg",
+      "colors": [
+        {
+          "hex": "#E6E0D5",
+          "share": 33.7
+        },
+        {
+          "hex": "#DDC184",
+          "share": 26.3
+        },
+        {
+          "hex": "#29261E",
+          "share": 16
+        },
+        {
+          "hex": "#0F0E0B",
+          "share": 9
+        },
+        {
+          "hex": "#E1D2B2",
+          "share": 7.1
+        },
+        {
+          "hex": "#D7B367",
+          "share": 1,
+          "accent": true
+        }
+      ],
+      "via": "image",
+      "addedAt": "2026-12-09T01:41:47.046Z",
+      "kind": "screen",
+      "screen": "Écran récitateur",
+      "product": "App de mémorisation (capture utilisateur, non identifiée)",
+      "verdict": "keep",
+      "patterns": [
+        "Liste des sourates groupée par section ('PART 1 — JUZ AL-FATIHA — 2 SURAHS'), chaque ligne : anneau de progression circulaire numéroté (arc doré = progression de mémorisation) + nom latin ET nom arabe sur la MÊME ligne de titre + sous-ligne 'The Opener · 7 Verses' + icône favori + chevron → regrouper par Juz structure la liste de 114 éléments en sections digestes, et mettre le nom arabe en ligne (pas en colonne séparée à droite) gagne de la place → pour notre écran récitateur : regrouper par Juz au lieu d'une liste plate de 114, nom arabe accolé au nom latin plutôt qu'en colonne séparée."
+      ]
+    },
+    {
+      "id": "mxfgp3l562ss",
+      "title": "pbs.twimg.com",
+      "url": "https://pbs.twimg.com/media/HZDYNhgWAAAlk1l?format=jpg&name=large",
+      "source": "pbs.twimg.com",
+      "note": "",
+      "keep": "",
+      "avoid": "",
+      "tags": [],
+      "image": "images/mxfgp3l562ss.jpg",
+      "colors": [
+        {
+          "hex": "#010102",
+          "share": 66.9
+        },
+        {
+          "hex": "#1B1B1D",
+          "share": 13.3
+        },
+        {
+          "hex": "#333335",
+          "share": 4.3
+        },
+        {
+          "hex": "#030A27",
+          "share": 3.5
+        },
+        {
+          "hex": "#B8C1C1",
+          "share": 1.8
+        },
+        {
+          "hex": "#3F8DF7",
+          "share": 0.3,
+          "accent": true
+        }
+      ],
+      "via": "image",
+      "addedAt": "2026-12-09T01:41:05.141Z",
+      "kind": "screen",
+      "screen": "Accueil",
+      "product": "Quranify: Pray, Coran en Audio",
+      "verdict": "keep",
+      "patterns": [
+        "Rangée horizontale de portraits circulaires (3 visibles) sur fond dégradé bleu nuit, chaque portrait avec nom + rôle en dessous ('Saudi reciter', 'Kuwaiti reciter') → les récitateurs se découvrent comme une mise en avant éditoriale ('New Quran Reciters Are Here'), pas comme une simple grille statique → pourrait inspirer une section 'Nouveaux récitateurs' ou 'Suggestions' au-dessus de l'index complet, sans remplacer l'index lui-même."
+      ]
+    },
+    {
       "id": "mxfdadwy2cig",
       "title": "Amiri - Google Fonts",
       "url": "https://fonts.google.com/specimen/Amiri",
